@@ -1651,6 +1651,98 @@ function htTagged(sp, now, day) {
   return out;
 }
 
+// ---- Hockey (Chris, Jan 1: "all the alerts in there for hockey too... full unit plays") ---- scripts/nhl_live.py writes the
+// feed: each game's fair Under after the 2nd period, the two live rules that held both seasons, and the day's pregame Edge
+// spots. The live ones are called inside the 2nd intermission (ESPN: the period ended), a few minutes in, from books that
+// updated since it ended. Sent to Chris's own chat (no `to`), not the plays group, until he says so.
+// nhl:start
+const NHL_WAIT = 4 * 60e3, NHL_TRIES = 5;
+function nhlProb(p) { return p > 0 ? 100 / (p + 100) : -p / (100 - p); }
+function nhlAm(q) { q = Math.min(Math.max(q, 0.01), 0.99); return q < 0.5 ? Math.round(100 * (1 - q) / q) : -Math.round(100 * q / (1 - q)); }
+function nhlRows(odds, since) {   // one live total a book, half-goal lines only, updated since the period ended
+  const out = [];
+  for (const bk of (odds && odds.bookmakers) || []) for (const m of bk.markets || []) {
+    if (m.key !== "totals" || !(Date.parse(m.last_update || bk.last_update) >= since)) continue;
+    const o = (m.outcomes || []).find((x) => /over/i.test(x.name)), u = (m.outcomes || []).find((x) => /under/i.test(x.name));
+    if (o && u && o.point != null && Math.abs(o.point % 1) === 0.5) out.push({ book: BOOK_NAME[bk.key] || bk.title || bk.key, line: o.point, pa: o.price, pb: u.price });
+  }
+  return out;
+}
+function nhlCall(rules, g, as, hs, c) {   // the play, or why not
+  const lead = Math.abs(as - hs), more = c.line - as - hs, rule = (k) => (rules || []).find((r) => r.key === k);
+  const mk = (r, side, price, good) => ({ play: { market: side, side, team: null, bet: `${side === "under" ? "Under" : "Over"} ${c.line} (live)`, line: c.line, price, size: 1, cons: 1,
+    books: c.books.length, of: c.of, at: c.books, rule: r.name, rules: [`${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`], good } });
+  if (lead === 1 && rule("lead1")) {
+    const fair = (g.fair || {})[String(more)];
+    if (fair == null) return { pass: "no fair price for this total" };
+    return nhlProb(c.pb) <= fair ? mk(rule("lead1"), "under", c.pb, nhlAm(fair)) : { pass: `Under ${c.line} is ${pr(c.pb)}, fair is ${pr(nhlAm(fair))}` };
+  }
+  if (lead === 2 && rule("lead2")) return more === 2.5 ? mk(rule("lead2"), "over", c.pa, null) : { pass: "the total isn't 2.5 goals above the score" };
+  return { pass: lead === 0 ? "tied" : `${lead}-goal lead` };
+}
+function nhlText(g, as, hs, p) {
+  return `🏒 BET · NHL · ${g.afull} ${as}, ${g.hfull} ${hs} after the 2nd\nBET 1 UNIT: ${p.bet.replace(" (live)", "")}, on the live full-game total (${pr(p.price)})` +
+    `\n${p.good != null ? `Good to ${pr(p.good)}. Worse than that, pass.` : "Only at that total. If the 3rd period has started, pass."}` +
+    `\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.rules.join("; ")}`;
+}
+function nhlPre(sp, store, now, hour) {   // pregame Edge spots not sent yet
+  const out = [];
+  if (hour < 10) return out;
+  for (const x of sp.pre || []) {
+    const left = Date.parse(x.st) - now, key = `${x.id}|${x.sys}|${x.team}`;
+    if (!(left > 0) || store.games[key] || (x.wait && left > 60 * 60e3)) continue;   // the moneyline waits for confirmed goalies, or the last hour
+    const g = (sp.games || []).find((y) => y.id === x.id) || {};
+    store.games[key] = { sport: "nhl", label: `${g.away || ""} @ ${g.home || ""}`, at: new Date(now).toISOString(), done: true, pass: null,
+      plays: [{ market: "pre", side: `${x.sys}-${x.team}`, sys: x.sys, team: x.team, bet: x.bet, line: x.line, price: x.price, size: 1, rule: x.name, rules: [`${x.name} (${x.record})`] }] };
+    out.push(`• ${etTime(x.st)} ${g.afull || g.away || ""} @ ${g.hfull || g.home || ""}\n  BET 1 UNIT: ${x.bet} (${pr(x.price)})\n  ${x.name}. ${x.story}\n  Past seasons: ${x.record}${x.wait ? "\n  Goalies aren't confirmed yet." : ""}`);
+  }
+  return out;
+}
+// nhl:end
+async function nhlScan(env, sp, store, spent, now, hour) {   // -> [messages], store changed in place
+  const msgs = [], pre = nhlPre(sp, store, now, hour);
+  if (pre.length) msgs.push(`🏒 NHL, before the game\n\n${pre.join("\n\n")}`);
+  let changed = pre.length > 0;
+  const open = (sp.rules || []).length ? (sp.games || []).filter((g) => Date.parse(g.st) < now - 60 * 60e3 && Date.parse(g.st) > now - 4 * 3600e3 && !(store.games[g.id] && store.games[g.id].done)) : [];
+  const ready = [];
+  for (const d of [...new Set(open.map((g) => g.d))]) {
+    let sb;
+    try { sb = await (await fetch(`${ESPN_BASE}${sp.espn}/scoreboard?dates=${d.replace(/-/g, "")}`)).json(); } catch (e) { console.log(`nhl espn: ${e.message}`); continue; }
+    for (const ev of sb.events || []) {
+      const c = (ev.competitions || [])[0], st = (c && c.status) || {};
+      if (!c || Number(st.period) !== 2 || !st.type || !/END_PERIOD|INTERMISSION/.test(st.type.name || "")) continue;
+      const H = (c.competitors || []).find((x) => x.homeAway === "home"), A = (c.competitors || []).find((x) => x.homeAway === "away");
+      if (!H || !A) continue;
+      const g = open.find((x) => x.d === d && nrm((H.team || {}).displayName) === nrm(x.hfull) && nrm((A.team || {}).displayName) === nrm(x.afull));
+      if (!g) continue;
+      const hs = Number(H.score) || 0, as = Number(A.score) || 0, was = store.games[g.id], lead = Math.abs(as - hs), base = { sport: "nhl", label: `${g.away} @ ${g.home}`, score: [as, hs] };
+      if (lead !== 1 && lead !== 2) { store.games[g.id] = { ...base, at: new Date(now).toISOString(), plays: [], pass: lead ? `${lead}-goal lead` : "tied", done: true }; changed = true; continue; }
+      if (!was) { store.games[g.id] = { ...base, seen: now, tries: 0, done: false }; changed = true; continue; }
+      if (now - was.seen >= NHL_WAIT) ready.push({ g, as, hs, was, base });
+    }
+  }
+  if (ready.length) {
+    let events = [];
+    try { events = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events?apiKey=${env.ODDS_API_KEY}`, spent); } catch (e) { console.log(`nhl events: ${e.message}`); }
+    for (const { g, as, hs, was, base } of ready) {
+      const miss = (why) => { const tries = (was.tries || 0) + 1; store.games[g.id] = { ...base, seen: was.seen, tries, plays: [], pass: why, done: tries >= NHL_TRIES }; changed = true; };
+      const ev = (Array.isArray(events) ? events : []).filter((e) => nrm(e.home_team) === nrm(g.hfull) && nrm(e.away_team) === nrm(g.afull))
+        .sort((x, y) => Math.abs(Date.parse(x.commence_time) - Date.parse(g.st)) - Math.abs(Date.parse(y.commence_time) - Date.parse(g.st)))[0];
+      if (!ev) { miss("no live odds found"); continue; }
+      let odds;
+      try { odds = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=totals&oddsFormat=american`, spent); }
+      catch (e) { console.log(`nhl odds ${g.id}: ${e.message}`); miss("live odds failed"); continue; }
+      const rows = nhlRows(odds, was.seen), c = rows.length ? htCons(rows) : null;
+      if (!c || !c.pa || !c.pb) { miss("no two books shared a line"); continue; }
+      const r = nhlCall(sp.rules, g, as, hs, c);
+      store.games[g.id] = { ...base, at: new Date(now).toISOString(), all: { total: rows }, plays: r.play ? [r.play] : [], pass: r.pass || null, done: true };
+      changed = true;
+      if (r.play) msgs.push(nhlText(g, as, hs, r.play));
+    }
+  }
+  return { msgs, changed };
+}
+
 async function halftimeScan(env) {
   if (!env.ODDS_API_KEY || !env.PREMIUM_TOKEN) return;
   const feedR = await premiumGet(env, "second_half/halftime_feed.json"), feed = feedR.data;
@@ -1664,6 +1756,7 @@ async function halftimeScan(env) {
   if (!store.watch_sent && et.hour >= 10) {
     const lines = [`📋 Halftime watch list, ${et.day}`];
     for (const [key, sp] of Object.entries(feed.sports)) {
+      if (sp.kind === "nhl") continue;   // hockey has its own messages (nhlScan)
       const rules = sp.rules || [];
       if (!rules.length) { lines.push(`\n${sp.label}: no proven angle, nothing to watch`); continue; }
       const tagged = htTagged(sp, now, et.day);
@@ -1685,7 +1778,12 @@ async function halftimeScan(env) {
     msgs.push(lines.join("\n"));
     store.watch_sent = true; changed = true;
   }
+  const mine = [];   // hockey: Chris's own chat
   for (const [key, sp] of Object.entries(feed.sports)) {
+    if (sp.kind === "nhl") {
+      try { const r = await nhlScan(env, sp, store, spent, now, et.hour); mine.push(...r.msgs); changed = changed || r.changed; } catch (e) { console.log(`nhl: ${e.message}`); }
+      continue;
+    }
     if (!(sp.rules || []).length) continue;   // no proven angle (NFL today): no calls, no credits, no PASS noise
     const open = (sp.games || []).filter((g) => g.st && Date.parse(g.st) < now && Date.parse(g.st) > now - 5 * 3600e3 && !(store.games[g.id] && store.games[g.id].done));
     if (!open.length) continue;
@@ -1752,6 +1850,7 @@ async function halftimeScan(env) {
     }
   }
   if (msgs.length) await tgSend(env, msgs.join("\n\n---\n\n"), "plays");
+  if (mine.length) await tgSend(env, mine.join("\n\n---\n\n"));
 }
 
 // ---- The bets, recapped (Chris, Dec 31: "a recap each night of the bets and first thing in the morning too... yesterday,
@@ -1800,6 +1899,7 @@ function rcText(all, day, night, names) {
     out.push("", "LAST 7 DAYS BY BET");
     row("Spreads", wk.filter((p) => p.market === "side")); row("Overs", wk.filter((p) => p.market === "over")); row("Unders", wk.filter((p) => p.market === "under"));
     row("🏃 Second Wind", wk.filter((p) => p.wind));
+    row("🏒 NHL before the game", wk.filter((p) => p.market === "pre"));
     out.push("", "LAST 7 DAYS BY SPORT");
     for (const k of [...new Set(wk.map((p) => p.sport))]) row(names[k] || k, wk.filter((p) => p.sport === k));
   }

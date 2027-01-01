@@ -3073,14 +3073,15 @@
   }
   function shCalls() {   // this sport's plays (or every sport's): the graded file, plus today's not in it yet
     var every = shSport === 'all', seen = {}, out = [], res = (htDoc && htDoc.results) || {}, day = (htDoc && htDoc.day) || '', games = (htDoc && htDoc.plays && htDoc.plays.games) || {};
-    (res.plays || []).forEach(function(p) { if (every || p.sport === shSport) { seen[p.day + p.id + p.market] = 1; out.push(p); } });
+    (res.plays || []).forEach(function(p) { if (every || p.sport === shSport) { seen[p.day + p.id + p.market + (p.market === 'pre' ? p.side : '')] = 1; out.push(p); } });
     Object.keys(games).forEach(function(id) {
       var g = games[id]; if (!every && g.sport !== shSport) return;
-      (g.plays || []).forEach(function(p) { if (!seen[day + id + p.market]) out.push(Object.assign({}, p, { sport: g.sport, id: id, day: day, game: g.label, at: g.at })); });
+      (g.plays || []).forEach(function(p) { if (!seen[day + id + p.market + (p.market === 'pre' ? p.side : '')]) out.push(Object.assign({}, p, { sport: g.sport, id: id, day: day, game: g.label, at: g.at })); });
     });
     return out;
   }
   function shBetText(p) {
+    if (p.sport === 'nhl') return String(p.bet || '');
     if (p.market !== 'side') return (p.market === 'over' ? 'Over ' : 'Under ') + shNum(p.line);
     return String(p.bet || '').replace(/ 2H [^ ]*$/, '') + ' ' + shNum(p.line, true);
   }
@@ -3097,7 +3098,7 @@
   }
   function shPlayRow(p) {
     var word = { W: 'Won', L: 'Lost', P: 'Push' }[p.res], cls = { W: 'lb-w', L: 'lb-l', P: 'lb-p' }[p.res] || '';
-    var sc = p.score2h, what = '';
+    var sc = p.score2h, what = p.what ? escHtml(p.what) : '';
     if (sc) {
       if (p.market === 'side') { var m = p.side === 'home' ? sc[1] : -sc[1]; what = m === 0 ? 'Even 2nd half' : (m > 0 ? 'Won' : 'Lost') + ' the 2nd half by ' + Math.abs(m); }
       else what = sc[0] + ' points in the 2nd half';
@@ -3105,7 +3106,7 @@
     var tag = p.no_cons ? 'No line' : word || 'Pending';
     return '<div class="lb-row"><span class="lb-res ' + cls + '">' + tag + '</span><div class="lb-main"><b>' + escHtml(shBetText(p)) + ' <i>' + shPrice(p.price) + '</i></b>' +
       '<span>' + (shSport === 'all' ? escHtml(SH_LABEL[p.sport] || '') + ' · ' : '') + escHtml(p.game || '') + (what ? ' · ' + what : '') + '</span>' +
-      (p.wind ? '<span><em class="lb-wind">Second Wind</em> ' + escHtml(shWindWhy(p)) + '</span>' : '') +
+      (p.wind ? '<span><em class="lb-wind">Second Wind</em> ' + escHtml(shWindWhy(p)) + '</span>' : '') + (p.sport === 'nhl' ? '<span>' + escHtml(p.rule || '') + '</span>' : '') +
       (p.edge != null && p.edge > 0 ? '<span>' + shNum(p.edge) + ' points better than expected' + (p.fades ? ' · fading ' + escHtml(p.fades) : '') + (p.books ? ' · ' + p.books + ' books' : '') + '</span>' : (p.books ? '<span>' + p.books + ' books</span>' : '')) +
       '</div><span class="lb-u">' + (p.res ? shU(p.u || 0) : (p.size === 1 ? '1 unit' : '½ unit')) + '</span></div>';
   }
@@ -3165,12 +3166,12 @@
   }
 
   // Results: a month of wins and losses, one sport, one category; a day opens its plays
-  var SH_CATS = [['all', 'All plays'], ['side', 'Spreads'], ['under', 'Unders'], ['over', 'Overs'], ['wind', 'Second Wind'], ['f_side', 'Spread fades'], ['f_total', 'Total fades']];
+  var SH_CATS = [['all', 'All plays'], ['side', 'Spreads'], ['under', 'Unders'], ['over', 'Overs'], ['wind', 'Second Wind'], ['pre', 'NHL before the game'], ['f_side', 'Spread fades'], ['f_total', 'Total fades']];
   function shFades(k) { return ((shDoc && shDoc.fades) || []).filter(function(p) { return (p.market === 'side') === (k === 'f_side'); }); }
   function shIn(c) { return function(p) { return c === 'all' || (c === 'wind' ? !!p.wind : p.market === c); }; }
   function shResults() {
-    var cats = SH_CATS.filter(function(c) { return shSport !== 'all' || !/^f_/.test(c[0]); });   // fades live in each sport's own file
-    if (shSport === 'all' && /^f_/.test(shCat)) shCat = 'all';
+    var cats = SH_CATS.filter(function(c) { return shSport === 'nhl' ? !/^f_|^wind|^side/.test(c[0]) : c[0] === 'pre' ? shSport === 'all' : shSport !== 'all' || !/^f_/.test(c[0]); });   // fades live in each sport's own file
+    if (!cats.some(function(c) { return c[0] === shCat; })) shCat = 'all';
     var today = shToday(), calls = shCalls(), fade = /^f_/.test(shCat), all = fade ? shFades(shCat) : calls, mine = all.filter(function(p) { return fade || shIn(shCat)(p); });
     var by = {}; mine.forEach(function(p) { (by[p.day] = by[p.day] || []).push(p); });
     var days = Object.keys(by).sort();
@@ -3184,7 +3185,7 @@
       out += '<p class="sh-note">Plays from outlier games and line-move games, 1 unit each. They started Dec 30.</p>';
       if (!mine.length) return out + '<p class="lb-empty">No ' + (shSport === 'all' ? '' : escHtml(SH_LABEL[shSport]) + ' ') + 'Second Wind plays have been called yet.</p><h3 class="lb-h">The four bets</h3>' + shWindTable();
     }
-    out += '<div class="lb-tiles">' + shTile('Yesterday', shTal(by[y] || [])) + shTile('Last 7 days', shTal(mine.filter(function(p) { return p.day >= wk; }))) + shTile(fade ? 'This season' : shCat === 'wind' ? 'Since Dec 30' : 'Since Dec 20', shTal(mine)) + '</div>';
+    out += '<div class="lb-tiles">' + shTile('Yesterday', shTal(by[y] || [])) + shTile('Last 7 days', shTal(mine.filter(function(p) { return p.day >= wk; }))) + shTile(fade ? 'This season' : shSport === 'nhl' || shCat === 'pre' ? 'Since Jan 1' : shCat === 'wind' ? 'Since Dec 30' : 'Since Dec 20', shTal(mine)) + '</div>';
     var first = new Date(month + '-01T12:00:00Z'), n = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate(), cells = '';
     for (var i = 0; i < first.getUTCDay(); i++) cells += '<i></i>';
     for (var k = 1; k <= n; k++) {
@@ -3198,7 +3199,7 @@
       '<button type="button" data-lb-month="' + nextM + '"' + (nextM > today.slice(0, 7) ? ' disabled' : '') + ' aria-label="Next month">›</button><span>' + (mt[0] + mt[1] ? shTalText(mt) + ' · ' + shU(mt[3]) : '') + '</span></div>' +
       '<div class="lb-dow">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function(x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="lb-days">' + cells + '</div></div>';
     var list = (by[sel] || []).slice().sort(function(a, b) { return (a.at || '').localeCompare(b.at || ''); }), dt = shTal(list), counted = list.filter(function(p) { return !p.no_cons; });
-    out += '<h3 class="lb-h">' + shLong(sel) + ' · 2nd half' + (dt[0] + dt[1] + dt[2] ? ' <span>' + shTalText(dt) + ' · ' + shU(dt[3]) + '</span>' : '') + '</h3>' +
+    out += '<h3 class="lb-h">' + shLong(sel) + (shSport === 'nhl' || shSport === 'all' ? '' : ' · 2nd half') + (dt[0] + dt[1] + dt[2] ? ' <span>' + shTalText(dt) + ' · ' + shU(dt[3]) + '</span>' : '') + '</h3>' +
       (counted.length ? '<div class="lb-list">' + counted.map(shPlayRow).join('') + '</div>' : '<p class="lb-empty">Nothing to grade that day.</p>');
     if (counted.length < list.length) out += '<p class="sh-note">' + (list.length - counted.length) + ' more left out: no two books shared a 2nd-half line.</p>';
     if (shSport === 'all') {
@@ -3207,7 +3208,7 @@
     }
     out += '<h3 class="lb-h">By category</h3><div class="lb-tiles">' + cats.slice(1).map(function(c) { return shTile(c[1], shTal(/^f_/.test(c[0]) ? shFades(c[0]) : calls.filter(shIn(c[0])))); }).join('') + '</div>';
     if (shCat === 'wind') out += '<h3 class="lb-h">The four bets</h3>' + shWindTable();
-    return out + '<p class="sh-note">Graded at the consensus line: the number most books had at halftime, with at least 2 books on it.</p>';
+    return out + '<p class="sh-note">' + (shCat === 'pre' ? 'Graded at the best price when the bet was sent.' : 'Live plays are graded at the consensus line: the number most books had at the break, with at least 2 books on it.' + (shSport === 'nhl' ? ' Bets before the game are graded at the best price when sent.' : '')) + '</p>';
   }
 
   // Angles: what the rules did in past games, the ones in use first
@@ -3305,14 +3306,56 @@
       '<p class="sh-note">A regular play only looks at the halftime number. Second Wind also looks at the game <b>before it started</b>: either the total was unusual for one of the teams (an outlier), or the line did something telling (a line move). Then the halftime number has to be good enough too.</p>' +
       '<ol class="lb-how"><li><b>Before the game,</b> it gets marked if it fits one of the four below.</li><li><b>At halftime,</b> the 2nd-half line is checked against what it should be.</li><li><b>Both have to fit.</b> If they do, it goes to Telegram as Second Wind, 1 unit.</li></ol>' + shWindTable() +
       '<p class="sh-note">Past games cover last season and this one. The four came out of about 300 ideas we tested, so some of it is luck. Any bet that loses money in either season turns itself off. Judge it on the plays since Dec 30, in Results.</p>' +
+      '<h3 class="lb-h">How hockey works</h3><ol class="lb-how"><li><b>After the 2nd period, one-goal lead:</b> the live game Under, if the price is no worse than fair. Fair is how often games like it stayed under in past seasons.</li><li><b>After the 2nd period, two-goal lead:</b> the live game Over. Teams down two pull the goalie.</li><li><b>Before the game:</b> the four Edge bets, such as a team that was shut out last game despite plenty of chances.</li></ol><p class="sh-note">Every one is 1 unit. Hockey goes to your own Telegram chat, not the group.</p>' +
       '<p class="sh-note">Plays go to Telegram at halftime. Odds credits used: ' + fmt(cd.used) + ' today, ' + fmt(cr['this month']) + ' this month' + (cd.remaining != null ? ', ' + fmt(cd.remaining) + ' left' : '') + '.</p>';
   }
   function shMoneyline() {
     if (shSport === 'mlb') return '<p class="lb-empty">MLB is out of season and no live prices are saved yet. Testing can start when games do.</p>';
-    return '<h3 class="lb-h">NHL is in testing</h3><p class="lb-empty">No plays get called yet. Two angles looked good this season; they have to hold up on last season\u2019s games first.</p>' +
-      '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Angle</th><th>This season, through Dec 23</th></tr>' +
-      '<tr><td>Game Under after the 2nd period, at a better price than fair</td><td>' + shWLU([145, 93, 26.3]) + '</td></tr>' +
-      '<tr><td>Moneyline after the 1st period, at a better price than fair</td><td>' + shWLU([46, 48, 24.6]) + '</td></tr></table></div>';
+    if (!shDoc) return '<p class="lb-empty">Loading\u2026</p>';
+    if (shDoc.missing) return '<p class="lb-empty">Nothing built for hockey yet; the next refresh writes it.</p>';
+    return shTab === 'plays' ? shNhlPlays() : shTab === 'angles' ? shNhlAngles() : shTab === 'calc' ? shNhlSheet() : '<p class="lb-empty">Hockey has no fades: team 2nd and 3rd period trends didn\u2019t hold up through a season.</p>';
+  }
+  // Hockey (Chris, Jan 1): two live bets at the 2nd intermission, and the Edge's bets before the game
+  function shAm(q) { return q < 0.5 ? Math.round(100 * (1 - q) / q) : -Math.round(100 * q / (1 - q)); }
+  function shNhlTime(st) { return new Date(st).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'; }
+  function shNhlPlays() {
+    var today = shToday(), calls = shCalls().filter(function(p) { return p.day === today; }).sort(function(a, b) { return (b.at || '').localeCompare(a.at || ''); });
+    var games = (htDoc.plays && htDoc.plays.games) || {}, done = function(id) { return games[id] && games[id].done; }, on = shDoc.on || [];
+    var pass = Object.keys(games).filter(function(id) { return games[id].sport === 'nhl' && games[id].done && !(games[id].plays || []).length; }).length;
+    var out = '<h3 class="lb-h">Today\u2019s plays</h3>' + (calls.length ? '<div class="lb-list">' + calls.map(shPlayRow).join('') + '</div>' : '<p class="lb-empty">No plays yet today.</p>');
+    if (pass) out += '<p class="sh-note">' + pass + ' other game' + (pass === 1 ? '' : 's') + ' checked after the 2nd period: no play.</p>';
+    var next = (shDoc.live || []).filter(function(g) { return !done(g.id); });
+    out += '<h3 class="lb-h">Coming up after the 2nd period</h3>';
+    if (!next.length) return out + '<p class="lb-empty">No games left today.</p>';
+    return out + '<p class="sh-note">Take the score after two periods, add 2.5 goals, and look at that live total.</p><div class="lb-list">' + next.map(function(g) {
+      var f = (g.fair || {})['2.5'], n = [];
+      if (on.indexOf('lead1') >= 0 && f) n.push('<span class="lb-need">One-goal lead: Under at ' + shPrice(shAm(f)) + ' or better</span>');
+      if (on.indexOf('lead2') >= 0) n.push('<span class="lb-need">Two-goal lead: Over</span>');
+      return '<div class="lb-row lb-up"><span class="lb-time">' + shNhlTime(g.st) + '</span><div class="lb-main"><b>' + escHtml(g.afull) + ' @ ' + escHtml(g.hfull) + '</b><div class="lb-needs">' + n.join('') + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+  function shNhlAngles() {
+    var bt = shDoc.backtest || {}, nm = shDoc.names || {}, on = shDoc.on || [], sys = shDoc.systems || {}, rows = function(keys) {
+      return '<div class="lb-list">' + keys.map(function(k) {
+        var ss = Object.keys(bt[k] || {}).sort(), all = ss.reduce(function(a, s) { var x = bt[k][s]; return [a[0] + x[0], a[1] + x[1], a[2] + x[2]]; }, [0, 0, 0]);
+        return '<div class="lb-row"><div class="lb-main"><b>' + escHtml(nm[k] || k) + '</b><span>All: ' + shWLU(all) + '</span>' + ss.map(function(s) { return '<span>' + escHtml(s) + ': ' + shWLU(bt[k][s]) + '</span>'; }).join('') + '</div></div>';
+      }).join('') + '</div>'; };
+    var off = Object.keys(bt).filter(function(k) { return on.indexOf(k) < 0; });
+    var no = [['0-0 after the 1st, live Under 4.5', '48-29 this season, but last season those games finished 112-120. Scoring is down this year, so it may just be the season.'],
+      ['5+ goals in the 1st', 'Only 13 games with prices this season, and the three seasons point different ways.'],
+      ['Moneyline after the 1st, better than fair', 'Made money only at the single best price. At the line most books share, it lost last season.'],
+      ['Favorites down two after the 1st', 'Wins are too rare to trust: 43-111, up 8.7 units.']];
+    return '<p class="sh-note">Past games, not live plays. Real prices books had during the intermission.</p><h3 class="lb-h">Live, after the 2nd period</h3>' + rows(on) +
+      (off.length ? '<h3 class="lb-h">Turned off</h3><p class="sh-note">No longer up in both seasons.</p>' + rows(off) : '') +
+      '<h3 class="lb-h">Before the game</h3><div class="lb-list">' + Object.keys(sys).map(function(k) { return '<div class="lb-row"><div class="lb-main"><b>' + escHtml(sys[k].name) + '</b><span>' + escHtml(sys[k].rule) + '</span><span>' + escHtml(sys[k].record) + ' (through Dec 11)</span></div></div>'; }).join('') + '</div>' +
+      '<h3 class="lb-h">Tested, not used</h3><div class="lb-list">' + no.map(function(x) { return '<div class="lb-row"><div class="lb-main"><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; }).join('') + '</div>' +
+      '<p class="sh-note">These came out of about 215 ideas, so some of it is luck. Judge them on the plays since Jan 1, in Results.</p>';
+  }
+  function shNhlSheet() {
+    var gs = shDoc.live || [];
+    return '<h3 class="lb-h">Hockey price sheet</h3><p class="sh-note">For a one-goal game after the 2nd period. Goals more means the live total minus the goals already scored. Bet the Under only at this price or better.</p>' +
+      (gs.length ? '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Game</th><th>1.5 more</th><th>2.5 more</th><th>3.5 more</th></tr>' + gs.map(function(g) {
+        return '<tr><td>' + escHtml(g.away) + ' @ ' + escHtml(g.home) + '</td>' + ['1.5', '2.5', '3.5'].map(function(m) { var f = (g.fair || {})[m]; return '<td>' + (f ? shPrice(shAm(f)) : '-') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' : '<p class="lb-empty">No games left today.</p>');
   }
   // Live calculator (Chris, Dec 20: "a lot of books don't put out 2nd halves, just live numbers"): turn the live full-game
   // line and total plus the score into the rest-of-game number, and set it against the 2nd-half baseline.
@@ -3422,8 +3465,8 @@
     document.getElementById('shSports').innerHTML = (shTab === 'results' ? '<div><button type="button" data-sh-sport="all" aria-pressed="' + (shSport === 'all') + '">All</button></div>' : '') + SH_GROUPS.map(function(g) { return '<div><span>' + g[0] + '</span>' + g[1].map(function(x) { return '<button type="button" data-sh-sport="' + x[0] + '" aria-pressed="' + (x[0] === shSport) + '"' + (x[2] ? ' aria-label="' + x[1] + '"><span class="lb-nm">' + x[1] + '</span><span class="lb-ab">' + x[2] + '</span>' : '>' + x[1]) + '</button>'; }).join('') + '</div>'; }).join('');
     if (!htDoc) { b.innerHTML = '<p class="lb-empty">Loading\u2026</p>'; htLoad(); return; }
     if (shTab === 'how') { b.innerHTML = shHow(); return; }
-    if (ml) { b.innerHTML = shMoneyline(); return; }
-    if (shSport === 'all') { b.innerHTML = shResults(); return; }
+    if (ml && !(shSport === 'nhl' && shTab === 'results')) { b.innerHTML = shMoneyline(); return; }
+    if (shSport === 'all' || shSport === 'nhl') { b.innerHTML = shResults(); return; }
     if (!shDoc) { b.innerHTML = '<p class="lb-empty">Loading\u2026</p>'; return; }
     if (shDoc.missing) { b.innerHTML = '<p class="lb-empty">Nothing built for this sport yet; the next refresh writes it.</p>'; return; }
     b.innerHTML = shTab === 'plays' ? shPlays() : shTab === 'results' ? shResults() : shTab === 'calc' ? shCalcView() : shTab === 'angles' ? shAngles() : shLeaders();
@@ -3431,7 +3474,7 @@
   function shLoad() {
     var st = document.getElementById('shStatus'), btn = document.getElementById('shReload'), want = shSport;
     shDoc = null; shRender();
-    if (want === 'nhl' || want === 'mlb' || want === 'all') { st.textContent = ''; return; }
+    if (want === 'mlb' || want === 'all') { st.textContent = ''; return; }
     callWorker('/second/get', { sport: want }, st, btn, 'Loading', '').then(function(res) {
       if (want !== shSport) return;   // another sport was picked while this one loaded
       shDoc = res.body || {}; shRender();

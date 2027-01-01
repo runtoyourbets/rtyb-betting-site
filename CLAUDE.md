@@ -1488,6 +1488,13 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   days, since Dec 20, the week by bet (spreads, Overs, Unders, Second Wind) and by sport. Sent once each (private halftime/recap.json) to config/telegram.json recap_chat, Chris's own chat; the morning one goes to the plays group too (Chris, Dec 31: "in the morning only").
 - Results opens on All (Chris, Jan 1: "I want to see an all"): every sport's plays together (Results only; the other tabs are one sport), By sport tiles, the sport
   on each row; a Second Wind category (the play's `wind`, since Dec 30) with its reason on the row; How it works explains Second Wind and its four bets (SH_WIND, keep it in step with second_half.TAGS).
+- Hockey (Chris, Jan 1: "get all NHL angles up... full unit plays... all the alerts"; scripts/nhl_live.py, the Worker's nhlScan, tests/test_nhl_live.py):
+  after the 2nd period, one-goal lead = live game Under at the consensus price when it's no worse than fair (218-115, +27.1u), two-goal lead = live Over
+  at 2.5 more goals (228-205, +14.1u); both up in both seasons at the shared line, recounted every build. Plus the four Edge pregame spots, each sent
+  once from 10 AM ET (the 1P moneyline waits for confirmed goalies or the last hour; spots that conflict are left out). 1 unit each; Telegram to Chris's
+  own chat, not the group. Left out: 0-0 after the 1st Under 4.5 (48-29 this season, 112-120 last), 5+ goals in the 1st, "2+ points better than
+  fair" (only the single best price made money), the moneyline after the 1st. Next: last season's prices after the 1st (about 26,000 credits) for
+  2 goals in the 1st -> 2nd period Over 1.5 (113-57, +11.3u this season at the shared line).
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 

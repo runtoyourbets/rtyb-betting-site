@@ -682,6 +682,11 @@ def halftime_feed(docs, now):
                        'hfull': (nm.get(g['team']) or [None, None, None])[-1], 'afull': (nm.get(g['opp']) or [None, None, None])[-1],
                        'base': g['base'], 'btot': g['btot'], 'gline': g['gline'], 'gtot': g['gtot'],
                        'tags': g.get('pre') or [], 'spots': spots.get(g['id'], [])} for g in games]}
+    try:   # hockey (Chris, Jan 1): the 2nd intermission and the pregame Edge spots
+        import nhl_live
+        feed['sports']['nhl'] = nhl_live.build(now)
+    except Exception as e:   # noqa: BLE001
+        print(f'hockey live betting: skipped ({e!r})')
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'halftime_feed.json'), 'w', encoding='utf-8') as fh:
         json.dump(feed, fh, separators=(',', ':'))
@@ -705,6 +710,8 @@ def halftime_results(rs_by, now):
         for r in rs:
             if r['final'] and r['side'] == 'home':
                 byk[(key, r['id'])] = r
+    import nhl_live
+    nhl_live.grade_all(plays)   # hockey plays are graded on the game itself
     for pl in plays:
         r = byk.get((pl.get('sport'), pl['id']))
         if not r:
