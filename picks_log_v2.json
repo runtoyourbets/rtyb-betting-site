@@ -13952,12 +13952,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-31T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910231|1q|total|lo": {
    "against": 0,
@@ -14004,12 +14005,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-31T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8
   },
   "nba|401910231|game|total|hi": {
    "against": 0,
@@ -14056,13 +14058,14 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-31T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8929
   },
   "nba|401910232|1q|total|lo": {
    "against": 0,
@@ -40896,12 +40899,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9434
   },
   "ncaab|401927753|game|ats|home": {
    "against": 0,
@@ -47411,6 +47415,120 @@
    ],
    "tier": "A",
    "units": 0.885
+  },
+  "nfl|401873156|1q|ats|away": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "bal",
+   "close": {
+    "line": 3.5,
+    "price": -112
+   },
+   "clv": 0.1151,
+   "clv_line": -5.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E4",
+    "E1",
+    "E5",
+    "E1",
+    "E4",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 10,
+   "game": "401873156",
+   "home": "cin",
+   "id": "nfl|401873156|1q|ats|away",
+   "line": -1.5,
+   "lines": [
+    "BAL 1Q ats, 5 straight W",
+    "CIN 1Q ats, season badge 27% (4-11) +5.62u",
+    "League: Back big underdogs 57% (50-37) +9.56u"
+   ],
+   "mkt": "ats",
+   "net": 10,
+   "other": null,
+   "pick": "BAL 1Q Spread -1.5",
+   "posted": "2026-12-27T22:07Z",
+   "price": 142,
+   "says": [
+    "CIN has covered the 1st-quarter spread in just 4 of 15 this season (27%).",
+    "BAL has covered 5 straight 1st-quarter spreads.",
+    "League trend: backing big underdogs is 50-37 (57%) this season.",
+    "BAL has covered the 1st-quarter spread in 9 of 15 this season.",
+    "Matchup: BAL usually covers the 1st quarter and CIN usually doesn't (Mismatch).",
+    "CIN has failed to cover 4 straight 1st-quarter spreads.",
+    "Due: league-wide, 1st quarter underdogs have hit 31% last week, against 53% on the season."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2027-01-01T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Due"
+   ],
+   "tier": "A"
+  },
+  "nfl|401873156|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "bal",
+   "close": {
+    "line": 52.0,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.5,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401873156",
+   "home": "cin",
+   "id": "nfl|401873156|game|total|hi",
+   "line": 50.5,
+   "lines": [
+    "BAL GAME total, leans O 10 of 15",
+    "CIN GAME total, leans O 9 of 15",
+    "CIN GAME total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 50.5",
+   "posted": "2026-12-27T01:06Z",
+   "price": -110,
+   "says": [
+    "BAL has gone Over in 10 of 15 this season.",
+    "CIN has gone Over in 9 of 15 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "CIN has gone Over in 3 straight games.",
+    "Due: league-wide, full-game Overs have hit 19% last week, against 52% on the season."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2027-01-01T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
