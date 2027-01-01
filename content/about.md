@@ -1,6 +1,6 @@
 ---
 title: About Run To Your Bets
-description: Why Chris built Run To Your Bets: clean stats, trends and streaks for first quarters, first halves, first periods and first innings, the bets that cash sooner.
+description: Why we built Run To Your Bets: clean stats, trends and streaks for first quarters, first halves, first periods and first innings, the bets that cash sooner.
 lead: Simplicity is underrated. So is getting paid by the 2nd quarter.
 ---
 
