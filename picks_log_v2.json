@@ -14112,14 +14112,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2027-01-01T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Tired"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910233|game|ats|home": {
    "against": 1,
@@ -14168,14 +14169,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2027-01-01T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nba|401910234|game|total|hi": {
    "against": 0,
@@ -41008,12 +41010,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2027-01-01T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401928362|game|total|hi": {
    "against": 0,
@@ -67373,7 +67376,7 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2027-01-01T01:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
@@ -67381,7 +67384,8 @@
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5263
   }
  },
  "v": 2
