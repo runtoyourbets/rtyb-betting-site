@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "bef9fe5e421e4d3abf7ffe902d9276abde71c3e8",
-   "updated": "2027-01-01T12:10:59Z"
+   "hash": "518243e07ba58e242bfde8bb811eb0953f66722b",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "college-baseball/": {
    "hash": "41956f534b65f04e3dd534edc085eebaf30d6f79",
@@ -45,20 +45,20 @@
    "updated": "2027-01-01T03:35:29Z"
   },
   "college-basketball/": {
-   "hash": "391efe79c6f9ecd1f02593c7e4b41058b11cc055",
-   "updated": "2027-01-01T12:10:59Z"
+   "hash": "cea29969d54cce55ef54a409af12cf2d3dd521cf",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "college-basketball/parlays/": {
    "hash": "ed4f7b09b40a43f78c65554a6bcdcede89341ebe",
    "updated": "2027-01-01T11:30:06Z"
   },
   "college-basketball/picks/": {
-   "hash": "f85d88b7167fcbf426a92547c5b7e8e2771b9804",
-   "updated": "2027-01-01T11:30:06Z"
+   "hash": "4c44bf8df95c71b95c723a39ac0f90fac134ea84",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "college-football/": {
-   "hash": "0e11def7ca212f330b4ed6b7f4ec204967bc3ce3",
-   "updated": "2027-01-01T12:10:59Z"
+   "hash": "df53c298c14e8c2292da9db29cb84f27cc409dfb",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "college-football/parlays/": {
    "hash": "49c64198e10346a61a6421ad13751974faf0ddbb",
@@ -93,8 +93,8 @@
    "updated": "2027-01-01T11:30:06Z"
   },
   "nfl/": {
-   "hash": "2ecfc3af07b4fbff6fa679aaa9e675ce7a7a2eb0",
-   "updated": "2027-01-01T12:10:59Z"
+   "hash": "1e07eb7a3eac772fc11c4d6a9e3d355a339599dc",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "nfl/parlays/": {
    "hash": "0a0017dfa02b750f2af1d9ea80415654f2bcc7f8",
@@ -105,8 +105,8 @@
    "updated": "2027-01-01T11:30:06Z"
   },
   "nhl/": {
-   "hash": "e0bbc5f376326c06817ed3cbe34ca46986b05b13",
-   "updated": "2027-01-01T12:10:59Z"
+   "hash": "679cb760451aa90f3db12bb540e3d03f192c1fe7",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "nhl/parlays/": {
    "hash": "d08066c6619b3c9b3a1da09a79ac751ac0c10504",
@@ -125,8 +125,8 @@
    "updated": "2027-01-01T11:30:06Z"
   },
   "picks/": {
-   "hash": "5e7062b87100fa5906b76c44094e82468e9fb73d",
-   "updated": "2027-01-01T11:30:06Z"
+   "hash": "266b4d9878397783e5d0a45c6a9465ffbe91ee13",
+   "updated": "2027-01-01T12:40:37Z"
   },
   "wnba/": {
    "hash": "c4e36ecaa5c4be6794883904ed0afc7ca400e2de",
