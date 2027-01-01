@@ -90,6 +90,38 @@ class Stories(unittest.TestCase):
         self.assertIn('late_winner_flip', x['tags'])
 
 
+    def test_how_it_ended(self):   # Chris, Jan 1: Utah's two late goals in the Winter Classic
+        n = night('nhl')
+        n.first = {'key': '1p', 'label': '1st Period'}
+        row = lambda per, t, home, who: [per, t, 3, home, 0, 0, 'wrist', '1551', 9, who]
+        n.nhl = {'1': {'a': 'COL', 'h': 'UTA', 'as': 1, 'hs': 2, 'ev': 'NHL Winter Classic', 'n': {'5': 'Clayton Keller'},
+                       's': [row(2, 100, 0, 4), row(3, 600, 1, 5), row(3, 1115, 1, 6)]}}
+        x = n.game(game('col', 'uta', 1, 2, -1.5, 6.5, -127, 116))
+        self.assertEqual(x['note'], 'NHL Winter Classic')
+        self.assertEqual(x['finish'], ['Uta goal by Clayton Keller with 10:00 left in the 3rd: Col 1, Uta 1',
+                                       'Uta goal with 1:25 left in the 3rd: Col 1, Uta 2'])
+
+    def test_finish_only_when_close(self):
+        n = night()
+        n.pbp = {'1': {'pre2': [110, 112], 'late': [[4, '0:03', 113, 112, 'Brunson three']], 'leaders': []}}
+        x = n.game(game('ny', 'hou', 113, 112, 1.5, 230.5, 100, -115))
+        self.assertEqual(x['finish'], ['0:03 left in regulation: Brunson three (Ny 113, Hou 112)'])
+        y = n.game(game('ny', 'hou', 130, 112, 1.5, 230.5, 100, -115))
+        self.assertEqual(y['finish'], [])
+
+    def test_neutral_game_reads_vs(self):
+        n = night()
+        x = n.game({**game('usc', 'miss', 24, 35, 7.5, 50.5, 200, -240), 'neutral': True})
+        self.assertEqual(n.row(x, '', ('win', ''), None)['matchup'], 'Usc vs Miss')
+
+
+class SpecialGames(unittest.TestCase):
+    def test_event_name(self):
+        import nhl_pbp
+        self.assertEqual(nhl_pbp.event_of({'specialEvent': {'name': {'default': 'Discover NHL Winter Classic'}}}), 'NHL Winter Classic')
+        self.assertIsNone(nhl_pbp.event_of({}))
+
+
 class Walkthrough(unittest.TestCase):   # Chris's Dec 15 rules
     def test_boat_race_and_came_up_short(self):
         n = night()

@@ -50,6 +50,14 @@ the angle someone may have missed. Every number comes from the facts.
 
 A one-game night (a single bowl, Monday or Thursday night) is one or two short paragraphs. A light night stays short.
 
+## How it ended (Chris, Jan 1)
+
+- A game's `finish` is the play-by-play: who scored, when, and the score after it. Use it for one or two games a sport, where
+  the ending is the story: "Utah was shut out for two periods, then scored twice in the 3rd to win it 2-1". Name the scorer
+  when it's there. Don't list every goal, and don't retell a game nobody had a reason to care about.
+- Name the occasion when a game's `note` has one (the Winter Classic, a bowl, a tournament), once, where the game comes up.
+- No `finish` for a game: don't guess how it ended.
+
 ## Neutral sites (Chris, Jan 1)
 
 - Bowls, Playoff games at a neutral site, conference tournaments, the NCAA Tournament, early-season tournaments and

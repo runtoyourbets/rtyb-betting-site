@@ -113,6 +113,46 @@ def season(s):
     print(f'{s}: {got} new games, {len(have)} in all, {sum(len(g["s"]) for g in have.values())} shot attempts')
 
 
+def event_of(pbp):
+    """A special game's name (the Winter Classic, a Stadium Series game), without the sponsor's "Discover"; else None."""
+    name = ((pbp.get('specialEvent') or {}).get('name') or {}).get('default') or ''
+    return name.replace('Discover ', '').strip() or None
+
+
+def night(days):
+    """The nights' finals for Run It Back (Chris, Jan 1): every goal, scorer and clock, and a special game's name, right
+    after the last game. data_feed/pbp/nhl/{date}.json {"games": {id: game_rows + "ev"}}; only games still missing."""
+    try:
+        with open(os.path.join(ROOT, 'nhl', 'sport.json'), encoding='utf-8') as f:
+            slate = json.load(f).get('games') or {}
+    except (OSError, ValueError):
+        return
+    total = 0
+    for day in days:
+        ids = [str(g['id']) for g in slate.get(day) or [] if g.get('state') == 'final' and g.get('id')]
+        path = os.path.join(ROOT, 'data_feed', 'pbp', 'nhl', f'{day}.json')
+        try:
+            with open(path, encoding='utf-8') as f:
+                doc = json.load(f)
+        except (OSError, ValueError):
+            doc = {'games': {}}
+        todo = [i for i in ids if i not in doc['games']]
+        if not todo:
+            continue
+        with ThreadPoolExecutor(WORKERS) as pool:
+            got = list(pool.map(lambda i: (i, fetch_json(f'https://api-web.nhle.com/v1/gamecenter/{i}/play-by-play', timeout=30)), todo))
+        for i, pbp in got:
+            rec = game_rows(pbp)
+            if rec:
+                rec['s'] = [r for r in rec['s'] if r[2] == 3]   # the goals are all Run It Back needs
+                doc['games'][i] = {**rec, 'd': day, 'ev': event_of(pbp)}
+                total += 1
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(doc, f, separators=(',', ':'))
+    print(f'pbp: {total} hockey games')
+
+
 if __name__ == '__main__':
     for s in (sys.argv[1:] or SEASONS):
         season(s)

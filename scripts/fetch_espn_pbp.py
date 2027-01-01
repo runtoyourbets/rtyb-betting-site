@@ -7,8 +7,8 @@ yesterday and the day before, in basketball and football.
       "late": [[period, "1:23", away, home, "text"], ...]   every score from then on (overtime too),
       "leaders": [{"side": "away"|"home", "name": "Jalen Brunson", "stat": "points", "value": "38"}, ...]}}}
 
-Only games still missing are asked (one call each, no API key). Baseball and hockey are left out: the NHL's
-late goals come from our own play-by-play (scripts/nhl_pbp.py), and College Baseball has no clock.
+Only games still missing are asked (one call each, no API key). Hockey's goals come from the NHL in the same step
+(nhl_pbp.night: the big shot file is saved around midday, hours after Run It Back is written); College Baseball has no clock.
 Runs in the refresh (ESPN isn't reachable from Claude's workspace).
 """
 import json
@@ -32,8 +32,8 @@ STATS = {'basketball': ['points'], 'football': ['passingYards', 'rushingYards', 
 
 def fetch(url):
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'rtyb-fetch/1.0'})
-        with urllib.request.urlopen(req, timeout=20) as r:
+        # Python's default User-Agent, like fetch_sport_games: ESPN's feed rejects our custom label (403 on every game, Dec 13-31)
+        with urllib.request.urlopen(url, timeout=20) as r:
             return json.loads(r.read().decode('utf-8'))
     except Exception as e:   # noqa: BLE001 - one game's failure never stops the rest
         print(f'pbp: {url}: {e}', file=sys.stderr)
@@ -145,6 +145,11 @@ def run(days=None):
             with open(path, 'w', encoding='utf-8') as f:
                 json.dump(doc, f, separators=(',', ':'))
     print(f'pbp: {total} games')
+    try:
+        import nhl_pbp
+        nhl_pbp.night(days)
+    except Exception as e:   # noqa: BLE001 - never stops the rest
+        print(f'pbp: nhl: {e}', file=sys.stderr)
 
 
 if __name__ == '__main__':

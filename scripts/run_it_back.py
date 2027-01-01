@@ -200,6 +200,8 @@ class Night:
             for gid, g in games.items():
                 if g.get('d') == self.night:
                     out[gid] = g
+        for gid, g in self.pbp.items():   # the night's own file, there right after the last game (nhl_pbp.night)
+            out[gid] = {**out.get(gid, {}), **g}
         return out
 
     # one game, everything a story needs
@@ -210,6 +212,8 @@ class Night:
                'note': (g.get('note') or '').split(' - ')[0].strip() or None, 'tags': [], 'start': g.get('start'),
                'ranks': [g.get('ar'), g.get('hr')], 'res': g.get('res') or {}, 'als': g.get('als'), 'hls': g.get('hls'),
                'conf': [self.S.team(a).get('conference'), self.S.team(h).get('conference')]}
+        if g.get('neutral'):
+            out['neutral'] = True   # no real home team (Chris, Jan 1)
         if sa is None or sh is None:
             return out
         al = ((fo.get('ats') or {}).get('away') or {}).get('line')
@@ -241,6 +245,8 @@ class Night:
             out['pre2'] = p.get('pre2')
             out['late'] = p.get('late') or []
             out['leaders'] = p.get('leaders') or []
+            if self.key != 'nhl':
+                out['finish'] = self.finish(out)
         self._tags(out)
         return out
 
@@ -255,6 +261,7 @@ class Night:
         if not hit:
             return
         names = hit.get('n') or {}
+        out['note'] = out.get('note') or hit.get('ev')   # the Winter Classic...
         goals = []
         sa = sh = 0
         for r in hit.get('s') or []:
@@ -267,6 +274,30 @@ class Night:
             goals.append({'per': per, 'left': left, 'side': 'home' if home else 'away', 'en': r[8] == 0,
                           'score': [sa, sh], 'who': names.get(str(r[9])) or None})
         out['goals'] = goals
+        out['finish'] = self.finish(out)
+
+    def finish(self, x):
+        """How a close game ended, from the play-by-play, for the writer (Chris, Jan 1: "make these a little bit more
+        original... Utah scored 2 late goals"): hockey's goals in the 3rd and overtime, the last scores of the final 2:00
+        elsewhere. Only games within 2 goals, 6 points in basketball or 8 in football, and any that went past regulation."""
+        final = lambda a, h: f"{x['an']} {a}, {x['hn']} {h}"
+        gap = abs(x['as'] - x['hs'])
+        if self.key == 'nhl':
+            gs = [g for g in x.get('goals') or [] if g['per'] >= 3]
+            if gap > 2 and not any(g['per'] > 3 for g in gs):
+                return []
+            out = []
+            for g in gs:
+                m, s = divmod(int(g['left']), 60)
+                when = f"with {m}:{s:02d} left in the 3rd" if g['per'] == 3 else 'in overtime'
+                who = f" by {g['who']}" if g['who'] else ''
+                out.append(f"{self.side_name(x, g['side'])} {'empty-net goal' if g['en'] else 'goal'}{who} {when}: {final(*g['score'])}")
+            return out
+        late = x.get('late') or []
+        reg = 2 if self.key == 'ncaab' else 4
+        if gap > (8 if self.key in ('nfl', 'ncaaf') else 6) and not any(r[0] > reg for r in late):
+            return []
+        return [f"{r[1]} left in {'overtime' if r[0] > reg else 'regulation'}: {r[4]} ({final(r[2], r[3])})" for r in late[-4:] if r[4]]
 
     def _tags(self, x):
         k = self.key
@@ -707,7 +738,7 @@ class Night:
         return (': ' + ' and '.join(bits)) if bits else ''
 
     def row(self, x, text, pill, side):
-        return {'away': x['away'], 'home': x['home'], 'matchup': f"{x['an']} at {x['hn']}", 'text': text,
+        return {'away': x['away'], 'home': x['home'], 'matchup': f"{x['an']} {'vs' if x.get('neutral') else 'at'} {x['hn']}", 'text': text,
                 'pill': list(pill), 'side': side, 'note': x.get('note')}
 
     def summary(self, xs):
@@ -789,8 +820,10 @@ class Night:
             extra['conferences'] = self.conferences(xs)
         return {'sport': self.key, 'label': sports.seo_name(self.sp), 'summary': self.summary(xs), 'boxes': self.rows(xs),
                 'leaders': self.leaders(xs), **extra,
-                'games': [{k: v for k, v in x.items() if k in ('an', 'hn', 'as', 'hs', 'note', 'tags', 'spread', 'total', 'ml', 'first', 'halves', 'p1')}
-                          for x in xs if x['tags']][:12]}
+                'games': [{k: v for k, v in x.items() if k in ('an', 'hn', 'as', 'hs', 'note', 'tags', 'spread', 'total', 'ml', 'first', 'halves', 'p1', 'neutral', 'finish')
+                           and v not in (None, [])}
+                          for x in sorted([x for x in xs if x['tags'] or x.get('note') or x.get('finish')],
+                                          key=lambda x: -(2 * bool(x.get('note')) + bool(x.get('finish'))))][:14]}
 
 
 def night_facts(night):
