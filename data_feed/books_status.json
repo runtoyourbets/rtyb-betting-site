@@ -2,7 +2,7 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 89,
+    "nba": 100,
     "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
@@ -80,7 +80,7 @@
   },
   "20": {
    "coverage": {
-    "nba": 89,
+    "nba": 96,
     "ncaab": 84,
     "ncaaf": 100,
     "nfl": 100,
@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 91,
+    "nba": 96,
     "ncaab": 0,
     "ncaaf": 45,
     "nfl": 100,
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 91,
+    "nba": 96,
     "ncaab": 0,
     "ncaaf": 45,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 94,
+    "nba": 96,
     "ncaab": 71,
     "ncaaf": 45,
     "nfl": 100,
