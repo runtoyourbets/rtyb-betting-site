@@ -94,13 +94,15 @@ def page(root):
            ('Why is a series price bigger than the price of one game?', 'The better team gets more chances to prove it. A team that wins 60% of its games against you wins a best of 7 about 71% of the time.'),
            ('Why are NHL series prices shorter than NBA series prices?', 'Single hockey games are closer to 50-50. The favorite wins less often, so even seven games leave the underdog a real chance.'),
            ('Is this what the books would post?', 'It is a projection, not a posted price. The books also look at injuries, matchups and how people are betting, and they add their cut.')]
+    steps = (('Price one game', f'The gap between two <a href="{root}{P.HUB}">power ratings</a>, plus the home edge, is a chance to win.'),
+             ('Play out the series', 'We add up every way each team can win it, with each game in the right building.'),
+             ('Turn it into a price', 'A 75% chance to win the series is a fair price of -300. The books add their cut.'))
     return (f'<div class="lr hp-sec" data-lr-root="{root}">{T.head("Series Price Calculator", "If they met right now, what would the series price be? Pick two teams and see our best guess.")}'
+            '<section class="pwr-how" aria-label="How a series price is made"><h2>How a series price is made</h2><ol>'
+            + ''.join(f'<li><b>{i}. {h}</b><span>{x}</span></li>' for i, (h, x) in enumerate(steps, 1)) + '</ol></section>'
             f'<div data-pwr-series>{T.inline("pwr-sdata", D)}<noscript>This tool needs JavaScript.</noscript></div>'
-            '<section class="lr-sec lr-text"><h2>How a series price is made</h2><div class="pwr-half"><div>'
-            f'<p><b>1. Price one game.</b> We start with our <a href="{root}{P.HUB}">power ratings</a>. The gap between the two teams, plus the home edge, is a chance to win at home. Take the edge away and you have the road game.</p>'
-            '<p><b>2. Play out the series.</b> There are only so many ways to get to 4 wins. We add up the chance of every one, with each game in the right building.</p>'
-            '<p><b>3. Turn it into a price.</b> A 75% chance to win the series is a fair price of -300. The books add their cut, so the favorite usually costs more.</p>'
-            '<p>It&rsquo;s a best guess. We don&rsquo;t know who will be hurt or which goalie gets hot, so move a team&rsquo;s rating if you do.</p></div>'
-            f'<div class="st-card pwr-box"><h2>One game or seven?</h2>{why_shorter()}<p>Chance is how often a team wins one game. The rest is its fair price for one game, then a best of 3, 5 and 7. That&rsquo;s why hockey series are shorter prices: most NHL games start near the top of this table.</p></div></div>'
+            '<section class="lr-sec lr-text"><div class="pwr-half">'
+            f'<div class="st-card pwr-box"><h2>One game or seven?</h2>{why_shorter()}<p>Chance is how often a team wins one game. The rest is its fair price for one game, then a best of 3, 5 and 7. That&rsquo;s why hockey series are shorter prices: most NHL games start near the top of this table.</p></div>'
+            f'<div>{T.faq(faq)}</div></div>'
             '<div class="gd-pills">' + ''.join(f'<a class="gd-pill" href="{root}{P.path(k)}">{P.label(k)} Power Ratings</a>' for k in D)
-            + f'<a class="gd-pill" href="{root}{P.MYL}">Make Your Own Line</a><a class="gd-pill" href="{root}{T.SDC}">Sudden Death</a></div></section>{T.faq(faq)}{T.FOOT}</div>{P.script_tag(root)}')
+            + f'<a class="gd-pill" href="{root}{P.MYL}">Make Your Own Line</a><a class="gd-pill" href="{root}{T.SDC}">Sudden Death</a></div></section></div>{P.script_tag(root)}')

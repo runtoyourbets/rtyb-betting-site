@@ -690,7 +690,7 @@ ride_tools.CARDS / HUB_GROUPS), each tool under it with a breadcrumb and a pill 
 the parlay tools under /parlays/. The first night's /let-it-ride/ and /bet-size-simulator/ forward (OLD). In the footer's Resources, the
 phone menu, the site map and llms.txt; ride_tools.strip puts tool pills at the bottom of every futures page (futures_pages.tools) and
 Streaks page (streaks.tools_strip); the guides' Where to go next and the glossary (martingale, fibonacci-betting, paroli, let-it-ride,
-flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Google it means a bonus's wagering requirement. What-ifs only, never "bet this tonight"; the 21+ line on each.
+flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Google it means a bonus's wagering requirement. What-ifs only, never "bet this tonight".
 - /betting-tools/let-it-ride/: Count wins, Hit a goal, Real streak (a team's best run on a bet, every price posted, a cash out slider), a Max
   wager field (0 = no limit) and one plain line: what's left once a book stops you (typical limits, ride_tools.LIMITS; none for a
   market: $1,000). Chris, Dec 28: never name a book or prediction market on these pages (the futures price too): "Every betting
@@ -716,6 +716,9 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
 - Dec 30 (Chris: "its just an index page... don't need it to be sexy"): the hub is plain cards in three groups, no gold cards. The Betting Tools row is six links
   (All, Let It Ride, Sudden Death, Your Line, Bet Size, Parlays); Bet Size and Parlays carry small pills under the row for their own tools
   (nav.TOOL_GROUPS). Then each page, one by one, with him.
+- Dec 31 QA (Chris): never "died", "dead" or "still alive" about a bet or a streak anywhere on the site ("get died off the site"): "ended 11/13" or "active" (tests/test_ride_tools.py WordsTest). No 21+ line at the
+  bottom of a tool page (the footer has it). Sudden Death: logos beside the team, every opponent, the table and the champion (ride_tools.sd_logo). Series Price and Your Line: inputs in a 420px column, answers at --fs-read with the
+  logo ("way too big" before). Series Price opens with How a series price is made in three short steps. Your Line: "Who's at home?" (either team or Neutral) instead of setting the home edge to 0; the sport pills follow the ratings index's order.
 - Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter. (Series Price: built Dec 31.)
 - Page layouts (Chris, Dec 30): inputs left, answer right, on every tool; Let It Ride has no "Each sport's biggest ride" list; Sudden Death puts last
   year's champion beside Future or roll it?; the system pages' streak table sits beside the inputs; FAQs in two columns on a computer; one text size.

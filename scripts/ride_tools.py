@@ -240,10 +240,6 @@ def faq(items):
     return F.faq_block(items)
 
 
-FOOT = ('<p class="dp-21">These are what-ifs, not a plan for tonight. Every betting shop and prediction market sets its own limits, and '
-        'they are always changing. 21+ only. Gambling problem? Call <span class="nw">1-800-GAMBLER</span>.</p>')
-
-
 def order():
     """The sports with a file: in season first, the biggest ride's sport on top."""
     def score(s):
@@ -263,7 +259,7 @@ def ride_page(root):
           ('Will a sportsbook let you keep letting it ride?', 'Not forever. Every betting shop and prediction market sets its own max wager, and they are always changing. Expect a lower one on quarters, periods and halves, often around $500 to $1,000, and a higher one on full games.')]
     return (f'<div class="lr hp-sec" data-lr-tool="letitride" data-lr-root="{root}">{crumb("Let It Ride Calculator", root, LIR)}{head("Let It Ride Calculator", "Roll every win into the next bet and see where it takes you.")}'
             f'{inline("lr-sports", tool_sports())}<div data-lr-app="ride"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
-            f'{faq(qa)}{FOOT}</div>{script_tag(root)}')
+            f'{faq(qa)}</div>{script_tag(root)}')
 
 
 SYSTEMS = [('Flat', 'Bet the same amount every time.', 'You always know what you can lose, and your record is your record.', "It's slow. No single night changes your month."),
@@ -286,7 +282,7 @@ def sim_page(root):
     return (f'<div class="lr hp-sec" data-lr-tool="betsize" data-lr-root="{root}">{crumb("Bet Size Simulator", root, BSS)}{head("Bet Size Simulator", "Same bets, four ways to size them: flat, Martingale, Fibonacci and Paroli. See who ends up ahead.")}'
             f'{inline("lr-sports", tool_sports())}<div data-lr-app="sim"><noscript><p>Turn on JavaScript to use the simulator.</p></noscript></div>'
             f'<section class="lr-sec"><h2>The four systems</h2><div class="lr-learn">{cards}</div>'
-            f'<p class="lr-p lr-after">None of these turn a losing bet into a winning one. They only change how it feels on the way. Open Martingale, Fibonacci or Paroli to track your own bets and get your next one.</p></section>{faq(qa)}{FOOT}</div>{script_tag(root)}')
+            f'<p class="lr-p lr-after">None of these turn a losing bet into a winning one. They only change how it feels on the way. Open Martingale, Fibonacci or Paroli to track your own bets and get your next one.</p></section>{faq(qa)}</div>{script_tag(root)}')
 
 
 # ---------------------------------------------------------------- Sudden Death
@@ -300,7 +296,16 @@ def as_price(mult):
     return ptxt(int(round((mult - 1) * 100)) if mult >= 2 else -int(round(100 / (mult - 1))))
 
 
-def champ_box(kind, c):
+def sd_logo(kind, name, root, size=24):
+    """A team's logo from the short name the tournament uses; '' when it isn't one of ours."""
+    import futures_pages as F
+    import sudden_death as S
+    sp = F.sport(next(k for k, v in S.KINDS.items() if v == kind))
+    t = next((t for t, x in sp.doc['teams'].items() if x.get('short') == name), None)
+    return sp.badge(t, size, root) if t else ''
+
+
+def champ_box(kind, c, root=''):
     """Last year's champion, both ways (Chris, Dec 28: "show examples of these from last year")."""
     import sudden_death as S
     if not c:
@@ -308,21 +313,21 @@ def champ_box(kind, c):
     fut, a, rows = 100 * (1 + c['future'] / 100), 100.0, ''
     for i, (rd, opp, p) in enumerate(c['games'], 1):
         a *= 1 + S.payout(p)
-        rows += f'<li><i>{i}</i><span>{esc(rd)} vs {esc(opp)} <em>{ptxt(p)}</em></span><b>{money(a)}</b></li>'
+        rows += f'<li><i>{i}</i><span>{sd_logo(kind, opp, root)}{esc(rd)} vs {esc(opp)} <em>{ptxt(p)}</em></span><b>{money(a)}</b></li>'
     d = abs(fut - a)
     who = esc(c['short'])
     if d < fut * 0.05:
         verdict = f'It was a wash. {"Rolling it" if a > fut else "The future"} paid {money(d)} more.'
     else:
         verdict = f'{"Rolling it" if a > fut else "The future"} paid {money(d)} more.'
-    return (f'<article class="st-card lr-champ"><h3>{who}, {esc(c["season"])}</h3><p class="lr-lead">{verdict}</p>'
+    return (f'<article class="st-card lr-champ"><h3 class="lr-op">{sd_logo(kind, c["short"], root, 32)}<span>{who}, {esc(c["season"])}</span></h3><p class="lr-lead">{verdict}</p>'
             f'<div class="lr-vs"><div class="lr-box{" lr-win" if fut >= a else ""}"><span>Future at {ptxt(c["future"])}</span><b>{money(fut)}</b></div>'
             f'<div class="lr-box{" lr-win" if a > fut else ""}"><span>Rolled every game</span><b>{money(a)}</b></div></div>'
             f'<ol class="lr-lad">{rows}</ol><p class="lr-note">$100 on {who} to win {esc(c["title"])}. The future is the price {esc(c["when"])}; '
             f'the moneylines are the best we saved for each game.</p></article>')
 
 
-def sd_table(kind, t):
+def sd_table(kind, t, root=''):
     import sudden_death as S
     rows = ''
     for i, x in enumerate(t['teams']):
@@ -330,7 +335,7 @@ def sd_table(kind, t):
         f = 1 + S.payout(x['f'])
         q = m / f
         word = 'Roll it' if q > 1.1 else 'Future' if q < 1 / 1.1 else 'Close'
-        rows += (f'<tr data-sd-row="{i}"><th scope="row"><button type="button">{esc(x["n"])}</button></th><td>{ptxt(x["f"])}</td><td>{as_price(m)}</td>'
+        rows += (f'<tr data-sd-row="{i}"><th scope="row"><button type="button" class="lr-op">{sd_logo(kind, x["n"], root)}<span>{esc(x["n"])}</span></button></th><td>{ptxt(x["f"])}</td><td>{as_price(m)}</td>'
                  f'<td>{word}</td></tr>')
     lead = ('Too early to trust: these get real when the bracket comes out.' if t.get('early') else
             'What each one pays if they win it all. Only as good as our price guesses.')
@@ -340,14 +345,15 @@ def sd_table(kind, t):
 
 def sd_app(kinds, root, champs=True):
     """The calculator for these tournaments ({kind: tournament}); more than one gets pills."""
-    data = {k: {x: v for x, v in t.items() if x != 'champ'} for k, t in kinds.items()}
+    data = {k: {**{x: v for x, v in t.items() if x != 'champ'},
+                'logos': {n: sd_logo(k, n, root) for n in sorted({x['n'] for x in t['teams']} | {z[2] for x in t['teams'] for z in x['r']})}} for k, t in kinds.items()}
     first = next(iter(kinds))
     tabs = ''
     if len(kinds) > 1:
         tabs = '<div class="lr-pills" role="group" aria-label="Tournament">' + ''.join(
             f'<button type="button" class="seg-btn" data-sd-kind="{k}" aria-pressed="{"true" if k == first else "false"}">{esc(t["name"])}</button>' for k, t in kinds.items()) + '</div>'
-    tables = ''.join(f'<div data-sd-pane="{k}"{"" if k == first else " hidden"}>{sd_table(k, t)}'
-                     + (f'<div class="lr-lastyr"><section><h3 class="lr-h3">Last year&rsquo;s champion</h3>{champ_box(k, t["champ"])}</section><section><h3 class="lr-h3">Future or roll it?</h3>{PROS}</section></div>' if champs and t.get('champ') else '') + '</div>'
+    tables = ''.join(f'<div data-sd-pane="{k}"{"" if k == first else " hidden"}>{sd_table(k, t, root)}'
+                     + (f'<div class="lr-lastyr"><section><h3 class="lr-h3">Last year&rsquo;s champion</h3>{champ_box(k, t["champ"], root)}</section><section><h3 class="lr-h3">Future or roll it?</h3>{PROS}</section></div>' if champs and t.get('champ') else '') + '</div>'
                      for k, t in kinds.items())
     return f'<div class="lr" data-lr-root="{root}">{inline("sd-data", data)}{tabs}<div data-lr-app="sudden"></div>{tables}</div>{script_tag(root)}'
 
@@ -368,7 +374,7 @@ def sudden_page(root):
           ('When does rolling it over pay more?', 'When your team is an underdog, or close to it, along the way. You also get to shop for the best price each game and stop whenever you want.'),
           ('Why only the NFL, the College Football Playoff and March Madness?', 'One loss ends it in all three, so a future is really a string of single games. The NBA, NHL and MLB play series, so there is no single moneyline to roll each round.')]
     return (f'<div class="hp-sec lr-page" data-lr-tool="suddendeath">{crumb("Sudden Death Calculator", root, SDC)}{head("Sudden Death Calculator", "Win or go home. Take the future, or roll the moneyline game by game?")}'
-            f'{sd_app(kinds, root)}{faq(qa)}{FOOT}</div>')
+            f'{sd_app(kinds, root)}{faq(qa)}</div>')
 
 
 # ---------------------------------------------------------------- a page a system
@@ -485,7 +491,7 @@ def system_page(rel, root):
     return (f'<div class="lr hp-sec" data-lr-tool="betsize" data-lr-root="{root}">{crumb(h1, root, rel)}{head(h1, sub)}'
             f'<div data-lr-app="next" data-lr-sys="{m}"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
             f'<div class="lr-texts">{text}</div>{results_table(m, name)}<p class="lr-p lr-next"><a href="{root}{BSS}">Try {name} against the other systems in the Bet Size Simulator &rarr;</a></p>'
-            f'{faq(qa)}{FOOT}</div>{script_tag(root)}')
+            f'{faq(qa)}</div>{script_tag(root)}')
 
 
 # ---------------------------------------------------------------- the hub
@@ -522,7 +528,7 @@ def hub_page(root):
           ('Can a betting system make me a winner?', 'No. Bet sizing changes how your wins and losses feel. Better picks and better prices change your results.')]
     return (f'<div class="lr hp-sec" data-lr-root="{root}">{head("Betting Tools", "Free calculators that show what a bet really pays, what it risks and what happens if you keep going.")}'
             f'{secs}<div class="lr-split"><section class="lr-sec"><h2>Which one do I need?</h2><ul class="lr-ask">{ask}</ul></section>'
-            f'<div class="lr-hfaq">{faq(qa)}</div></div><script type="application/ld+json">{json.dumps(ld)}</script>{FOOT}</div>')
+            f'<div class="lr-hfaq">{faq(qa)}</div></div><script type="application/ld+json">{json.dumps(ld)}</script></div>')
 
 
 PAGES = [(HUB, 'Free Sports Betting Tools & Calculators | Run To Your Bets',

@@ -49,7 +49,7 @@ PERSONAS = [
      "Picks with the Rider and Hot badges land here."),
     ('contrarian', 'Contrarian', 'Bets the bounce-back.', 'Due',
      "The Contrarian Bettor goes the other way. When a market runs cold against its season rate, you figure it's due to "
-     "snap back. Overs dead all week? Favorites can't cover? That's your window. You'd rather buy low than chase what "
+     "snap back. Overs cold all week? Favorites can't cover? That's your window. You'd rather buy low than chase what "
      "everyone already sees. Picks with the Due badge land here."),
     ('situational', 'Situational', 'Bets the spot, not the name.', 'Spot · Home Cooking · Road Weary · Tired · Fresh',
      "The Situational Bettor bets the spot, not the name. Home teams that eat at home, road teams at the end of a long "

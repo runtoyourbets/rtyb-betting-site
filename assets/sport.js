@@ -6787,7 +6787,7 @@
   // Rollover Tracker (Chris, Dec 6): $10 on the bet that keeps a run going,
   // every game of it, at the real closing prices (streaks.py rolls). Who's on
   // a roll tonight (the day's teams first), the season's best rolls, and
-  // where rolls died this week. The Streaks pills filter it like the rest.
+  // where rolls ended this week. The Streaks pills filter it like the rest.
   var SK_ROLLS = false;   // hidden while Chris decides what rollovers become (Dec 6); streaks.json still has them
   function skMoney(x) {
     var r = x >= 100 ? Math.round(x) : Math.round(x * 100) / 100;
@@ -6808,12 +6808,12 @@
       return skLine(r, stake + ' rolled to ' + skMoney(r.amt) + ' · ' + skDayLabel(r.a) + ' to ' + skDayLabel(r.b) + (r.alive ? ' · still going' : ''));
     }).join('');
     var died = (R.died || []).filter(ok).slice(0, 5).map(function(r) {
-      return skLine(r, 'Died at ' + skMoney(r.amt) + ' · ' + tcode(r.opp) + ', ' + skDayLabel(r.day));
+      return skLine(r, 'Ended at ' + skMoney(r.amt) + ' · ' + tcode(r.opp) + ', ' + skDayLabel(r.day));
     }).join('');
     var note = '<p class="tp-none">' + stake + ' on the bet that keeps the run going, every winning ticket rolled into the next game, at the real closing prices.</p>';
     return skHead(SK.weekly ? 'Who&rsquo;s on a Roll This Week?' : 'Who&rsquo;s on a Roll Tonight?') + '<div class="st-card sk-card sk-plain">' + body + note + '</div>' +
       (best ? skHead('Best Rolls This Season') + '<div class="st-card sk-card sk-plain"><div class="sk-list">' + best + '</div></div>' : '') +
-      (died ? skHead('Where Rolls Died') + '<div class="st-card sk-card sk-plain"><div class="sk-list">' + died + '</div></div>' : '');
+      (died ? skHead('Where Rolls Ended') + '<div class="st-card sk-card sk-plain"><div class="sk-list">' + died + '</div></div>' : '');
   }
   // the seasons with any record (a season with none loses its pill)
   function skSeasons() { return SK.records.filter(function(x) { return Object.keys(x.list || {}).length; }); }

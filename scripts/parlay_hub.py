@@ -340,5 +340,5 @@ def calc_page_body(rel, depth):
     html_ = (f'<div class="ix pl-page pl-calcpage" id="pl"{' data-lr-tool="parlaycalc"' if k == 'calc' else ' data-lr-tool="roundrobin"' if k == 'rr' else ''}>{head(h1, sub)}'
              f'<section class="ix-group">{tool}</section>'
              f'<p class="pcx-open"><a href="__ROOT__/{DIR}">Today&rsquo;s parlay picks &rarr;</a></p>'
-             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{CALC_JS if k != "pay" else ""}')
+             f'</div>{CALC_JS if k != "pay" else ""}')
     return html_.replace('__ROOT__/', depth)

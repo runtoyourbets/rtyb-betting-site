@@ -116,7 +116,7 @@
         return '<option value="' + t + '"' + (t === cur ? ' selected' : '') + '>' + esc(T[t][0]) + '</option>'; }).join('') + '</select>';
     }
     function step(f, name, v, sub, logo, d) {
-      return '<div class="pwr-stp">' + (logo || '') + '<div class="pwr-sl">' + name + '<small>' + sub + '</small></div><div class="pwr-st"><button type="button" data-f="' + f + '" data-d="-' + d + '" aria-label="Down">-</button><b data-v="' + f + '">'
+      return '<div class="pwr-stp">' + (logo || '') + '<div class="pwr-sl">' + name + (sub ? '<small>' + sub + '</small>' : '') + '</div><div class="pwr-st"><button type="button" data-f="' + f + '" data-d="-' + d + '" aria-label="Down">-</button><b data-v="' + f + '">'
         + (d < 1 ? v.toFixed(1) : v) + '</b><button type="button" data-f="' + f + '" data-d="' + d + '" aria-label="Up">+</button></div></div>';
     }
     function seg(attr, items, cur) {
@@ -128,11 +128,12 @@
       var w = hA ? S.wa : S.wb, l = hA ? S.wb : S.wa, end = play(ph, pr, S.n, w, l), need = (S.n + 1) / 2, win = 0;
       Object.keys(end).forEach(function (k) { if (+k.split('-')[0] === need) win += end[k]; });
       var fav = win >= 0.5 ? H : V, q = Math.max(win, 1 - win), dog = fav === H ? V : H;
+      var lg = function (t) { return T[t][3]; };
       var bx = function (n, v, s) { return '<div class="lr-box"><span>' + n + '</span><b>' + v + '</b><span>' + s + '</span></div>'; };
       var len = {};
       Object.keys(end).forEach(function (k) { var g = +k.split('-')[0] + +k.split('-')[1]; len[g] = len[g] || [0, 0]; len[g][+k.split('-')[0] === need ? 0 : 1] += end[k]; });
       var one = function (p) { return p >= 0.5 ? H + ' ' + fair(p) : V + ' ' + fair(1 - p); };
-      $('[data-sout]', box).innerHTML = '<div class="lr-vs">' + bx('Projected series price', fav + ' ' + fair(q), Math.round(100 * q) + '% to win the series') + bx('The other side', dog + ' ' + fair(1 - q), Math.round(100 * (1 - q)) + '% to win the series') + '</div>'
+      $('[data-sout]', box).innerHTML = '<div class="lr-vs">' + bx('Projected series price', lg(fav === A ? S.a : S.b) + fav + ' ' + fair(q), Math.round(100 * q) + '% to win the series') + bx('The other side', lg(dog === A ? S.a : S.b) + dog + ' ' + fair(1 - q), Math.round(100 * (1 - q)) + '% to win the series') + '</div>'
         + '<div class="st-card pwr-box"><h2>One game</h2><table class="pwr-mini"><tbody><tr><th scope="row">At the ' + H + '</th><td>' + one(ph) + '</td></tr><tr><th scope="row">At the ' + V + '</th><td>' + one(pr) + '</td></tr></tbody></table>'
         + '<p>Home ' + d.edge + ' is worth ' + d.home.toFixed(1) + ' points. ' + (w + l ? 'The series is ' + S.wa + '-' + S.wb + ', ' + A + ' first.' : 'The ' + H + ' have home ' + d.edge + '.') + '</p></div>'
         + '<div class="st-card pwr-box"><h2>How long will it go?</h2><table class="pwr-mini"><thead><tr><th scope="col">Ends in</th><th scope="col">' + H + '</th><th scope="col">' + V + '</th><th scope="col">Either</th></tr></thead><tbody>'
@@ -142,11 +143,11 @@
       var d = D[S.k], T = d.teams;
       box.innerHTML = '';
       box.insertAdjacentHTML('beforeend', '<div class="lr-pills">' + keys.map(function (k) { return '<button type="button" class="seg-btn" data-sk="' + k + '" aria-pressed="' + (k === S.k) + '">' + D[k].name + '</button>'; }).join('') + '</div>'
-        + '<div class="pwr-lines"><div class="st-card pwr-box">' + step('ra', sel('a', S.a), S.ra, 'We have them at ' + T[S.a][1].toFixed(1), T[S.a][3], 0.5) + step('rb', sel('b', S.b), S.rb, 'We have them at ' + T[S.b][1].toFixed(1), T[S.b][3], 0.5)
+        + '<div class="pwr-lines"><div class="st-card pwr-box">' + step('ra', sel('a', S.a), S.ra, '', T[S.a][3], 0.5) + step('rb', sel('b', S.b), S.rb, '', T[S.b][3], 0.5)
         + '<div class="pwr-stp pwr-opt"><div class="pwr-sl"><b>Home ' + d.edge + '</b><small>The better record, unless you change it</small></div>' + seg('data-sh', [['a', esc(T[S.a][0])], ['b', esc(T[S.b][0])]], S.home) + '</div>'
         + '<div class="pwr-stp pwr-opt"><div class="pwr-sl"><b>Best of</b><small>' + d.round + '</small></div>' + seg('data-sn', [[3, '3'], [5, '5'], [7, '7']], S.n) + '</div>'
-        + step('wa', '<b>' + esc(T[S.a][0]) + ' wins</b>', S.wa, 'Games won so far', '', 1) + step('wb', '<b>' + esc(T[S.b][0]) + ' wins</b>', S.wb, 'Games won so far', '', 1)
-        + '<button type="button" class="seg-btn pwr-rst" data-sreset>Start over</button></div><div data-sout data-res aria-live="polite"></div></div>');
+        + step('wa', '<b>' + esc(T[S.a][0]) + ' wins</b>', S.wa, 'So far in the series', '', 1) + step('wb', '<b>' + esc(T[S.b][0]) + ' wins</b>', S.wb, 'So far in the series', '', 1)
+        + '<button type="button" class="seg-btn pwr-rst" data-sreset>Reset to our ratings</button></div><div data-sout data-res aria-live="polite"></div></div>');
       out();
     }
     function first(k) { S.n = 7; pick(k, D[k].open[0], D[k].open[1]); }
@@ -189,9 +190,9 @@
   function find(k, a, h) { return D[k].games.filter(function (g) { return g[0] === a && g[1] === h; })[0]; }
   function start(k, a, h) {   // a game on the board opens on the numbers it was rated at
     var d = D[k], g = find(k, a, h);
-    S = g ? { k: k, a: a, h: h, ra: g[4], rh: g[5], e: g[6], ta: g[7], th: g[8], avg: g[9] }
+    S = g ? { k: k, a: a, h: h, ra: g[4], rh: g[5], e: g[6] || d.home, ta: g[7], th: g[8], avg: g[9] }
       : { k: k, a: a, h: h, ra: d.teams[a][1], rh: d.teams[h][1], e: d.home, ta: d.teams[a][2], th: d.teams[h][2], avg: d.avg };
-    S.oa = S.ra; S.oh = S.rh;
+    S.at = S.at0 = g && !g[6] ? 'n' : 'h';   // who's at home: a, h or n (a neutral site)
   }
   function first(k) {
     var g = D[k].games[0], t = Object.keys(D[k].teams);
@@ -204,48 +205,46 @@
     }).join('');
   }
   function row(k, name, v, sub, logo) {
-    return '<div class="pwr-stp">' + (logo || '') + '<div class="pwr-sl">' + name + '<small>' + sub + '</small></div>'
+    return '<div class="pwr-stp">' + (logo || '') + '<div class="pwr-sl">' + name + (sub ? '<small>' + sub + '</small>' : '') + '</div>'
       + '<div class="pwr-st"><button type="button" data-m="' + k + '" data-d="-0.5" aria-label="Down half a point">-</button><b data-val="' + k + '">' + v.toFixed(1) + '</b>'
       + '<button type="button" data-m="' + k + '" data-d="0.5" aria-label="Up half a point">+</button></div></div>';
   }
-  function sel(side, cur) { return '<select data-side="' + side + '" aria-label="' + (side === 'a' ? 'Away' : 'Home') + ' team">' + opts(cur) + '</select>'; }
+  function sel(side, cur) { return '<select data-side="' + side + '" aria-label="' + (side === 'a' ? 'First' : 'Second') + ' team">' + opts(cur) + '</select>'; }
   function out() {
-    var d = D[S.k], T = d.teams, A = T[S.a][0], H = T[S.h][0], m = r1(S.rh - S.ra + S.e), x = half(Math.abs(m)), fav = m >= 0 ? H : A;
-    var tot = half(r1(S.avg + S.ta + S.th)), g = find(S.k, S.a, S.h);
-    var bs = '', bt = '';
+    var d = D[S.k], T = d.teams, the = /^ncaa/.test(S.k) ? '' : 'the ', edge = S.at === 'n' ? 0 : S.at === 'h' ? S.e : -S.e;
+    var m = r1(S.rh - S.ra + edge), x = half(Math.abs(m)), F = m >= 0 ? S.h : S.a, O = F === S.h ? S.a : S.h, k = F === S.h ? 1 : -1;
+    var n = function (t) { return esc(T[t][0]); }, lg = function (t) { return T[t][3]; }, fav = lg(F) + n(F);
+    var tot = half(r1(S.avg + S.ta + S.th)), g = S.at === S.at0 ? find(S.k, S.a, S.h) : null, bs = '', bt = '', bm = '', pl = '';
     if (g) {
-      bs = 'The books: ' + (g[2] === 0 ? 'pick&rsquo;em' : esc(g[2] < 0 ? H : A) + ' -' + Math.abs(g[2]));
+      bs = 'The books: ' + (g[2] === 0 ? 'pick&rsquo;em' : n(g[2] < 0 ? S.h : S.a) + ' -' + Math.abs(g[2]));
       bt = g[3] != null ? 'The books: ' + g[3] : '';
+      if (g[10] != null) bm = 'The books: ' + (g[11] <= g[10] ? n(S.h) + ' ' + px(g[11]) : n(S.a) + ' ' + px(g[10]));
     }
-    var q = chance(d, Math.abs(m)), bm = '', pl = '';
-    if (g && g[10] != null) bm = 'The books: ' + (g[11] <= g[10] ? esc(H) + ' ' + px(g[11]) : esc(A) + ' ' + px(g[10]));
+    var q = chance(d, Math.abs(m));
     if (d.ml) pl = 1 / (1 + Math.exp(-(d.puck[0] + d.puck[1] * Math.log(q / (1 - q)))));
-    var box = function (n, v, sub) { return '<div class="lr-box"><span>' + n + '</span><b>' + v + '</b><span>' + sub + '</span></div>'; };
-    var money = box('Projected moneyline', esc(fav) + ' ' + fair(q), bm);
-    $('[data-res]', tool).innerHTML = '<div class="lr-vs pwr-three">' + (d.ml ? money + box('Projected ' + d.w.line, esc(fav) + ' -1.5<br>' + fair(pl), 'Wins by 2 or more ' + Math.round(100 * pl) + '%')
-      : box('Projected spread', x ? esc(fav) + ' -' + x : 'Pick&rsquo;em', bs) + money)
-      + '<div class="lr-box"><span>Projected total</span><b>' + tot + '</b><span>' + bt + '</span></div></div>'
+    var box = function (h, v, sub) { return '<div class="lr-box"><span>' + h + '</span><b>' + v + '</b><span>' + sub + '</span></div>'; };
+    var tr = function (h, v, big) { return '<tr' + (big ? ' class="pwr-res"' : '') + '><th scope="row">' + h + '</th><td>' + v + '</td></tr>'; };
+    var money = box('Projected moneyline', fav + ' ' + fair(q), bm);
+    $('[data-res]', tool).innerHTML = '<div class="lr-vs pwr-three">' + (d.ml ? money + box('Projected ' + d.w.line, fav + ' -1.5 (' + fair(pl) + ')', 'Wins by 2 or more ' + Math.round(100 * pl) + '%')
+      : box('Projected spread', x ? fav + ' -' + x : 'Pick&rsquo;em', bs) + money) + box('Projected total', tot, bt) + '</div>'
       + '<div class="st-card pwr-box"><h2>How we got there</h2><table class="pwr-mini"><tbody>'
-      + '<tr><th scope="row">' + esc(H) + ' minus ' + esc(A) + '</th><td>' + sg(S.rh - S.ra) + '</td></tr>'
-      + '<tr><th scope="row">Home ' + d.edge + ' edge for ' + (/^ncaa/.test(S.k) ? '' : 'the ') + esc(H) + '</th><td>' + sg(S.e) + '</td></tr>'
-      + '<tr class="pwr-res"><th scope="row">' + (d.ml ? 'Total gap' : m ? esc(fav) + ' by' : 'Even') + '</th><td>' + Math.abs(m).toFixed(1) + '</td></tr>'
-      + '<tr><th scope="row">' + esc(fav) + ' chance to win</th><td>' + (100 * q).toFixed(1) + '%</td></tr>'
-      + '<tr class="pwr-res"><th scope="row">Projected moneyline</th><td>' + fair(q) + '</td></tr>'
-      + '<tr><th scope="row">Average game</th><td>' + S.avg.toFixed(1) + '</td></tr>'
-      + '<tr><th scope="row">' + esc(A) + '</th><td>' + sg(S.ta) + '</td></tr><tr><th scope="row">' + esc(H) + '</th><td>' + sg(S.th) + '</td></tr>'
-      + '<tr class="pwr-res"><th scope="row">Total</th><td>' + r1(S.avg + S.ta + S.th).toFixed(1) + '</td></tr></tbody></table>'
+      + tr(n(F) + ' rating minus ' + n(O), sg(k * (S.rh - S.ra)))
+      + tr(S.at === 'n' ? 'Neutral ' + d.court + ', no home edge' : 'Home ' + d.edge + ' edge for ' + the + n(S.at === 'h' ? S.h : S.a), sg(k * edge))
+      + tr(d.ml ? 'Total gap' : m ? n(F) + ' by' : 'Even', Math.abs(m).toFixed(1), 1)
+      + tr(n(F) + ' chance to win', (100 * q).toFixed(1) + '%') + tr('Projected moneyline', fair(q), 1)
+      + tr('Average game', S.avg.toFixed(1)) + tr(n(S.a), sg(S.ta)) + tr(n(S.h), sg(S.th)) + tr('Total', r1(S.avg + S.ta + S.th).toFixed(1), 1) + '</tbody></table>'
       + '<p>' + (d.ml ? 'We don&rsquo;t rate the ' + d.w.who + '. If a weaker one is starting, take some points off that team.' : 'We round the spread and the total to the nearest half point.') + ' The projected moneyline has no cut in it, so the books&rsquo; favorite usually costs a little more.</p></div>';
   }
   function draw() {
-    var d = D[S.k], T = d.teams;
+    var d = D[S.k], T = d.teams, at = function (v, t) { return '<button type="button" class="seg-btn" data-at="' + v + '" aria-pressed="' + (S.at === v) + '">' + t + '</button>'; };
     tool.innerHTML = '<div class="lr-pills">' + keys.map(function (k) { return '<button type="button" class="seg-btn" data-k="' + k + '" aria-pressed="' + (k === S.k) + '">' + D[k].name + '</button>'; }).join('') + '</div>'
       + '<div class="pwr-lines"><div class="st-card pwr-box">'
-      + (d.games.length ? '<label class="lr-f">A game on the board<select data-game><option value="">Pick your own teams</option>' + d.games.map(function (g, i) {
-        return '<option value="' + i + '"' + (g[0] === S.a && g[1] === S.h ? ' selected' : '') + '>' + esc(T[g[0]][0]) + ' at ' + esc(T[g[1]][0]) + '</option>'; }).join('') + '</select></label>' : '')
-      + row('ra', sel('a', S.a), S.ra, 'Away. We have them at ' + S.oa.toFixed(1), T[S.a][3])
-      + row('rh', sel('h', S.h), S.rh, 'Home. We have them at ' + S.oh.toFixed(1), T[S.h][3])
-      + row('e', '<b>Home ' + d.edge + ' edge</b>', S.e, 'Set it to 0 for ' + (d.ml ? d.w.off : 'a neutral ' + d.court))
-      + '<button type="button" class="seg-btn pwr-rst" data-reset>Back to our ratings</button></div><div data-res aria-live="polite"></div></div>';
+      + (d.games.length ? '<label class="lr-f">Start with a real game<select data-game><option value="">Choose a game</option>' + d.games.map(function (g, i) {
+        return '<option value="' + i + '"' + (g[0] === S.a && g[1] === S.h ? ' selected' : '') + '>' + esc(T[g[0]][0]) + (g[6] ? ' at ' : ' vs ') + esc(T[g[1]][0]) + '</option>'; }).join('') + '</select><small>Or pick any two teams below.</small></label>' : '')
+      + row('ra', sel('a', S.a), S.ra, '', T[S.a][3]) + row('rh', sel('h', S.h), S.rh, '', T[S.h][3])
+      + '<div class="pwr-stp pwr-opt"><div class="pwr-sl"><b>Who&rsquo;s at home?</b></div><div class="seg-toggle" role="group" aria-label="Who is at home">' + at('a', esc(T[S.a][0])) + at('h', esc(T[S.h][0])) + at('n', 'Neutral') + '</div></div>'
+      + (S.at === 'n' ? '' : row('e', '<b>Home ' + d.edge + ' edge</b>', S.e, 'Points for the home team', ''))
+      + '<button type="button" class="seg-btn pwr-rst" data-reset>Reset to our ratings</button></div><div data-res aria-live="polite"></div></div>';
     out();
   }
   tool.addEventListener('click', function (e) {
@@ -256,7 +255,8 @@
       if (f === 'e') S.e = Math.max(0, S.e);
       $('[data-val="' + f + '"]', tool).textContent = S[f].toFixed(1);
       out();
-    } else if (k) { first(k.getAttribute('data-k')); draw(); }
+    } else if (e.target.closest('[data-at]')) { S.at = e.target.closest('[data-at]').getAttribute('data-at'); draw(); }
+    else if (k) { first(k.getAttribute('data-k')); draw(); }
     else if (e.target.closest('[data-reset]')) { start(S.k, S.a, S.h); draw(); }
   });
   tool.addEventListener('change', function (e) {

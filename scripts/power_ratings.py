@@ -960,7 +960,7 @@ def pages(now=None):
 # ------------------------------------------------------------------ Make Your Own Line
 def line_page(root):
     import ride_tools as R
-    docs = {k: d for k in KEYS for d in [load(k)] if d}
+    docs = {k: d for k in HUB_ORDER for d in [load(k)] if d}
     if not docs:
         return ''
     data = {}
@@ -981,9 +981,9 @@ def line_page(root):
             f'<div data-pwr-line>{R.inline("pwr-data", data)}<noscript>This tool needs JavaScript.</noscript></div>'
             f'<section class="lr-sec lr-text"><h2>How it works</h2><p>Both teams start at our power rating, where 100 is the baseline. The gap between them is the spread on a neutral court or field. That gap is also a chance to win, and the chance is what makes the moneyline.</p>'
             f'<p>Hockey and baseball have no point spread to start from, so the gap goes straight to the chance to win. In a close game, 1 point is about 1%. The puck line and the run line ask how often the favorite wins by 2 or more.</p>'
-            f'<p>Somebody hurt? Think a team is better than we do? Move the number and the line moves with it. Set the home edge to 0 for a neutral site.</p>'
+            f'<p>Somebody hurt? Think a team is better than we do? Move the number and the line moves with it. Pick who&rsquo;s at home, or Neutral for a game like the Super Bowl.</p>'
             f'<div class="gd-pills">' + ''.join(f'<a class="gd-pill" href="{root}{path(k)}">{label(k)} Power Ratings</a>' for k in docs)
-            + f'<a class="gd-pill" href="{root}{GUIDE}">How Power Ratings Work</a></div></section>{R.faq(faq)}{R.FOOT}</div>{script_tag(root)}')
+            + f'<a class="gd-pill" href="{root}{GUIDE}">How Power Ratings Work</a></div></section>{R.faq(faq)}</div>{script_tag(root)}')
 
 
 def script_tag(root):

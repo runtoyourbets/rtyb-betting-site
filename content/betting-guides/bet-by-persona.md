@@ -33,7 +33,7 @@ The Momentum Bettor rides what's working. A team that's covered four straight 1s
 
 ### Contrarian Bettor
 
-The Contrarian Bettor goes the other way. When a market runs cold against its season rate, you figure it's due to snap back. Overs dead all week? Favorites can't cover? That's your window. You'd rather buy low than chase what everyone already sees. Picks with the Due badge land here.
+The Contrarian Bettor goes the other way. When a market runs cold against its season rate, you figure it's due to snap back. Overs cold all week? Favorites can't cover? That's your window. You'd rather buy low than chase what everyone already sees. Picks with the Due badge land here.
 
 ### Situational Bettor
 

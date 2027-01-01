@@ -111,17 +111,17 @@
       function real() {
         var d = files[S.sp], i = S.bet, b = runsOf(d.teams[S.team][1], i).sort(function(x, y) { return grow(y.g, i) - grow(x.g, i); })[0], st = val('s', 100), c = q('[data-f="c"]');
         if (!b) { el('out').innerHTML = '<p class="lr-lead">No wins on this bet ' + d.when + '.</p>'; c.max = 1; out('c', '-'); return; }
-        var N = b.g.length, died = Array.isArray(b.end), mx = N + (died ? 1 : 0);
+        var N = b.g.length, over = Array.isArray(b.end), mx = N + (over ? 1 : 0);
         if (!S.cash || S.cash > mx) S.cash = N;
         c.max = mx; c.value = S.cash;
         var n = S.cash, bust = n > N, full = st * grow(b.g, i), a = st, posted = d.bets[i][2], max = val('m', 0), lim = max || posted || 1000;
         out('c', bust ? 'One more...' : 'Game ' + n + ' of ' + N);
         var rows = b.g.map(function(z, x) { var w = z[2 + 2 * i] / 1000; a *= 1 + w; return '<li class="' + (x + 1 > n ? 'off' : '') + (x + 1 === n ? ' cash' : '') + '"><i>' + (x + 1) + '</i><span>' + z[0] + ' ' + esc(z[1]) + ' <em>' + am(w) + '</em></span><b>' + usd(a) + '</b></li>'; }).join('') +
-          (died ? '<li class="dead' + (bust ? ' cash' : ' off') + '"><i>' + (N + 1) + '</i><span>' + b.end[0] + ' ' + esc(b.end[1]) + '</span><b>Lost it all</b></li>' : '');
+          (over ? '<li class="dead' + (bust ? ' cash' : ' off') + '"><i>' + (N + 1) + '</i><span>' + b.end[0] + ' ' + esc(b.end[1]) + '</span><b>Lost it all</b></li>' : '');
         var ws = b.g.slice(0, Math.min(n, N)).map(function(z) { return z[2 + 2 * i] / 1000; }); if (bust) ws.push(-1);
         var h = capped(st, ws, lim);
-        el('out').innerHTML = '<p class="lr-lead">' + esc(d.teams[S.team][0]) + ', ' + esc(d.bets[i][0]) + ': ' + N + ' straight' + (b.end === null ? ' and <b class="lr-up">still going</b>' : '') + '</p><div class="lr-big' + (bust ? ' lr-zero' : '') + '">' + usd(bust ? 0 : st * grow(b.g, i, n)) + '</div>' +
-          '<p class="lr-p">' + (bust ? 'One game too many. ' + usd(full) + ' the night before, nothing after.' : n < N ? 'You cashed out early. Riding all ' + N + ' was worth ' + usd(full) + '.' : died ? 'The top. The next game, ' + b.end[0] + ' ' + esc(b.end[1]) + ', lost.' : b.end === null ? 'Would you let it ride one more?' : 'The run stops there because the next game had no saved price.') + '</p>' +
+        el('out').innerHTML = '<p class="lr-lead">' + esc(d.teams[S.team][0]) + ', ' + esc(d.bets[i][0]) + ': ' + N + ' straight' + (b.end === null ? ', <b class="lr-up">active</b>' : '') + '</p><div class="lr-big' + (bust ? ' lr-zero' : '') + '">' + usd(bust ? 0 : st * grow(b.g, i, n)) + '</div>' +
+          '<p class="lr-p">' + (bust ? 'One game too many. ' + usd(full) + ' the night before, nothing after.' : n < N ? 'You cashed out early. Riding all ' + N + ' was worth ' + usd(full) + '.' : over ? 'The top. The next game, ' + b.end[0] + ' ' + esc(b.end[1]) + ', lost.' : b.end === null ? 'Would you let it ride one more?' : 'The run stops there because the next game had no saved price.') + '</p>' +
           '<p class="lr-p">' + (h.hit ? 'With a ' + usd(lim) + ' limit, you end with <b>' + usd(h.m) + '</b>. You hit it at game ' + h.hit + ' and bank the rest after that' + (bust ? ', so the loss only costs you one bet' : '') + '.' : 'You never reach the ' + usd(lim) + ' limit on this one.') +
           (max ? '' : ' That limit is our estimate. They\'re different everywhere and always changing.') + '</p><ol class="lr-lad">' + rows + '</ol>';
       }
@@ -144,7 +144,7 @@
           el('rolls').innerHTML = topOf(d, S.kind).map(function(x, n) {
             var open = !n && !S.kind;   /* the biggest one is open to everybody */
             return '<button type="button" class="lr-roll" data-roll="' + x.t + '|' + x.i + '"' + (open ? '' : ' data-lr-real') + '><b>' + usd(x.a) + '</b><strong>' + esc(d.teams[x.t][0]) + ', ' + esc(d.bets[x.i][0]) + '</strong><span>' + x.r.g.length + ' straight, ' +
-              (x.r.end === null ? '<em class="lr-up">still alive</em>' : x.r.end === 'gap' ? 'ended' : '<em class="lr-dn">died ' + x.r.end[0] + '</em>') + '</span></button>';
+              (x.r.end === null ? '<em class="lr-up">active</em>' : x.r.end === 'gap' ? 'ended' : 'ended ' + x.r.end[0]) + '</span></button>';
           }).join('');
         });
       }
@@ -336,17 +336,18 @@
     function suddenApp() {
       var X = JSON.parse(box.querySelector('[data-sd-data]').textContent), S = { k: Object.keys(X)[0], t: 0, s: 100 };
       app.innerHTML = '<div class="lr-two"><div class="st-card lr-in" data-el="in"></div><div class="lr-out" data-el="out" aria-live="polite"></div></div>';
+      function logo(n) { return X[S.k].logos[n] || ''; }
       function inputs() {
         var K = X[S.k], t = K.teams[S.t] || K.teams[S.t = 0];
-        el('in').innerHTML = sel('t', 'Team', K.teams.map(function(v, i) { return [i, v.n]; }), S.t) + '<div class="lr-row">' + field('s', 'Your bet ($)', S.s) + pfield('f', 'Future price', t.f) + '</div><p class="lr-note">Best ' + esc(K.prize) + ' price we found today.</p>' +
-          t.r.map(function(z, i) { return '<label class="lr-rd"><span><b>' + esc(z[0]) + '</b>' + (z[3] === 2 ? 'likely ' : 'vs ') + esc(z[2]) + (z[3] === 1 ? ', posted' : '') + '</span>' + pbox('r' + i, z[1]) + '</label>'; }).join('') + field('m', 'Max wager per game ($)', 0, '0 means no limit.') + '<p class="lr-note">' + esc(K.note) + '</p>';
+        el('in').innerHTML = '<div class="lr-who">' + logo(t.n) + sel('t', 'Team', K.teams.map(function(v, i) { return [i, v.n]; }), S.t) + '</div>' + '<div class="lr-row">' + field('s', 'Your bet ($)', S.s) + pfield('f', 'Future price', t.f) + '</div><p class="lr-note">Best ' + esc(K.prize) + ' price we found today.</p>' +
+          t.r.map(function(z, i) { return '<label class="lr-rd"><span><b>' + esc(z[0]) + '</b><span class="lr-op">' + logo(z[2]) + (z[3] === 2 ? 'likely ' : 'vs ') + esc(z[2]) + (z[3] === 1 ? ', posted' : '') + '</span></span>' + pbox('r' + i, z[1]) + '</label>'; }).join('') + field('m', 'Max wager per game ($)', 0, '0 means no limit.') + '<p class="lr-note">' + esc(K.note) + '</p>';
         draw();
       }
       function draw() {
         var K = X[S.k], t = K.teams[S.t], st = S.s = val('s', 100), f = pay(price('f')), fv = st * (1 + f), ws = t.r.map(function(_, i) { return pay(price('r' + i)); }), max = val('m', 0), a = st;
-        var rows = ws.map(function(w, i) { var b = max ? Math.min(a, max) : a; a += b * w; return '<li><i>' + (i + 1) + '</i><span>' + esc(t.r[i][0]) + ': bet ' + usd(b) + ' <em>' + am(w) + '</em></span><b>' + usd(a) + '</b></li>'; }).join('');
+        var rows = ws.map(function(w, i) { var b = max ? Math.min(a, max) : a; a += b * w; return '<li><i>' + (i + 1) + '</i><span>' + logo(t.r[i][2]) + esc(t.r[i][0]) + ': bet ' + usd(b) + ' <em>' + am(w) + '</em></span><b>' + usd(a) + '</b></li>'; }).join('');
         var roll = a > fv, d = Math.abs(a - fv), who = esc(t.n), over = st > K.flim;
-        el('out').innerHTML = '<p class="lr-lead">' + who + ': ' + (Math.round(d) === 0 ? 'both ways pay the same.' : (roll ? 'rolling it' : 'the future') + ' pays ' + usd(d) + ' more at these prices.') + '</p>' +
+        el('out').innerHTML = '<p class="lr-lead lr-op">' + logo(t.n) + '<span>' + who + ': ' + (Math.round(d) === 0 ? 'both ways pay the same.' : (roll ? 'rolling it' : 'the future') + ' pays ' + usd(d) + ' more at these prices.') + '</span></p>' +
           '<div class="lr-vs"><div class="lr-box' + (roll ? '' : ' lr-win') + '"><span>Future at ' + am(f) + '</span><b>' + usd(fv) + '</b></div><div class="lr-box' + (roll ? ' lr-win' : '') + '"><span>Roll it, like ' + (a > st ? am(a / st - 1) : '-') + '</span><b>' + usd(a) + '</b></div></div>' +
           '<div class="st-card"><p class="lr-p">' + (ws.length === 1 ? 'One win to go.' : ws.length + ' wins in a row, and one loss ends it either way.') + '</p><ol class="lr-lad">' + rows + '</ol></div>' +
           '<p class="lr-p"><b>House limits:</b> they are usually lower on futures, often around ' + usd(K.flim) + ', against about ' + usd(K.glim) + ' on ' + esc(K.gwhat) + '.' + (over ? ' You may not get all ' + usd(st) + ' down on the future in one place.' : '') + '</p>';

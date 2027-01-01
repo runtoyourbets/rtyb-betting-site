@@ -3,7 +3,7 @@ title: "How to Bet Parlays: Odds, Payouts and Strategy"
 description: "How a parlay works, how the payout is figured, what happens on a push, same-game parlays, and how Run To Your Bets builds its five parlays from our picks."
 updated: 2026-12-18
 ---
-A parlay ties two or more bets onto one ticket. Every leg has to win for the ticket to cash, and in return it pays more than the legs would on their own. That's the whole deal: more risk, bigger payout, and a ticket that can die on the very first leg.
+A parlay ties two or more bets onto one ticket. Every leg has to win for the ticket to cash, and in return it pays more than the legs would on their own. That's the whole deal: more risk, bigger payout, and a ticket that can be over on the very first leg.
 
 Parlays are where most of the money gets bet, and there's nothing wrong with that. The point of this guide is to know exactly what you're buying.
 

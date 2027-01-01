@@ -134,5 +134,22 @@ class PagesTest(unittest.TestCase):
         self.assertIsNone(re.search('[\u2013\u2014\u2212]', js))
 
 
+class WordsTest(unittest.TestCase):
+    def test_nothing_dies_on_the_site(self):
+        """Chris, Dec 31: "get died off the site": a streak ended or is active."""
+        import glob
+        root = os.path.join(os.path.dirname(__file__), '..')
+        fs = ['scripts/ride_client.js', 'scripts/power_client.js', 'assets/sport.js', 'content/rtyb101.json', 'content/definitions.json']
+        fs += [os.path.relpath(f, root) for g in ('content/betting-guides/*.md', 'content/seo/*.md', 'content/recaps/*/*/*.json') for f in glob.glob(os.path.join(root, g))]
+        for f in fs:
+            with open(os.path.join(root, f), encoding='utf-8') as h:
+                body = h.read().replace('R.died', '').replace('var died', '').replace('(died ?', '').replace("+ died +", '')
+            self.assertNotRegex(body, r'(?i)\bdied\b|still alive', f)
+
+    def test_the_tools_leave_21_to_the_footer(self):
+        for rel, _t, _d, build in T.PAGES:
+            self.assertNotIn('GAMBLER', build('../../'), rel)
+
+
 if __name__ == '__main__':
     unittest.main()

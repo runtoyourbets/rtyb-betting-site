@@ -1259,7 +1259,7 @@ def hub_body(all_docs, root):
             + (f'<h2 class="bb-h2">Coming next</h2><ul class="rc-soon">{soon}</ul>' if soon else ''))
     return (f'<div class="bb-hub rc-page rc-hub"><h1 class="pv-h1 bb-hub-h1">{NAME}</h1>'
             f'<p class="rc-lede">Every week, Tom Andersen and the Run To Your Bets Betting Staff break down every league we cover: who covered, which underdogs '
-            f'barked, where the totals landed, which streaks are still alive and what it all means for the next slate. Each recap carries '
+            f'barked, where the totals landed, which streaks are still active and what it all means for the next slate. Each recap carries '
             f'the week\'s numbers by segment, from the 1st Quarter, 1st Period and 1st Inning to the full game, so you can check every '
             f'story against the data. Start with last night\'s <a href="{root}run-it-back/">Run It Back</a>, then pick your sport below.</p>'
             + secs + '</div>')

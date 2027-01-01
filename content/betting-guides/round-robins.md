@@ -3,7 +3,7 @@ title: "Round Robin Betting Explained: How Round Robins Pay"
 description: "What a round robin bet is, how many tickets 'by 2s' or 'by 3s' makes, what it costs and pays when some legs lose, and how our Wheel parlay uses one."
 updated: 2026-12-18
 ---
-A round robin takes a group of picks and turns them into a set of smaller parlays: every combination of a size you choose. Instead of one ticket that dies on the first loss, you get a bundle of tickets, and some of them can still cash when a leg misses.
+A round robin takes a group of picks and turns them into a set of smaller parlays: every combination of a size you choose. Instead of one ticket that loses on the first miss, you get a bundle of tickets, and some of them can still cash when a leg misses.
 
 It costs more than one parlay, because you're buying every ticket. What you get for it is a second chance.
 
