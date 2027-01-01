@@ -156,7 +156,8 @@ class PagesTest(unittest.TestCase):
     def test_general_titles_from_front_matter(self):
         page = open(os.path.join(ROOT, 'betting-guides', 'btts', 'index.html'), encoding='utf-8').read()
         title = daily.parse(open(os.path.join(guides.CONTENT, 'btts.md'), encoding='utf-8').read())[0]['title']
-        self.assertIn(f'<title>{title}</title>', page.replace('&#x27;', "'"))
+        # general guides' <title> is the front-matter title + " | Run To Your Bets" (Chris, Jan 1)
+        self.assertIn(f'<title>{title} | Run To Your Bets</title>', page.replace('&#x27;', "'"))
         self.assertIn('"FAQPage"', page)
 
 
