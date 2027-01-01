@@ -53,7 +53,7 @@ Thanks for joining!
 
 CD
 
-*Bet what you can afford to lose. 21+. Gambling problem? Call 1-800-GAMBLER.*
+*Bet what you can afford to lose.*
 
 ## Where to go next
 

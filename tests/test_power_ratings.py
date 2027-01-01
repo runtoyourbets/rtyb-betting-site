@@ -71,7 +71,9 @@ class PowerRatingsTest(unittest.TestCase):
             d = doc['last']   # that night, just before midnight ET
             old = P.load(k, datetime(d.year, d.month, d.day, 23, 50, tzinfo=P.front.ET).astimezone(timezone.utc))
             if old:
-                self.assertIn('Final:', P.tonight(k, old, P.sport(k), '../'))
+                box = P.tonight(k, old, P.sport(k), '../')
+                self.assertIn('<tr><th scope="row"><a ', box)   # still up
+                self.assertNotIn('Final', box)   # Chris, Dec 31: no final score in the box
                 self.assertLess(old['last'], d)   # and its result doesn't move the ratings until morning
             P._CACHE.clear()
 

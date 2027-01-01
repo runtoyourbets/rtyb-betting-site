@@ -51,4 +51,4 @@ Picks cover every market we track. They lead with the first inning (NRFI and YRF
 
 ### Are these picks guaranteed winners?
 
-No. Every bet can lose, and past results don't decide the next game. Bet only what you can afford to lose. 21+. If you or someone you know has a gambling problem, call 1-800-GAMBLER.
+No. Every bet can lose, and past results don't decide the next game. Bet only what you can afford to lose.

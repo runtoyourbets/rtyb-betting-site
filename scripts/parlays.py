@@ -480,7 +480,7 @@ def body(sport, sets, root, now_utc):
     import bettor_types
     if 'season_start' in sport.sp and not sports.in_season(sport.sp):   # off-season (Chris, Dec 18): no pills, one line in a larger size
         return (f'<div class="bb-hub pl-page" id="pl"><div class="st-card off-msg"><p>{esc(sports.offseason_line(sport.sp, "Parlays"))}</p></div>'
-                f'{how_section(root)}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>'), {}
+                f'{how_section(root)}</div>'), {}
     items, secs, pills = {}, '', ''
     lab = sports.seo_name(sport.sp)
     names = [('stacked', 'Stacked', bettor_types.stack_icon()), ('all', 'All', '')] + [
@@ -530,7 +530,7 @@ def body(sport, sets, root, now_utc):
                f'<div class="seg-toggle tr-frow" data-plrow="persona" role="group" aria-label="Bet by persona">{pills}</div>'
                f'<div class="seg-toggle tr-frow pl-trow" data-plrow="type" role="group" aria-label="Bet by parlay type" hidden>{tpills}</div></div>')
     return (f'<div class="bb-hub pl-page" id="pl">{filters}{secs}{how_section(root)}'
-            f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{PL_JS}'), items
+            f'</div>{PL_JS}'), items
 
 
 TYPES_KEYS = tuple(t[0] for t in TYPES)

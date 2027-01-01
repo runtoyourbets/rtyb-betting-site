@@ -52,5 +52,4 @@ def body(root, now_utc):
             f'<a href="{root}{au["dj"]["dir"]}">Donovan James (DJ)</a> covers college sports and the pros, and '
             f'<a href="{root}{au["tom"]["dir"]}">Tom Andersen</a> covers basketball and hockey. '
             f'<a href="{root}about/">Read the story behind Run To Your Bets</a> or <a href="{root}contact/">get in touch</a>.</p></section>'
-            '<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p>'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></div>')

@@ -997,7 +997,7 @@ def article_html(a, root, now_utc, arts):
             + (f'<section class="bb-sec pv-body bb-angle"><h2>The Numbers Behind Our Lean</h2>{daily.to_html(a["angle"])}</section>' if (a.get('angle') or '').strip() else '')
             + odds_snapshot(a, root) + trends_block(a, root)
             # no "How we build Best Bets" line (Chris, Dec 14)
-            + links_block(a, root) + daily.FOOT)
+            + links_block(a, root))
     rec = record(arts, now_utc)
     more = sorted([x for x in arts if x['id'] != a['id'] and is_live(x, now_utc)], key=lambda x: x.get('published') or '', reverse=True)[:3]
     tv = (g or {}).get('tv')
@@ -1205,7 +1205,7 @@ def author_html(arts, root, now_utc, who='cd'):
             + f'<section class="bb-sec pv-body bb-au-about"><h2>{h}</h2>{about}'
             f'<p>The numbers under each pick come from the same database as the rest of the site, and every Best Bet goes through the '
             f'<a href="{root}{STAFF_DIR}">Run To Your Bets Betting Staff</a> before it posts. <a href="{root}about/">Read the story behind Run To Your Bets</a>.</p></section>'
-            + f'{daily.FOOT}<script type="application/ld+json">{ld}</script></div>')
+            + f'<script type="application/ld+json">{ld}</script></div>')
 
 
 def row_html(S, now_utc, root, hub=False):

@@ -80,7 +80,6 @@ CARD_DIR = 'assets/preview'
 CARD_W, CARD_H = 600, 315   # CSS px, drawn at 2x: 1200x630
 BIG_LOGO = 320              # px, the card's logos (assets/logos/{sport}/lg/)
 CARD_VERSION = 4            # bump to redraw every card (a .pc-* style change)
-FOOT = daily.FOOT
 
 
 def esc(s):
@@ -1204,7 +1203,7 @@ def article(p, root, days, have):
     return (f'<div class="pv"><article class="pv-main"><p class="pv-label">{label(key, day, piece_week(p))}</p>'
             f'<h1 class="pv-h1">{esc(head)}</h1>' + (f'<p class="pv-dek">{esc(dek)}</p>' if dek else '') +
             f'<p class="pv-by">By RTYB &middot; {published_txt(p)}{esc(what)}</p>{img}'
-            f'<div class="pv-body">{body}</div>{quiet_line(key, day)}{past_line(key, day, days, root)}{FOOT}</article>'
+            f'<div class="pv-body">{body}</div>{quiet_line(key, day)}{past_line(key, day, days, root)}</article>'
             f'<aside class="pv-side">{side}</aside></div>')
 
 

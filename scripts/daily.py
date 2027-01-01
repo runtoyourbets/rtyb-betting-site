@@ -35,7 +35,6 @@ ALL = 'all'   # the home page's Preview: one across every sport
 INDEX = 'preview'
 KIND = {'recap': ('The Morning Run', 'recap'), 'preview': ('Preview', 'preview'), 'column': ('Running Tab', 'column')}
 WEEKLY_KIND = {'recap': 'Weekend Recap', 'preview': 'Week Preview'}
-FOOT = '<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p>'
 
 
 def esc(s):
@@ -223,7 +222,7 @@ def write_pages(page, status, logo_svg, pieces=None):
         depth = '../' * p['path'].count('/')
         body = (f'<article class="hp-sec dp-piece"><span class="hd-kicker">{kicker(p)}</span>'
                 f'<h1>{esc(p["title"])}</h1><p class="dp-date">{nice_date(p["date"])}</p>'
-                f'<div class="dp-body">{to_html(p["body"])}</div>{FOOT}'
+                f'<div class="dp-body">{to_html(p["body"])}</div>'
                 f'<p class="dp-back"><a href="{depth}">&larr; Back to today&rsquo;s games</a></p></article>')
         desc = (p['hook'] + ' ' if p['hook'] else '') + p['teaser']
         out = page(page_title(p), desc[:300], body, status, depth=depth).replace('__LOGO_SVG__', logo_svg)

@@ -41,7 +41,6 @@ def body(root):
             f'<h2>Follow along</h2><p>{socials}</p>'
             f'<h2>More about us</h2><p><a href="{root}about/">Why Run To Your Bets</a> &middot; '
             f'<a href="{root}how-to-use/">How to use the site</a> &middot; <a href="{root}betting-guides/">Betting Guides</a></p>'
-            '<p>21+. Please bet responsibly. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>'
             f'</div><script type="application/ld+json">{json.dumps(ld)}</script></article>')
 
 

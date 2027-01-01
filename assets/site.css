@@ -3121,7 +3121,6 @@
   .dp-piece h1 { margin: 6px 0 4px; }
   .dp-date { color: var(--text-muted); margin: 0 0 18px; }
   .dp-body p { line-height: 1.65; margin: 0 0 14px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
-  .dp-21 { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); margin-top: 22px; }
   .dp-back a { color: var(--accent); }
   /* Arena hub (/{sport}/, renderHub in assets/sport.js) */
   .hub-hero { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; margin: 4px 0 8px; }

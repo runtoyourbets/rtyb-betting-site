@@ -23,7 +23,7 @@ ABOUT BLOCK (closed, at the page bottom), in this order:
 5. ### What I look for: Chris's voice, first person; a pick is a lean, not a lock; check the line before betting.
 6. ## More [Sport] betting: the sport's hub, Matchups, Odds, Trends, Streaks, Stats, Teams, Betting Guide.
 7. ## Picks in other sports: every other sport's picks page.
-8. ## FAQ: What are the picks, What does Stacked mean, Which bets they cover, Are they guaranteed (always: no; 21+ and 1-800-GAMBLER).
+8. ## FAQ: What are the picks, What does Stacked mean, Which bets they cover, Are they guaranteed (always: no; no 21+ line, the footer has it).
 
 RULES
 - Never promise wins, a record or units we don't publish. When the Results page (the public record of Picks) goes live, add its link and one line on it.

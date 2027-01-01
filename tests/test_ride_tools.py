@@ -146,6 +146,18 @@ class WordsTest(unittest.TestCase):
                 body = h.read().replace('R.died', '').replace('var died', '').replace('(died ?', '').replace("+ died +", '')
             self.assertNotRegex(body, r'(?i)\bdied\b|still alive', f)
 
+    def test_only_the_footer_has_the_gambling_line(self):
+        """Chris, Dec 31: "take it off all the pages": the footer, the Terms section and the emails keep it."""
+        import glob
+        import nav
+        self.assertIn('1-800-GAMBLER', nav.footer())
+        root = os.path.join(os.path.dirname(__file__), '..')
+        for f in glob.glob(os.path.join(root, 'content', '**', '*.md'), recursive=True) + glob.glob(os.path.join(root, 'scripts', '*.py')):
+            if os.path.basename(f) in ('nav.py', 'seo.py', 'daily_content.py'):
+                continue
+            with open(f, encoding='utf-8') as h:
+                self.assertNotIn('1-800-GAMBLER', h.read(), f)
+
     def test_the_tools_leave_21_to_the_footer(self):
         for rel, _t, _d, build in T.PAGES:
             self.assertNotIn('GAMBLER', build('../../'), rel)

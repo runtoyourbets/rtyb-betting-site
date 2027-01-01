@@ -716,8 +716,8 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
 - Dec 30 (Chris: "its just an index page... don't need it to be sexy"): the hub is plain cards in three groups, no gold cards. The Betting Tools row is six links
   (All, Let It Ride, Sudden Death, Your Line, Bet Size, Parlays); Bet Size and Parlays carry small pills under the row for their own tools
   (nav.TOOL_GROUPS). Then each page, one by one, with him.
-- Dec 31 QA (Chris): never "died", "dead" or "still alive" about a bet or a streak anywhere on the site ("get died off the site"): "ended 11/13" or "active" (tests/test_ride_tools.py WordsTest). No 21+ line at the
-  bottom of a tool page (the footer has it). Sudden Death: logos beside the team, every opponent, the table and the champion (ride_tools.sd_logo). Series Price and Your Line: inputs in a 420px column, answers at --fs-read with the
+- Dec 31 QA (Chris): never "died", "dead" or "still alive" about a bet or a streak anywhere on the site ("get died off the site"): "ended 11/13" or "active" (tests/test_ride_tools.py WordsTest). No 21+ or
+  1-800-GAMBLER line inside any page (the footer has it on every page; Chris, Dec 31: "take it off all the pages"); only the Terms page's own section and the emails keep one. Sudden Death: logos beside the team, every opponent, the table and the champion (ride_tools.sd_logo). Series Price and Your Line: inputs in a 420px column, answers at --fs-read with the
   logo ("way too big" before). Series Price opens with How a series price is made in three short steps. Your Line: "Who's at home?" (either team or Neutral) instead of setting the home edge to 0; the sport pills follow the ratings index's order.
 - Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter. (Series Price: built Dec 31.)
 - Page layouts (Chris, Dec 30): inputs left, answer right, on every tool; Let It Ride has no "Each sport's biggest ride" list; Sudden Death puts last
@@ -740,8 +740,7 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   with arrows (no bars), who keeps beating / missing the spread (say "points a game"). Totals: every team (Total, Books early, Books now, Really
   played, Over-Under; phones: Total, Books now, Over-Under), Most points added | taken off, How do totals work? (a real game), Where the books
   missed on totals. No Build a Total. Say "100 is the baseline", never "an average team"; "Right now, the average NBA game is 224.3 points".
-- The day's games (football: Tuesday to Monday) never come down: our number is the one from that morning, the books' is the closing line, the
-  final is added. Ratings count games through yesterday, so nothing moves during the day. A tap opens the game in Make Your Own Line
+- The day's games (football: Tuesday to Monday) never come down: our number is the one from that morning, the books' is the closing line. Ratings count games through yesterday, so nothing moves during the day. A tap opens the game in Make Your Own Line
   (#nba:hou:lal) on the same numbers (power_ratings.parts).
 - Team pages end with the season chart (team_block): two lines, tiles, "The spread said... They've really...". Numbered notes come from
   content/power-notes/{slug}.json ({team: [{date, label, text}]}): only notes Chris has approved.
@@ -779,12 +778,12 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   10 more a tap, with a conference dropdown and Find a team that drive both the Spread and Totals tables (power_ratings.finder, data-pwr-col); a picked
   conference shows all its teams with their national rank. The day's games: 10, then Show all. College's "Why is ...?" card uses the best teams' game
   among the ones we're close to the books on.
-- Names (Chris, Dec 31): pro teams read in full on a computer (Boston Celtics) in the tables and Biggest movers, the code on phones; the day's games keep nicknames (two teams a line); college the school.
+- Names (Chris, Dec 31): pro teams read in full on a computer (Boston Celtics) in the tables and Biggest movers, the code on phones; the day's games use the codes; college the school.
 - Totals (Chris, Dec 31): every sport's Totals view has two cards (power_ratings.total_lesson): "How a Total (Over-Under) Is Made" (the average game, what each team adds or
   takes off, the projected total, the books') and "Same team, three different totals". The words start "We always start with the average score". The table's sort
   reads Highest | Lowest (plain words here, never cute ones). Biggest movers: Open | Current ("Now" on phones) | Change, the note "The open rating is from the start of the 2026-27 season."
 - Today's matchups (Chris, Dec 31; power_ratings.tonight, .pwr-day): the box beside the table is never "Tonight's spreads": Today's / Tomorrow's / This week's matchups, a
-  Spread | Total toggle (NHL Moneyline | Total) that opens on the page's own view, columns RTYB | Odds (current odds), both teams' logos, the favorite first and bright; phones and college (every device) the codes.
+  Spread | Total toggle (NHL Moneyline | Total) that opens on the page's own view, columns RTYB | Odds (current odds), both teams' logos, the favorite first and bright; the codes in every sport on every device, no final scores (Chris, Dec 31, evening).
 - Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
   counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 
@@ -833,7 +832,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
 - The article: label, H1, dek, the byline (By CD, linked to /best-bets/cd/, with the Betting Staff), CD's image (else
   both logos), Quick Summary, Our Best Bets (free; "Odds are subject to change."), Beyond the Numbers, The Numbers
   Behind Our Lean, Odds right now, Trends & Streaks (one free, the rest a Premium card to the matchup
-  page), the How we build Best Bets line, Keep going pills, the 21+ line; rail: the game, the Best Bets record, more of
+  page), the How we build Best Bets line, Keep going pills; rail: the game, the Best Bets record, more of
   the sport's, The Running Tab. Bets are graded after the final at the posted line and price (best_bets.grade_bet / units).
 - Home and every sport hub: Today's Best Bets (front.best_bets_row, .fv-bb under The Big Numbers): live articles
   from go_live until kickoff (or show's time; show none: hubs only), pinned first, then soonest start, 3 cards
