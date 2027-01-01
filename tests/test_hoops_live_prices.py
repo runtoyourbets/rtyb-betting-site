@@ -21,7 +21,7 @@ class Hoops(unittest.TestCase):
     def test_tally(self):
         t = [0] * len(P.STATS)
         for r in (play('Jump Shot', True, 3, True, 3), play('Jump Shot', False, 0, True, None, 'X misses 24-foot three point jumper'), play('Driving Layup Shot', True, 2, True, 2),
-                  play('Free Throw - 1 of 2', True, 1, True, 1), play('Free Throw - 2 of 2', False, 1, True, 1), play('Offensive Rebound'),
+                  play('MadeFreeThrow', True, 1, True, 1), play('Free Throw - 2 of 2', False, 1, True, 1), play('Offensive Rebound'),
                   play('Bad Pass Turnover'), play('Personal Foul')):
             P.tally(r, t)
         self.assertEqual(dict(zip(P.STATS, t)), {'pts': 6, 'fg2m': 1, 'fg2a': 1, 'rimm': 1, 'rima': 1, 'fg3m': 1, 'fg3a': 2, 'ftm': 1, 'fta': 2,

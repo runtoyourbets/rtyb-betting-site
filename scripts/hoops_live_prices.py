@@ -51,7 +51,7 @@ def tally(row, t):
     low, pts = kind.lower(), row['points_attempted']
     if made:
         t[0] += int(worth)
-    if 'free throw' in low:
+    if 'freethrow' in low.replace(' ', ''):   # college writes MadeFreeThrow
         t[7] += made
         t[8] += 1
     elif bool(row['shooting_play']):
