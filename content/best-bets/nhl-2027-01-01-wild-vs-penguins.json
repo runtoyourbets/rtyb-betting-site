@@ -1,0 +1,71 @@
+{
+ "id": "nhl-2027-01-01-wild-vs-penguins",
+ "sport": "nhl",
+ "game": "2026020654",
+ "date": "2027-01-01",
+ "away": "MIN",
+ "home": "PIT",
+ "start": "2027-01-01T23:00:00Z",
+ "status": "live",
+ "headline": "Wild vs Penguins Best Bets, Picks & Predictions: 1st Period (Jan 1)",
+ "dek": "Wild vs Penguins on New Year's Day: Pittsburgh has lost four straight. The last three times that happened, the Penguins led after the 1st period.",
+ "summary": [
+  "The Wild visit the Penguins on Friday at 6:00 PM ET, the last NHL game of the day.",
+  "Key number: Minnesota has won only one of its last six 1st periods, and lost the other five.",
+  "Expect Pittsburgh to come out pushing after a rough end to 2026."
+ ],
+ "take": "The Penguins need to get right.\n\nThey closed 2026 with four straight losses, and the last three got ugly. They gave up 8, 7 and 6. That's not how anybody wants to start a new year.\n\nBut look at what they do in this spot. This is the fourth time they've lost four in a row. The first time, they came back and beat Florida 4-0. They were up 1-0 after the 1st. The second time, they went to LA and led 3-1 after one. The third time was Calgary. They lost that game, but they were up 1-0 after the 1st. Three for three.\n\nThat's why I want the 1st period and not the game. I don't need **Sidney Crosby** and this team to hold on for 60 minutes. I just need them to come out like a team that's sick of losing.\n\nMinnesota is the better team. They just don't start like it. The Wild closed the year winning one of their last six 1st periods, and they lost the other five. They didn't even get a tie.\n\nYes, it's a back-to-back. But yesterday's game was at 2:00 in the afternoon, so I'm not going to make too much of the rest. It's the last game on the board, and I like the Penguins to show up early.",
+ "angle": "### After four straight losses\n\nThe Penguins have come off exactly four losses in a row three times. They led after the 1st period in **all three**: 1-0 against Florida, 3-1 in Los Angeles and 1-0 against Calgary.\n\nWhen the Calgary loss made it five, they scored twice in the 1st period in Buffalo and were tied 2-2.\n\n### How the 1st period plays\n\nMinnesota is **2-7-1** in its last 10 1st periods. The Wild have allowed a 1st period goal in **8 of those 10**.\n\nPittsburgh is **6-2-2** in the 1st period in its last 10 home games and scored in **9 of 10**.\n\n### What's working against us\n\nThe Penguins were down 3-0 after the 1st period in Ottawa yesterday. They've scored in the 1st in only **3 of 7** games on the second night of a back-to-back. Minnesota hasn't played since Monday, and the team total costs **-155**.",
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "ml",
+   "side": "home",
+   "line": null,
+   "price": 148,
+   "u": 1
+  },
+  {
+   "seg": "1p",
+   "mk": "tt",
+   "side": "home",
+   "ou": "over",
+   "line": 0.5,
+   "price": -155,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2027-01-01T13:47:02Z",
+  "bets": [
+   {
+    "seg": "1p",
+    "mk": "ml",
+    "side": "home"
+   },
+   {
+    "seg": "1p",
+    "mk": "tt",
+    "side": "home",
+    "ou": "over"
+   }
+  ]
+ },
+ "image": {
+  "v": "myd1rap2",
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "alt": "Sidney Crosby and the Penguins host the Wild on New Year's Day."
+ },
+ "published": "2027-01-01T13:47:02Z",
+ "updated": "2027-01-01T13:47:02Z",
+ "lines_at": "2027-01-01T13:47:02Z"
+}
