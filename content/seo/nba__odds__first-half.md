@@ -1,7 +1,7 @@
 ---
 path: "/nba/odds/first-half/"
-title: "NBA 1st Half Odds Today: First Half Lines, Spreads & Totals | Run To Your Bets"
-description: "NBA first half lines and odds at every sportsbook today, how the 1st half total and spread are set, and our first half trends, streaks and three seasons of history."
+title: "NBA 1st Half Odds Today & ATS Records: First Half Lines, Spreads & Totals | Run To Your Bets"
+description: "NBA first half lines and odds at every sportsbook today, every team's 1st half ATS record, how the line is set, and our first half trends and history."
 description_offseason: "NBA first half lines and odds: how the 1st half total and spread are set, with three seasons of history. Next season starts {{season_start}}."
 intro: "Every NBA first half spread, total and moneyline today, the best price outlined in green. Under the board: how the books set the 1st half line, tonight's best 1st half spots and three seasons of history."
 ---

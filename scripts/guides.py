@@ -250,7 +250,7 @@ def article(title, doc, rel, root, slug, is_glossary=False):
     date_html = f'<p class="dp-date">Updated {daily.nice_date(when)}</p>' if when else ''
     return (f'<article class="hp-sec gd-page">{crumb(title, root)}<h1>{esc(headline)}</h1>{date_html}'
             f'<div class="dp-body">{content}</div>{back}{ld_json(rel, title, headline, desc, body, when)}</article>',
-            desc, False, (not is_glossary and meta.get('title')) or f'{title} | Run To Your Bets Betting Guides')
+            desc, False, (f"{meta['title']} | Run To Your Bets" if not is_glossary and meta.get('title') else f'{title} | Run To Your Bets Betting Guides'))
 
 
 def card(href, title, line):

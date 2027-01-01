@@ -196,7 +196,7 @@ def windows(doc, games, today):
 def table(today=None):
     """{'nhl.1p.over:season': '59% (204-142)', ..., 'asof': 'Thursday, Nov 19'}."""
     today = today or today_et()
-    out = {'asof': asof(today)}
+    out = {'asof': asof(today), 'today': f"{today.strftime('%b')} {today.day}"}   # {{today}}: "Jan 1" (titles)
     for key, segs in STATS.items():
         sp = sports.BY_KEY[key]
         doc = load(sp)

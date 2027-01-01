@@ -1,7 +1,7 @@
 ---
 path: "/nba/odds/first-quarter/"
-title: "NBA 1st Quarter Odds Today: First Quarter Lines, Spreads & Totals | Run To Your Bets"
-description: "NBA first quarter lines and odds at every sportsbook today, how the 1st quarter total and spread are set, and our 1st quarter trends, streaks and history."
+title: "NBA 1st Quarter Odds Today & ATS Records: First Quarter Lines, Spreads & Totals | Run To Your Bets"
+description: "NBA first quarter lines and odds at every sportsbook today, the top 1st quarter ATS records, how the line is set, and our 1st quarter trends and streaks."
 description_offseason: "NBA first quarter lines and odds: how the 1st quarter total and spread are set, with three seasons of history. Next season starts {{season_start}}."
 intro: "Every NBA first quarter spread, total and moneyline today, the best price outlined in green. Under the board: how the books set the 1st quarter line, tonight's best 1st quarter spots and three seasons of history."
 ---

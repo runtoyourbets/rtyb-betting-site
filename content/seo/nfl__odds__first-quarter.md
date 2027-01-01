@@ -1,7 +1,7 @@
 ---
 path: "/nfl/odds/first-quarter/"
-title: "NFL 1st Quarter Odds This Week: First Quarter Lines & Totals | Run To Your Bets"
-description: "NFL first quarter lines and odds at every sportsbook this week, how the 1st quarter total and spread are set, and our 1st quarter trends and history."
+title: "NFL 1st Quarter Odds This Week & ATS Records: First Quarter Lines & Totals | Run To Your Bets"
+description: "NFL first quarter lines and odds at every sportsbook this week, the top 1st quarter ATS records, how the line is set, and our 1st quarter trends."
 description_offseason: "NFL first quarter lines and odds: how the 1st quarter total and spread are set, with two seasons of history. Next season starts {{season_start}}."
 intro: "Every NFL first quarter spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st quarter line, this week's best 1st quarter spots and the history."
 ---

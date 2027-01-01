@@ -152,7 +152,7 @@ def values(rel, ctx, base, preview_info):
 def sample_values():
     """Typical values, for checking description lengths (tests)."""
     v = {k: '59% (204-142)' for k in guide_stats.table()}
-    v.update({'asof': 'Thursday, Nov 19', 'season': 'this season', 'week': '12', 'season_start': 'Wednesday, March 24',
+    v.update({'asof': 'Thursday, Nov 19', 'today': 'Nov 19', 'season': 'this season', 'week': '12', 'season_start': 'Wednesday, March 24',
               'date': 'Nov 20', 'headline': 'UTEP Takes Eight Straight First-Half Losses to Air Force'})
     return v
 
@@ -166,6 +166,7 @@ def head_text(meta, ctx, vals, name):
     title = str(meta.get('title') or '')
     desc = str(meta.get('description') or '')
     if ctx and ctx.off:
+        title = re.sub(r'\bToday \(\{\{\s*today\s*\}\}\)', f'{ctx.year} Season', title)   # "Parlay Picks Today ({{today}}): ..."
         title = re.sub(r'\b(Today|Week \{\{\s*week\s*\}\})(?= \||$)', f'{ctx.year} Season', title)
         desc = str(meta.get('description_offseason') or desc)
     fill = lambda s: plain(guide_stats.fill(s, vals, name)).replace('\x00', '')

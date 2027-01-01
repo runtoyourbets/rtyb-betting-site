@@ -384,19 +384,34 @@ def pages(now_utc=None):
             sfq.insert(0, (f'What {word} games are on today, and where can I watch them?', ans))
             if STREAM.get(k):
                 sfq.insert(1, (f'How can I watch {word} games live today?', f'On the channel listed for each game, or live on {STREAM[k]} and the network&rsquo;s own app.'))
-            title = f"{word} Games Today on TV: Where to Watch, Channels & Kickoff Times ({md}) | Run To Your Bets"
+            # Chris, Jan 1 (SEO plan: the searches say "today", "live", "where to watch")
+            title = f"{word} Games Today ({md}): TV Channel, Live Stream & Kickoff Times | Run To Your Bets"
             tail = f" Every {word} game this week with its channel and kickoff."
             desc = f"Where to watch {word} games today, {md}: {watch(*tg[0])}." + tail
             if len(desc) > 165:   # Search Console's 110-165 (tests/test_seo_text)
                 desc = f"Where to watch {word} games today, {md}: {len(tg)} game{'s' if len(tg) != 1 else ''} with the channel, the stream and the kickoff time, plus the rest of this week."
-            h1 = f'{word} Games Today on TV: Where to Watch'
+            h1 = f'{word} Games Today: TV Channels and How to Watch Live'
             today_box = (f'<div class="tv-today"><h2 class="tv-h">Today &middot; {esc(today.strftime("%A, %B %-d"))}</h2>'
                          f'<p class="tv-ans">{esc(ans)}</p></div>')
         else:
-            title = f"{word} Games This Week on TV: Where to Watch, Channels & Kickoff Times ({wk}) | Run To Your Bets"
-            desc = f"Where to watch {word} games this week, {wk}: the channel, the stream and the kickoff time for every game, with links to the odds and matchups."
-            h1 = f'{word} Games on TV This Week: Where to Watch'
-            today_box = ''
+            # Chris, Jan 1: "Today" stays in the title on a day off (Google keeps the title it last saw);
+            # the page says there's none today and names the next game
+            nxt = [(sp, g) for sp, g in fgs if day_of(g['start']) > today]
+            title = f"{word} Games Today ({md}): TV Channels, Live Stream & Kickoff Times This Week | Run To Your Bets"
+            if nxt:
+                sp0, g0 = nxt[0]
+                nday = datetime.fromisoformat(g0['start'].replace('Z', '+00:00')).astimezone(ET).strftime('%A, %B %-d')
+                ans = f"No {word} games today, {today.strftime('%A, %B %-d')}. Next up: {watch(sp0, g0)}, {nday}."
+                desc = f"No {word} games today, {md}. Next up {nday}: every {word} game this week with its TV channel, live stream and kickoff time."
+                if len(desc) > 165:
+                    desc = f"No {word} games today, {md}. Every {word} game this week with its TV channel, live stream and kickoff time."
+            else:
+                ans = f"No {word} games today, {today.strftime('%A, %B %-d')}."
+                desc = f"Where to watch {word} games this week, {wk}: the channel, the stream and the kickoff time for every game, with links to the odds and matchups."
+            sfq.insert(0, (f'What {word} games are on today?', ans))
+            h1 = f'{word} Games Today: TV Channels and How to Watch Live'
+            today_box = (f'<div class="tv-today"><h2 class="tv-h">Today &middot; {esc(today.strftime("%A, %B %-d"))}</h2>'
+                         f'<p class="tv-ans">{esc(ans)}</p></div>')
         return (f'{TV}{slug}/', title, desc,
                 (lambda root, fgs=fgs, sfq=sfq, word=word, k=k, wk=wk, h1=h1, today_box=today_box: page_body(
                     root, h1, f'What channel every {esc(word)} game is on, {esc(wk)} (Tuesday to Monday).',
@@ -422,8 +437,8 @@ def pages(now_utc=None):
         if STREAM.get(k):
             sfq.append((f'How can I stream {word} games?', f'{STREAM[k]} carries out-of-market {word} games; national games stream on the network&rsquo;s own app.'))
         desc = (f"{word} games on TV tonight, {md}: the channel, the stream and the start time for every game, with links to tonight's odds and matchups.")
-        out.append((f'{TV}{slug}/', f"{word} Games Today on TV: Where to Watch, Channels & Start Times ({md}) | Run To Your Bets", desc,
-                    (lambda root, sgs=sgs, sfq=sfq, word=word, k=k: page_body(root, f'{word} Games on TV Tonight',
+        out.append((f'{TV}{slug}/', f"{word} Games Today ({md}): TV Channel, Live Stream & Start Times | Run To Your Bets", desc,
+                    (lambda root, sgs=sgs, sfq=sfq, word=word, k=k: page_body(root, f'{word} Games Today: TV Channels and How to Watch',
                                                                             f'What channel every {esc(word)} game is on, {esc(today.strftime("%A, %B %-d"))}.',
                                                                             [(f"{word} · {len(sgs)} game{'s' if len(sgs) != 1 else ''}", sgs, {})], k, sfq, base,
                                                                             f'No {word} games tonight. See tomorrow&rsquo;s schedule.', intro(sports.BY_KEY[k]['slug'])))))

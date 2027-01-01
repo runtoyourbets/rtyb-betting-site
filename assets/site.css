@@ -1870,6 +1870,22 @@
   .sg-heat { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; border-radius: 10px; font-family: var(--ff-display); font-size: var(--fs-sg-tile); font-weight: var(--fw-title); }
   .sg-go { margin-top: auto; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--accent-purple-text); text-decoration: none; }
   .sg-go:hover { text-decoration: underline; }
+  /* segment pages' team records (Chris, Jan 1): in the built page; the words beside the table from 1024px */
+  .sg-rgrid { display: grid; gap: 12px; }
+  @media (min-width: 1024px) { .sg-rgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 22px; align-items: start; } }
+  .sg-rtext { display: flex; flex-direction: column; gap: 10px; }
+  .sg-rcard { padding: 4px var(--card-pad-x); }
+  .sg-rt { width: 100%; min-width: 0; border-collapse: collapse; }
+  .sg-rt th { padding: 10px 8px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .sg-rt td { padding: 9px 8px; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; }
+  .sg-rt th.num, .sg-rt td.num { text-align: right; }
+  .sg-rt .sg-rk { width: 28px; color: var(--text-muted); }
+  .sg-rt td.team-cell { width: 100%; white-space: normal; font-weight: var(--fw-team); }
+  .sg-th2 { display: block; }
+  .sg-blocks a.sg-rl { color: var(--text); text-decoration: none; }
+  .sg-blocks a.sg-rl:hover, .sg-blocks a.sg-rl:focus { color: var(--accent-purple-text); text-decoration: none; }
+  .sg-rt .sg-team { font-size: var(--fs-body); }
+  @media (max-width: 640px) { .sg-rt th, .sg-rt td { padding-left: 4px; padding-right: 4px; } }
   .sg-tips .sg-go { margin-left: 4px; }
   .sg-read { margin-top: 12px; padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--panel); border-radius: 0 var(--cell-radius) var(--cell-radius) 0; display: flex; flex-direction: column; gap: 4px; }
   .sg-read p { font-size: var(--fs-team); font-weight: var(--fw-body); }

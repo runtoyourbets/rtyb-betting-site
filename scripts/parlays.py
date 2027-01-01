@@ -529,8 +529,26 @@ def body(sport, sets, root, now_utc):
                f'<button type="button" class="seg-btn" data-plby="type" aria-pressed="false">Parlay Type</button></div>'
                f'<div class="seg-toggle tr-frow" data-plrow="persona" role="group" aria-label="Bet by persona">{pills}</div>'
                f'<div class="seg-toggle tr-frow pl-trow" data-plrow="type" role="group" aria-label="Bet by parlay type" hidden>{tpills}</div></div>')
-    return (f'<div class="bb-hub pl-page" id="pl">{filters}{secs}{how_section(root)}'
+    return (f'<div class="bb-hub pl-page" id="pl">{free_words(sport, sets.get("all") or {}, opens, now_utc)}{filters}{secs}{how_section(root)}'
             f'</div>{PL_JS}'), items
+
+
+def free_words(sport, cards, opens, now_utc):
+    """Today's free parlay in plain words, in the built page (Chris, Jan 1, SEO plan: search engines and AI tools read
+    the words, not the cards): the guest's open card (never the Wheel), its legs and prices and what $100 wins."""
+    for (t, i), tier in sorted(opens.items(), key=lambda x: x[1] != 'guest'):
+        c = ((cards.get(t) or [])[i:i + 1] or [None])[0]
+        if tier != 'guest' or not c or c['type'] == 'wheel':
+            continue
+        lab = sports.seo_name(sport.sp)
+        when = 'This Week' if sport.sp.get('schedule') == 'week' else 'Today'
+        _, name, kind, *_ = TYPE[c['type']]
+        legs = '; '.join(f'{SEG_CHIP.get(l["seg"], (l["seg"] or "").upper())} {l["label"]} ({fmt_price(l["price"])})' for l in c['legs'])
+        return (f'<section class="pl-today"><h2 class="pk-th pl-th">{esc(when)}&rsquo;s Free {esc(lab)} Parlay</h2>'
+                f'<p class="pl-setd">{esc(day_word(now_utc))}: the {esc(name)} ({esc(kind)}) at {esc(fmt_price(c["price"]))}. '
+                f'{esc(win_txt(c["price"]))}. The legs: {esc(legs)}. Every leg is one of our {esc(lab)} picks; '
+                f'it&rsquo;s up to you to fade or follow.</p></section>')
+    return ''
 
 
 TYPES_KEYS = tuple(t[0] for t in TYPES)

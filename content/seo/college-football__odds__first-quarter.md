@@ -1,7 +1,7 @@
 ---
 path: "/college-football/odds/first-quarter/"
-title: "College Football 1st Quarter Odds: First Quarter Lines & Totals | Run To Your Bets"
-description: "College football first quarter lines and odds at every sportsbook, how the 1st quarter total and spread are set, and our 1st quarter trends and history."
+title: "College Football 1st Quarter Odds & ATS Records: First Quarter Lines & Totals | Run To Your Bets"
+description: "College football first quarter lines and odds at every sportsbook, the top 1st quarter ATS records, how the line is set, and our 1st quarter trends."
 description_offseason: "College football first quarter lines and odds: how the 1st quarter total and spread are set, with two seasons of history. Bowls and next season start soon."
 intro: "Every college football first quarter spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st quarter line, the best 1st quarter spots and the history."
 ---

@@ -665,6 +665,70 @@ def learn(sp, k, R, S):
             f'{how_i_bet(sp, k)}{keep_learning(sp, k)}</section>')
 
 
+def page_ids(sp):
+    """{team id as the data names it: team page path} (NHL: the code; the rest: the slug in data_seed/teams)."""
+    if sp['key'] == 'nhl':
+        return {c: f"{BB}nhl/{sp['sections']['teams']}/{c.lower()}/" for c in teams_of(sp)}
+    try:
+        with open(os.path.join(ROOT, 'data_seed', 'teams', f"{sp['key']}.json"), encoding='utf-8') as f:
+            ts = json.load(f).get('teams') or []
+    except (OSError, ValueError):
+        return {}
+    return {t['slug']: f"{BB}{sp['slug']}/{sp['sections']['teams']}/{t['slug']}/" for t in ts if t.get('slug')}
+
+
+def records(sp, k):
+    """The segment's team records in the built page (Chris, Jan 1, SEO plan: "nba first quarter ats",
+    "nba first half ats records"; crawlers and AI tools read the page, not the odds board's script).
+    The sport's free view (free_records.FREE: 1H ATS, NHL 1P Over 1.5) shows every team (college: the top 25);
+    any other segment shows the top 5 and links the Teams index, as the Teams index does for guests.
+    No 2nd Half: its lines aren't in the team records."""
+    import free_records
+    import seo_text
+    m = 'total' if sp['key'] == 'nhl' else 'ats'
+    if k == '2h':
+        return ''
+    try:
+        with open(os.path.join(ROOT, sp['slug'], 'sport.json' if sp['key'] == 'nhl' else 'data.json'), encoding='utf-8') as f:
+            doc = json.load(f)
+    except (OSError, ValueError):
+        return ''
+    T = doc.get('teams') or {}
+    urls = page_ids(sp)
+    by = {t: [] for t in T if t in urls}
+    for _, day in sorted((doc.get('games') or {}).items()):
+        for g in day:
+            if g.get('state') != 'final' or not g.get('res'):
+                continue
+            for t in (g.get('away'), g.get('home')):
+                if t in by:
+                    by[t].append(g)
+    rs = [(t, seo_text.Agg(gs, k, m, t)) for t, gs in by.items()]
+    rs = [(t, a) for t, a in rs if a.pct is not None and a.gp >= free_records.MIN_GAMES]
+    if len(rs) < 5:
+        return ''
+    rs.sort(key=lambda x: (-x[1].w / (x[1].w + x[1].l), -x[1].gp, (T[x[0]].get('short') or T[x[0]].get('name') or '').lower()))
+    college = sp['label'] in LONG
+    free = free_records.spec(sp['key']) == (k, m)
+    n = (25 if college else len(rs)) if free else 5
+    seg, L = NAME[k], lab(sp)
+    what, col, letters = (f'{seg} Over 1.5', 'Over %', 'O-U') if m == 'total' else (f'{seg} ATS', 'Cover %', 'W-L-P')
+    rows_html = ''
+    for i, (t, a) in enumerate(rs[:n], 1):
+        rows_html += (f'<tr><td class="num">{i}</td><td class="team-cell"><a class="sg-rl" href="{urls[t]}">{team_html(sp, t, T, 24)}</a></td>'
+                      f'<td class="num">{a.rec()}</td><td class="num">{a.pct}%</td></tr>')
+    top = rs[0]
+    head = f'{L} {seg} Over 1.5 Records' if m == 'total' else f'{L} {seg} ATS Records'
+    lead = (f'Every team&rsquo;s {esc(what)} record this season, best first (finals only, {free_records.MIN_GAMES}+ games).' if free and not college
+            else f'The top {n} {esc(what)} records this season ({free_records.MIN_GAMES}+ games).')
+    more = go(f"{BB}{sp['slug']}/{sp['sections']['teams']}/?seg={k}", f'Every team&rsquo;s {esc(seg)} record')
+    return (f'<section class="sg-recs" id="seg-records"><div class="sg-h"><h2>{esc(head)}</h2></div>'
+            f'<div class="sg-rgrid"><div class="sg-rtext"><p>{lead} {"" if college else "The "}{esc(names(sp, top[0], T)[0])} lead{"s" if college else ""} at {top[1].pct}% ({top[1].rec()}).</p>{more}</div>'
+            f'<div class="st-card sg-rcard"><table class="sg-rt"><thead><tr><th class="num sg-rk">#</th><th>Team</th>'
+            f'<th class="num">{esc(what)} <span class="sg-th2">({letters})</span></th><th class="num">{col}</th></tr></thead>'
+            f'<tbody>{rows_html}</tbody></table></div></div></section>')
+
+
 def blocks(sp, k, now=None):
     """The segment page's content under the odds board."""
     now = now or datetime.now(timezone.utc)
@@ -672,7 +736,7 @@ def blocks(sp, k, now=None):
     if not S:
         return ''
     R = rows(S[0][1], k)
-    inner = right_now(sp, k, R, now) + learn(sp, k, R, S)
+    inner = right_now(sp, k, R, now) + records(sp, k) + learn(sp, k, R, S)
     return f'<div class="sg-blocks" id="segBlocks" data-seg="{k}">{inner}</div>' if inner else ''
 
 

@@ -611,6 +611,7 @@ an intro of live numbers (guide_stats tokens in content/seo/{slug}__stats.md `in
 "More" pills link the segment Odds pages; segment Odds titles carry "1st", "First" and "Today"; each segment Odds page's Keep
 learning links "{sport} 1st ... stats" (seg_pages.keep_learning). One page per search: no separate "1st period stats" page.
 
+SEO plan, Jan 1 (Chris: "I'd like all of this done"; Google impressions fell 94% from Dec 24, still indexed, no manual action): segment Odds pages carry the segment's team records in the built page (seg_pages.records: the free view, 1H ATS / NHL 1P Over 1.5, every team, college the top 25; 1Q the top 5 and a link to the Teams index; no 2nd Half, its lines aren't in the team records) and "& ATS Records" in the title; /tv/{sport}/ titles read "{sport} Games Today ({date}): TV Channel, Live Stream..." every day (football: no game today says so and names the next one); parlay titles carry {{today}} ("Jan 1"; off-season: the season); parlays.free_words writes the guest's open parlay in plain words; general guides' <title> ends "| Run To Your Bets"; quarters-halves answers "What does H1 mean".
 Site name (Chris, Dec 21: Google's results read "Porkbun", the registrar's parking page it saw before launch): the home
 page carries WebSite + Organization JSON-LD (seo.site_name_ld: name "Run To Your Bets", alternateName RTYB, logo, socials);
 after it goes live, request indexing of the home page in Search Console. Google updates site names on its own schedule.
