@@ -5459,8 +5459,28 @@ __THEME_HEAD__
   .rb-hot { margin-top: 10px; }
   .rb-hot .hh { max-width: 420px; }
   .rb-picks { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
-  .rb-arch { list-style: none; margin: 12px 0 0; padding: 0; }
-  .rb-arch li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--border-soft); text-decoration: none; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .rb-page.rb-archp { max-width: 1100px; }   /* Past nights (Chris, Jan 1): the latest, then two a row */
+  .rb-archp .rb-kick { margin-bottom: 16px; }
+  .rb-feat { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-color: var(--rib); background: var(--rib-bg); color: var(--text); text-decoration: none; }
+  .rb-feat:hover, .rb-night:hover { text-decoration: none; }
+  .rb-feat:hover .rb-fh, .rb-night:hover .rb-nh { color: var(--rib-text); }
+  .rb-fk, .rb-nd { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--rib-text); }
+  .rb-fh { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.1; text-wrap: balance; }
+  .rb-fd { font-family: var(--ff-body); font-size: var(--fs-lede); font-weight: var(--fw-body); line-height: 1.5; }
+  .rb-ff { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+  .rb-ns { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rb-go { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--rib-text); white-space: nowrap; }
+  .rb-ph { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 12px; }
+  .rb-ph .rb-h2 { margin: 0; }
+  .rb-find { display: flex; align-items: center; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rb-find input { min-height: 36px; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--panel); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .rb-nights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .rb-nights li[hidden] { display: none; }
+  .rb-night { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 14px 16px; color: var(--text); text-decoration: none; }
+  .rb-nh { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); line-height: 1.35; }
+  .rb-night .rb-ns { margin-top: auto; padding-top: 4px; }
+  .rb-none { margin: 12px 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  @media (max-width: 640px) { .rb-nights { grid-template-columns: minmax(0, 1fr); gap: 10px; } .rb-feat { padding: 16px; } }
   .rb-ad { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   .rb-cta { display: flex; align-items: center; gap: 12px; margin: 10px 14px 14px; padding: 8px 14px 8px 8px; border-radius: 12px; border: 1px solid var(--rib); background: var(--rib-bg); text-decoration: none; }
   .fr-res .rb-cta { margin: 12px 0 0; }

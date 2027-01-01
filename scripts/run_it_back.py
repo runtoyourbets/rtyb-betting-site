@@ -1263,10 +1263,54 @@ def article_ld(doc):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
+ARCH_SHOW = 10   # past nights shown, and how many each More adds
+
+
+def night_sports(doc):
+    """NBA, NHL, NCAAB...: the sports a night covers, abbreviated."""
+    return [sports.pill_name(s['key'], s['label']) for s in sports.SPORTS if s['key'] in (doc.get('facts') or {})
+            and ((doc.get('sports') or {}).get(s['key']) or {}).get('on', True)]
+
+
 def archive_body(docs, root):
-    """Past nights (Chris, Dec 16): just the dates, each a link; no intro, no headlines."""
-    lis = ''.join(f'<li><a href="{root}{HUB}{d["night"]}/">{esc(night_word(d["night"]))}</a></li>' for d in docs)
-    return f'<div class="bb-hub rb-page"><div class="rb-top">{icon()}<h1 class="rb-title">Run It Back</h1></div><ul class="rb-arch">{lis}</ul></div>'
+    """Past nights (Chris, Jan 1: "2 columns... put the H1 in there... show the last 10 and then more. Or search by a date...
+    get some stuff on the bottom"): the latest night on top, the rest two a row with their headlines, 10 then More, a date
+    box, then the newest weekly recaps and where to go next."""
+    import recaps
+    dot = ' &middot; '
+    top, rest = docs[0], docs[1:]
+    feat = (f'<a class="rb-feat st-card" href="{root}{HUB}{top["night"]}/"><span class="rb-fk">Latest{dot}{esc(night_word(top["night"]))}</span>'
+            f'<span class="rb-fh">{esc(top["headline"])}</span><span class="rb-fd">{esc(top.get("dek") or "")}</span>'
+            f'<span class="rb-ff"><span class="rb-ns">{dot.join(night_sports(top))}</span><span class="rb-go">View Recap &rarr;</span></span></a>')
+    cards = ''.join(
+        f'<li data-rb-night="{d["night"]}"{" hidden" if i >= ARCH_SHOW else ""}><a class="rb-night st-card" href="{root}{HUB}{d["night"]}/">'
+        f'<span class="rb-nd">{esc(night_word(d["night"]))}</span><span class="rb-nh">{esc(d["headline"])}</span>'
+        f'<span class="rb-ns">{dot.join(night_sports(d))}</span></a></li>' for i, d in enumerate(rest))
+    past = ''
+    if rest:
+        more = f'<button type="button" class="lm-btn" id="rbMore"{" hidden" if len(rest) <= ARCH_SHOW else ""}>More nights</button>'
+        past = (f'<div class="rb-ph"><h2 class="rb-h2">Past nights</h2><label class="rb-find"><span>Find a date</span>'
+                f'<input type="date" id="rbDate" min="{docs[-1]["night"]}" max="{top["night"]}"></label></div>'
+                f'<ul class="rb-nights" id="rbNights">{cards}</ul>'
+                f'<p class="rb-none" id="rbNone" hidden>No recap for that date.</p>{more}{ARCH_JS}')
+    wk = recaps._order(recaps.docs())[:4]
+    weekly = (f'<div class="rb-ph"><h2 class="rb-h2">Weekly Betting Recaps</h2><a class="rcx-all" href="{root}recaps/">All Recaps &rarr;</a></div>'
+              f'<div class="rcx-grid">{"".join(recaps._recap_card(d, root) for d in wk)}</div>') if wk else ''
+    go = ''.join(f'<a class="gd-pill" href="{root}{h}"><span>{t}</span></a>' for t, h in
+                 (("Today's Picks", 'picks/'), ('Best Bets', 'best-bets/'), ('Parlays', 'parlays/'), ('Streaks', 'streaks/'),
+                  ('Trends', 'trends/'), ('Matchups', 'matchups/'), ('Line Moves', 'line-moves/')))
+    return (f'<div class="bb-hub rb-page rb-archp"><div class="rb-top">{icon()}<h1 class="rb-title">Run It Back</h1></div>'
+            f'<p class="rb-kick">{esc(LEAD)}</p>{feat}{past}{weekly}'
+            f'<h2 class="rb-h2">Where to go next</h2><div class="gd-pills">{go}</div></div>')
+
+
+# the date box shows that one night (the latest opens its own card's page); clearing it brings the list back
+ARCH_JS = """<script>(function(){var b=document.getElementById('rbMore'),q=document.getElementById('rbDate'),none=document.getElementById('rbNone'),
+L=[].slice.call(document.querySelectorAll('#rbNights li')),n=%d,top=document.querySelector('.rb-feat');
+function draw(){var v=q.value,hit=0;L.forEach(function(x,i){var on=v?x.getAttribute('data-rb-night')===v:i<n;x.hidden=!on;if(v&&on)hit=1});
+if(v&&top&&top.getAttribute('href').indexOf(v)>-1){hit=1;none.textContent='That is the latest recap, at the top of this page.';none.hidden=false}
+else{none.textContent='No recap for that date.';none.hidden=!v||!!hit}b.hidden=!!v||n>=L.length}
+b.addEventListener('click',function(){n+=%d;draw()});q.addEventListener('change',draw);q.addEventListener('input',draw)})()</script>""" % (ARCH_SHOW, ARCH_SHOW)
 
 
 def pages():
