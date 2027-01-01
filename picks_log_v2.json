@@ -14230,6 +14230,60 @@
    "tier": "B",
    "units": 0.8696
   },
+  "nba|401910235|1q|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "sa",
+   "close": {
+    "line": 4.5,
+    "price": -111
+   },
+   "clv": 0.0068,
+   "clv_line": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E6",
+    "E6",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910235",
+   "home": "wsh",
+   "id": "nba|401910235|1q|ats|home",
+   "line": 4.5,
+   "lines": [
+    "League: Fade big favorites 56% (138-109) +19.14u",
+    "SA 1Q ats, Away 6-14",
+    "SA 1Q ats, Rest disadvantage 1-7"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "WSH 1Q Spread +4.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -108,
+   "says": [
+    "League trend: fading big favorites is 138-109 (56%) this season.",
+    "WSH has covered the 1st-quarter spread in 7 of its last 10 (70%).",
+    "SA has covered the 1st-quarter spread in just 6 of 20 on the road.",
+    "SA has covered the 1st-quarter spread in just 1 of 8 with less rest than the opponent."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2027-01-01T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -32745,12 +32799,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2027-01-01T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401921246|1h|ats|home": {
    "against": 0,
@@ -36099,6 +36154,60 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401924031|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "charleston-southern-buccaneers",
+   "close": {
+    "line": 162.5,
+    "price": -107
+   },
+   "clv": -0.0069,
+   "clv_line": -3.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E5",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401924031",
+   "home": "longwood-lancers",
+   "id": "ncaab|401924031|game|total|hi",
+   "line": 165.5,
+   "lines": [
+    "LONG GAME total, season badge 77% (10-3) +6.35u",
+    "League: Over: conference games 56% (145-113) +22.10u",
+    "CHSO GAME total, leans O 8 of 13"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 165.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -110,
+   "says": [
+    "LONG has gone Over in 10 of 13 this season (77%).",
+    "League trend: conference games have gone Over, 145-113 (56%) this season.",
+    "CHSO has gone Over in 8 of 13 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "LONG has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-01T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401924032|game|total|hi": {
    "against": 1,
    "agree": 4,
@@ -36146,13 +36255,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2027-01-01T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401924706|1h|total|lo": {
    "against": 2,
@@ -36885,12 +36995,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2027-01-01T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401924860|game|total|hi": {
    "against": 1,
@@ -37153,12 +37264,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2027-01-01T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924878|1h|ats|away": {
    "against": 0,
@@ -67696,12 +67808,13 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2027-01-01T20:00:00Z",
-   "status": "pending",
+   "status": "P",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.0
   },
   "nhl|2026020651|1p|total|hi": {
    "against": 1,
@@ -67754,14 +67867,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2027-01-01T20:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020652|1p|total|hi": {
    "against": 1,
@@ -68033,6 +68147,129 @@
     "Road Weary"
    ],
    "tier": "B"
+  },
+  "nhl|2026020654|1p|total|hi": {
+   "against": 1,
+   "agree": 9,
+   "align": "Split",
+   "away": "MIN",
+   "close": {
+    "line": 1.5,
+    "price": -155
+   },
+   "clv": 0.0111,
+   "clv_line": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 10,
+   "game": "2026020654",
+   "home": "PIT",
+   "id": "nhl|2026020654|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "PIT 1P total, 7 straight O",
+    "MIN 1P total, leans O 27 of 41",
+    "MIN 1P total, Last 10 80% (8-2) +4.27u"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": "Due: league-wide, 1st period Unders have hit 29% over the last 7 days, against 40% on the season.",
+   "pick": "1P Over 1.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -148,
+   "says": [
+    "PIT has gone Over in 7 straight 1st periods.",
+    "MIN has gone Over in the 1st period in 27 of 41 this season.",
+    "PIT has gone Over in the 1st period in 25 of 40 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "MIN has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "PIT has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "MIN has gone Over in the 1st period in 6 of 8 with more rest than the opponent.",
+    "PIT has gone Over in the 1st period in 10 of 14 with less rest than the opponent.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2027-01-01T23:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Fresh",
+    "Tired"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020654|game|ml|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "MIN",
+   "close": {
+    "line": null,
+    "price": -230
+   },
+   "clv": 0.0478,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020654",
+   "home": "PIT",
+   "id": "nhl|2026020654|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 72% (155-61) +12.65u",
+    "MIN GAME ml, leans W 25 of 41",
+    "MIN GAME ml, Rested 6-2"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "MIN Game ML",
+   "posted": "2027-01-01T05:27Z",
+   "price": -185,
+   "says": [
+    "League trend: fading big underdogs is 155-61 (72%) this season.",
+    "MIN has won in 25 of 41 this season.",
+    "PIT has lost in 25 of 40 this season.",
+    "Matchup: MIN usually wins and PIT usually doesn't (Mismatch).",
+    "PIT has lost 4 straight games.",
+    "MIN has won in 6 of 8 with more rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2027-01-01T23:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Fresh"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

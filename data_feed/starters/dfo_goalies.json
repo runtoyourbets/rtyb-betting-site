@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T20:47Z",
+ "fetched": "2027-01-01T22:54Z",
  "days": {
   "2027-01-01": [
    {
@@ -37,23 +37,6 @@
     }
    },
    {
-    "away": "PHI",
-    "home": "SJ",
-    "start": "2027-01-01T21:00:00.000Z",
-    "ag": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start Friday in San Jose.",
-     "src": "@NHLFlyers"
-    },
-    "hg": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed",
-     "news": "Nedeljkovic will start Friday vs. the Flyers.",
-     "src": "Curtis Pashelka"
-    }
-   },
-   {
     "away": "NJ",
     "home": "ANH",
     "start": "2027-01-01T21:00:00.000Z",
@@ -71,6 +54,23 @@
     }
    },
    {
+    "away": "PHI",
+    "home": "SJ",
+    "start": "2027-01-01T21:00:00.000Z",
+    "ag": {
+     "name": "Joseph Woll",
+     "status": "confirmed",
+     "news": "Woll will start Friday in San Jose.",
+     "src": "@NHLFlyers"
+    },
+    "hg": {
+     "name": "Alex Nedeljkovic",
+     "status": "confirmed",
+     "news": "Nedeljkovic will start Friday vs. the Flyers.",
+     "src": "Curtis Pashelka"
+    }
+   },
+   {
     "away": "MIN",
     "home": "PIT",
     "start": "2027-01-01T23:00:00.000Z",
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Sergei Murashov",
-     "status": "likely",
-     "news": "Murashov is expected to start Friday vs. the Wild.",
-     "src": "Hunter Hodies"
+     "status": "confirmed",
+     "news": "Murashov will start Friday vs. the Wild.",
+     "src": "Seth Rorabaugh"
     }
    }
   ],
@@ -282,9 +282,9 @@
     "start": "2027-01-03T03:00:00.000Z",
     "ag": {
      "name": "Ilya Sorokin",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Sorokin will likely start Saturday in Seattle.",
+     "src": "Andrew Gross"
     },
     "hg": {
      "name": "Joey Daccord",

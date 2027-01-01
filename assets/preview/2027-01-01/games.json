@@ -336,6 +336,7 @@
    "OU",
    "TEX",
    "UGA",
+   "UTAH",
    "WAKE",
    "WIS"
   ],
@@ -374,6 +375,11 @@
     "label": "Iowa State at LSU · 7:30 PM ET",
     "trends": 3,
     "value": "ncaaf:401874395"
+   },
+   {
+    "label": "Notre Dame at Utah · 7:30 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874301"
    }
   ],
   "lead": "ncaaf:401874342",
