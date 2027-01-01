@@ -199101,3 +199101,7 @@
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 4996158, "sport": "ncaaf", "time": "2027-01-01T15:48:06+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 4996158, "sport": "nfl", "time": "2027-01-01T16:17:39+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 4996158, "sport": "ncaaf", "time": "2027-01-01T16:17:39+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 4996158, "sport": "nfl", "time": "2027-01-01T16:47:34+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 4996158, "sport": "ncaaf", "time": "2027-01-01T16:47:34+00:00"}
+{"credits": 9, "endpoint": "/sports/americanfootball_ncaaf/events/366e07cb355b054b5747aa173e789f93/odds", "job": "live", "remaining": 4996149, "sport": "ncaaf", "time": "2027-01-01T16:47:34+00:00"}
+{"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/366e07cb355b054b5747aa173e789f93/odds", "job": "live", "remaining": 4996146, "sport": "ncaaf", "time": "2027-01-01T16:47:34+00:00"}
