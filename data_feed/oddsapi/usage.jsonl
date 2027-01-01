@@ -198784,3 +198784,5 @@
 {"credits": 2, "endpoint": "/sports/americanfootball_ncaaf_championship_winner/odds", "remaining": 4999296, "sport": "americanfootball_ncaaf_championship_winner", "time": "2027-01-01T04:49:39+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 4999296, "sport": "nfl", "time": "2027-01-01T05:18:35+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 4999296, "sport": "ncaaf", "time": "2027-01-01T05:18:36+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 4999296, "sport": "nfl", "time": "2027-01-01T05:48:14+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 4999296, "sport": "ncaaf", "time": "2027-01-01T05:48:15+00:00"}
