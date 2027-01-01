@@ -1488,13 +1488,16 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   days, since Dec 20, the week by bet (spreads, Overs, Unders, Second Wind) and by sport. Sent once each (private halftime/recap.json) to config/telegram.json recap_chat, Chris's own chat; the morning one goes to the plays group too (Chris, Dec 31: "in the morning only").
 - Results opens on All (Chris, Jan 1: "I want to see an all"): every sport's plays together (Results only; the other tabs are one sport), By sport tiles, the sport
   on each row; a Second Wind category (the play's `wind`, since Dec 30) with its reason on the row; How it works explains Second Wind and its four bets (SH_WIND, keep it in step with second_half.TAGS).
-- Hockey (Chris, Jan 1: "get all NHL angles up... full unit plays... all the alerts"; scripts/nhl_live.py, the Worker's nhlScan, tests/test_nhl_live.py):
-  after the 2nd period, one-goal lead = live game Under at the consensus price when it's no worse than fair (218-115, +27.1u), two-goal lead = live Over
-  at 2.5 more goals (228-205, +14.1u); both up in both seasons at the shared line, recounted every build. Plus the four Edge pregame spots, each sent
-  once from 10 AM ET (the 1P moneyline waits for confirmed goalies or the last hour; spots that conflict are left out). 1 unit each; Telegram to Chris's
-  own chat, not the group. Left out: 0-0 after the 1st Under 4.5 (48-29 this season, 112-120 last), 5+ goals in the 1st, "2+ points better than
-  fair" (only the single best price made money), the moneyline after the 1st. Next: last season's prices after the 1st (about 26,000 credits) for
-  2 goals in the 1st -> 2nd period Over 1.5 (113-57, +11.3u this season at the shared line).
+- Hockey (Chris, Jan 1: "find me a NHL live betting system... I want full unit plays... all the alerts"; scripts/nhl_live.py, the Worker's nhlScan,
+  tests/test_nhl_live.py): tested on scripts/nhl_live_prices.py's pull (job nhl-live, 838,000-odd credits: 13 live markets at both breaks, three
+  seasons, 3,134 games; data_feed/oddsapi/nhl_live/), at the shared line. On: one-goal lead after the 2nd = live game Under at a fair price or better
+  (444-249, +31.0u; best price +61.2u); a team down two after the 1st = its team total Over, 1.5 more (181-103, +16.8u) and after the 2nd, 0.5 more
+  (364-182, +13.0u). Each up in all three seasons, recounted every build, off on its own if not. lead2 (two-goal lead, live Over) was on for an hour:
+  the third season went 147-168, off. Out: 0-0 after the 1st Under 4.5 (102-80, 103-108, 52-32), two goals in the 1st -> 2nd period Over 1.5
+  (-15.8u in 2024-25), 5+ goals (53-54 Over), moneylines after the 1st. Live shots and xG add nothing to the price. Luck check: no single cut of
+  about 14,000 clears the bar luck alone sets (best z 4.03, luck's 95th 4.16), so judge these on plays since Jan 1. Plus the four Edge pregame spots,
+  each sent once from 10 AM ET (the 1P moneyline waits for confirmed goalies or the last hour; conflicts left out). 1 unit each; the alert names the
+  best price; Telegram to Chris's own chat, not the group.
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 

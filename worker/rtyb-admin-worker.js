@@ -1652,37 +1652,51 @@ function htTagged(sp, now, day) {
 }
 
 // ---- Hockey (Chris, Jan 1: "all the alerts in there for hockey too... full unit plays") ---- scripts/nhl_live.py writes the
-// feed: each game's fair Under after the 2nd period, the two live rules that held both seasons, and the day's pregame Edge
-// spots. The live ones are called inside the 2nd intermission (ESPN: the period ended), a few minutes in, from books that
+// feed: each game's fair Under after the 2nd period, the live rules up in all three seasons, and the day's pregame Edge
+// spots. The live ones are called inside the 1st and 2nd intermissions (ESPN: the period ended), a few minutes in, from books that
 // updated since it ended. Sent to Chris's own chat (no `to`), not the plays group, until he says so.
 // nhl:start
 const NHL_WAIT = 4 * 60e3, NHL_TRIES = 5;
 function nhlProb(p) { return p > 0 ? 100 / (p + 100) : -p / (100 - p); }
 function nhlAm(q) { q = Math.min(Math.max(q, 0.01), 0.99); return q < 0.5 ? Math.round(100 * (1 - q) / q) : -Math.round(100 * q / (1 - q)); }
-function nhlRows(odds, since) {   // one live total a book, half-goal lines only, updated since the period ended
+function nhlRows(odds, since, market, team) {   // one live line a book, half-goal lines only, updated since the period ended
   const out = [];
   for (const bk of (odds && odds.bookmakers) || []) for (const m of bk.markets || []) {
-    if (m.key !== "totals" || !(Date.parse(m.last_update || bk.last_update) >= since)) continue;
-    const o = (m.outcomes || []).find((x) => /over/i.test(x.name)), u = (m.outcomes || []).find((x) => /under/i.test(x.name));
+    if (m.key !== market || !(Date.parse(m.last_update || bk.last_update) >= since)) continue;
+    const os = (m.outcomes || []).filter((x) => !team || nrm(x.description) === nrm(team));
+    const o = os.find((x) => /over/i.test(x.name)), u = os.find((x) => /under/i.test(x.name));
     if (o && u && o.point != null && Math.abs(o.point % 1) === 0.5) out.push({ book: BOOK_NAME[bk.key] || bk.title || bk.key, line: o.point, pa: o.price, pb: u.price });
   }
   return out;
 }
-function nhlCall(rules, g, as, hs, c) {   // the play, or why not
-  const lead = Math.abs(as - hs), more = c.line - as - hs, rule = (k) => (rules || []).find((r) => r.key === k);
-  const mk = (r, side, price, good) => ({ play: { market: side, side, team: null, bet: `${side === "under" ? "Under" : "Over"} ${c.line} (live)`, line: c.line, price, size: 1, cons: 1,
-    books: c.books.length, of: c.of, at: c.books, rule: r.name, rules: [`${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`], good } });
-  if (lead === 1 && rule("lead1")) {
-    const fair = (g.fair || {})[String(more)];
+// the play, or why not. per: the period that just ended (1 or 2)
+function nhlCall(rules, g, as, hs, per, odds, since) {
+  const lead = Math.abs(as - hs), rule = (k) => (rules || []).find((r) => r.key === k), down = as < hs ? "away" : "home";
+  const shared = (rows) => { const c = rows.length ? htCons(rows) : null; return c && c.pa && c.pb ? c : null; };
+  const mk = (r, side, team, line, c, k, rows, good) => {
+    const top = rows.filter((x) => x.line === line).sort((x, y) => amPay(y[k]) - amPay(x[k]))[0];
+    return { play: { market: side, side: team ? `${g[team]}-${side}` : side, team: team ? g[team] : null, bet: `${team ? g[`${team[0]}full`] + " team total " : ""}${side === "under" ? "Under" : "Over"} ${line} (live)`,
+      line, price: c[k], best: top ? [top.book, top[k]] : null, size: 1, cons: 1, books: c.books.length, of: c.of, at: c.books, rule: r.name,
+      rules: [`${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`], good } };
+  };
+  if (per === 2 && lead === 1 && rule("lead1")) {
+    const rows = nhlRows(odds, since, "totals"), c = shared(rows);
+    if (!c) return { retry: "no two books shared a line" };
+    const fair = (g.fair || {})[String(c.line - as - hs)];
     if (fair == null) return { pass: "no fair price for this total" };
-    return nhlProb(c.pb) <= fair ? mk(rule("lead1"), "under", c.pb, nhlAm(fair)) : { pass: `Under ${c.line} is ${pr(c.pb)}, fair is ${pr(nhlAm(fair))}` };
+    return nhlProb(c.pb) <= fair ? mk(rule("lead1"), "under", null, c.line, c, "pb", rows, nhlAm(fair)) : { pass: `Under ${c.line} is ${pr(c.pb)}, fair is ${pr(nhlAm(fair))}` };
   }
-  if (lead === 2 && rule("lead2")) return more === 2.5 ? mk(rule("lead2"), "over", c.pa, null) : { pass: "the total isn't 2.5 goals above the score" };
-  return { pass: lead === 0 ? "tied" : `${lead}-goal lead` };
+  const r = rule(per === 1 ? "down2a" : "down2b");
+  if (lead === 2 && r) {
+    const rows = nhlRows(odds, since, "team_totals", g[`${down[0]}full`]), c = shared(rows), more = per === 1 ? 1.5 : 0.5;
+    if (!c) return { retry: "no two books shared a team total" };
+    return c.line - (down === "away" ? as : hs) === more ? mk(r, "over", down, c.line, c, "pa", rows, null) : { pass: `their team total is ${c.line}, not ${more} more goals` };
+  }
+  return { pass: lead ? `${lead}-goal lead` : "tied" };
 }
-function nhlText(g, as, hs, p) {
-  return `🏒 BET · NHL · ${g.afull} ${as}, ${g.hfull} ${hs} after the 2nd\nBET 1 UNIT: ${p.bet.replace(" (live)", "")}, on the live full-game total (${pr(p.price)})` +
-    `\n${p.good != null ? `Good to ${pr(p.good)}. Worse than that, pass.` : "Only at that total. If the 3rd period has started, pass."}` +
+function nhlText(g, as, hs, per, p) {
+  return `🏒 BET · NHL · ${g.afull} ${as}, ${g.hfull} ${hs} after the ${per === 1 ? "1st" : "2nd"}\nBET 1 UNIT: ${p.bet.replace(" (live)", "")}, live (${pr(p.price)})` +
+    `${p.best ? `\nBest price: ${p.best[0]} ${pr(p.best[1])}` : ""}\n${p.good != null ? `Good to ${pr(p.good)}. Worse than that, pass.` : "Only at that number. If the next period has started, pass."}` +
     `\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.rules.join("; ")}`;
 }
 function nhlPre(sp, store, now, hour) {   // pregame Edge spots not sent yet
@@ -1703,41 +1717,43 @@ async function nhlScan(env, sp, store, spent, now, hour) {   // -> [messages], s
   const msgs = [], pre = nhlPre(sp, store, now, hour);
   if (pre.length) msgs.push(`🏒 NHL, before the game\n\n${pre.join("\n\n")}`);
   let changed = pre.length > 0;
-  const open = (sp.rules || []).length ? (sp.games || []).filter((g) => Date.parse(g.st) < now - 60 * 60e3 && Date.parse(g.st) > now - 4 * 3600e3 && !(store.games[g.id] && store.games[g.id].done)) : [];
+  // after the 1st (id|p1) and after the 2nd (id), each called once
+  const key = (g, per) => per === 1 ? `${g.id}|p1` : g.id, isDone = (g, per) => !!(store.games[key(g, per)] && store.games[key(g, per)].done);
+  const wants = (per, lead) => (sp.rules || []).some((r) => per === 1 ? r.key === "down2a" && lead === 2 : (r.key === "lead1" && lead === 1) || (r.key === "down2b" && lead === 2));
+  const open = (sp.rules || []).length ? (sp.games || []).filter((g) => Date.parse(g.st) < now - 25 * 60e3 && Date.parse(g.st) > now - 4 * 3600e3 && !isDone(g, 2)) : [];
   const ready = [];
   for (const d of [...new Set(open.map((g) => g.d))]) {
     let sb;
     try { sb = await (await fetch(`${ESPN_BASE}${sp.espn}/scoreboard?dates=${d.replace(/-/g, "")}`)).json(); } catch (e) { console.log(`nhl espn: ${e.message}`); continue; }
     for (const ev of sb.events || []) {
-      const c = (ev.competitions || [])[0], st = (c && c.status) || {};
-      if (!c || Number(st.period) !== 2 || !st.type || !/END_PERIOD|INTERMISSION/.test(st.type.name || "")) continue;
+      const c = (ev.competitions || [])[0], st = (c && c.status) || {}, per = Number(st.period);
+      if (!c || (per !== 1 && per !== 2) || !st.type || !/END_PERIOD|INTERMISSION/.test(st.type.name || "")) continue;
       const H = (c.competitors || []).find((x) => x.homeAway === "home"), A = (c.competitors || []).find((x) => x.homeAway === "away");
       if (!H || !A) continue;
       const g = open.find((x) => x.d === d && nrm((H.team || {}).displayName) === nrm(x.hfull) && nrm((A.team || {}).displayName) === nrm(x.afull));
-      if (!g) continue;
-      const hs = Number(H.score) || 0, as = Number(A.score) || 0, was = store.games[g.id], lead = Math.abs(as - hs), base = { sport: "nhl", label: `${g.away} @ ${g.home}`, score: [as, hs] };
-      if (lead !== 1 && lead !== 2) { store.games[g.id] = { ...base, at: new Date(now).toISOString(), plays: [], pass: lead ? `${lead}-goal lead` : "tied", done: true }; changed = true; continue; }
-      if (!was) { store.games[g.id] = { ...base, seen: now, tries: 0, done: false }; changed = true; continue; }
-      if (now - was.seen >= NHL_WAIT) ready.push({ g, as, hs, was, base });
+      if (!g || isDone(g, per)) continue;
+      const hs = Number(H.score) || 0, as = Number(A.score) || 0, k = key(g, per), was = store.games[k], lead = Math.abs(as - hs), base = { sport: "nhl", label: `${g.away} @ ${g.home}`, score: [as, hs], per };
+      if (!wants(per, lead)) { store.games[k] = { ...base, at: new Date(now).toISOString(), plays: [], pass: lead ? `${lead}-goal lead` : "tied", done: true }; changed = true; continue; }
+      if (!was) { store.games[k] = { ...base, seen: now, tries: 0, done: false }; changed = true; continue; }
+      if (now - was.seen >= NHL_WAIT) ready.push({ g, as, hs, per, k, was, base });
     }
   }
   if (ready.length) {
     let events = [];
     try { events = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events?apiKey=${env.ODDS_API_KEY}`, spent); } catch (e) { console.log(`nhl events: ${e.message}`); }
-    for (const { g, as, hs, was, base } of ready) {
-      const miss = (why) => { const tries = (was.tries || 0) + 1; store.games[g.id] = { ...base, seen: was.seen, tries, plays: [], pass: why, done: tries >= NHL_TRIES }; changed = true; };
+    for (const { g, as, hs, per, k, was, base } of ready) {
+      const miss = (why) => { const tries = (was.tries || 0) + 1; store.games[k] = { ...base, seen: was.seen, tries, plays: [], pass: why, done: tries >= NHL_TRIES }; changed = true; };
       const ev = (Array.isArray(events) ? events : []).filter((e) => nrm(e.home_team) === nrm(g.hfull) && nrm(e.away_team) === nrm(g.afull))
         .sort((x, y) => Math.abs(Date.parse(x.commence_time) - Date.parse(g.st)) - Math.abs(Date.parse(y.commence_time) - Date.parse(g.st)))[0];
       if (!ev) { miss("no live odds found"); continue; }
       let odds;
-      try { odds = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=totals&oddsFormat=american`, spent); }
+      try { odds = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=${Math.abs(as - hs) === 2 ? "team_totals" : "totals"}&oddsFormat=american`, spent); }
       catch (e) { console.log(`nhl odds ${g.id}: ${e.message}`); miss("live odds failed"); continue; }
-      const rows = nhlRows(odds, was.seen), c = rows.length ? htCons(rows) : null;
-      if (!c || !c.pa || !c.pb) { miss("no two books shared a line"); continue; }
-      const r = nhlCall(sp.rules, g, as, hs, c);
-      store.games[g.id] = { ...base, at: new Date(now).toISOString(), all: { total: rows }, plays: r.play ? [r.play] : [], pass: r.pass || null, done: true };
+      const r = nhlCall(sp.rules, g, as, hs, per, odds, was.seen);
+      if (r.retry) { miss(r.retry); continue; }
+      store.games[k] = { ...base, at: new Date(now).toISOString(), plays: r.play ? [r.play] : [], pass: r.pass || null, done: true };
       changed = true;
-      if (r.play) msgs.push(nhlText(g, as, hs, r.play));
+      if (r.play) msgs.push(nhlText(g, as, hs, per, r.play));
     }
   }
   return { msgs, changed };

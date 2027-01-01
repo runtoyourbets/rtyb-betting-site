@@ -1,20 +1,23 @@
-"""Live Betting, hockey (Chris, Jan 1: "I want to get all NHL angles up... I want full unit plays... all the alerts in
+"""Live Betting, hockey (Chris, Jan 1: "find me a NHL live betting system... I want full unit plays... all the alerts in
 there for hockey too"; admin and Telegram only, never the public site).
 
-Two live bets at the 2nd intermission, tested at the prices books really had inside the break (nhl_breaks.py), on the
-consensus line (the number most books share, 2+ books, their median price), both seasons:
-  lead1 - one team leads by one: the live game Under, when its price is no worse than our fair price. Fair = how often
-          games with the same pregame total (within half a goal) and a one-goal lead stayed under, past seasons only.
-  lead2 - one team leads by exactly two: the live game Over (the empty net), at 2.5 more goals.
-Each has to be up in every season tested with 40+ bets, recounted every build, or it turns itself off.
-Plus the RTYB Edge's pregame spots (nhl_edge_today), sent once each.
+Three live bets, tested at every price books had inside the intermissions of three seasons (nhl_live_prices.py, 3,134
+games, 13 markets; about 14,000 cuts looked at), on the consensus line (the number most books share, 2+ books, their median):
+  lead1  - one-goal lead after the 2nd: the live game Under, when its price is no worse than fair. Fair = how often games
+           with the same pregame total (within half a goal) and a one-goal lead stayed under, the other seasons only.
+  down2a - a team down two after the 1st: its team total Over, at 1.5 more goals.
+  down2b - a team down two after the 2nd: its team total Over, at half a goal more.
+Each has to be up in every season with 40+ bets, recounted every build, or it turns itself off. Plus the RTYB Edge's
+pregame spots (nhl_edge_today), sent once each.
 
-Tested Jan 1 and left out (about 215 cuts looked at): "2+ points better than fair" after the 2nd made money only at the
-single best price (187-149, -1.2u at the shared line); the moneyline after the 1st lost at the shared line; 0-0 after
-the 1st, live Under 4.5: 48-29 this season, but results went 112-120 last season; 5+ goals in the 1st: no steady side.
+lead2 (two-goal lead after the 2nd: live Over) was on for an hour on Jan 1: up in two seasons, then the third one pulled
+went 147-168, -18.6u. Off. Also out, all three seasons at the shared line: 0-0 after the 1st, Under 4.5 (102-80, 103-108,
+52-32); two goals in the 1st, 2nd period Over 1.5 (171-115 but -15.8u, 246-103, 112-52); 5+ goals in the 1st (53-54 Over);
+any moneyline after the 1st. Shots and expected goals in the game add nothing the live price doesn't already have.
 
 build() -> premium/second_half/nhl.json and the 'nhl' entry of halftime_feed.json (the Worker's nhlScan).
 """
+import gzip
 import json
 import os
 import statistics
@@ -24,12 +27,14 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
-BREAKS = os.path.join(ROOT, 'data_feed', 'oddsapi', 'nhl_breaks')
+PRICES = os.path.join(ROOT, 'data_feed', 'oddsapi', 'nhl_live')
 EDGE = os.path.join(ROOT, 'premium', 'edge', 'nhl.json')
 RULE_MIN = 40
 MORE = (1.5, 2.5, 3.5)     # goals still allowed by the live line
 POOL = 100                 # past games a fair price needs
-NAMES = {'lead1': 'One-goal lead after the 2nd: live Under', 'lead2': 'Two-goal lead after the 2nd: live Over'}
+NAMES = {'lead1': 'One-goal lead after the 2nd: live Under', 'down2a': 'Down two after the 1st: that team Over',
+         'down2b': 'Down two after the 2nd: that team Over', 'lead2': 'Two-goal lead after the 2nd: live Over'}
+MARKET = {'lead1': 'under', 'down2a': 'over', 'down2b': 'over', 'lead2': 'over'}
 
 
 def _read(path, default=None):
@@ -119,39 +124,59 @@ def consensus(rows):
     return {'line': line, 'over': price('over'), 'under': price('under'), 'books': top}
 
 
-def call(lead, more, c, fair):
-    """('lead1' | 'lead2', side) or None."""
+def call_total(lead, more, c, fair):
+    """The live game total after the 2nd period: [(rule, side)]."""
     if lead == 1 and fair is not None and prob(c['under']) <= fair:
-        return 'lead1', 'under'
-    if lead == 2 and more == 2.5:
-        return 'lead2', 'over'
-    return None
+        return [('lead1', 'under')]
+    return [('lead2', 'over')] if lead == 2 and more == 2.5 else []
+
+
+def quotes(rec, brk, market, team=''):
+    """{book: {line, over, under}} of one saved market, only prices updated after the period ended."""
+    out, end = {}, rec['ends'][0 if brk == 'b1' else 1]
+    for book, v in ((rec.get(brk) or {}).get(market) or {}).items():
+        d = {r[0]: r for r in v[1:] if r[1] == team}
+        if (v[0] or '') >= end and 'o' in d and 'u' in d and d['o'][2] is not None:
+            out[book] = {'line': d['o'][2], 'over': d['o'][3], 'under': d['u'][3]}
+    return out
+
+
+def season_prices(year):
+    try:
+        with gzip.open(os.path.join(PRICES, f'{year + 1}.json.gz'), 'rt', encoding='utf-8') as f:
+            return json.load(f).get('games') or {}
+    except (OSError, ValueError):
+        return {}
 
 
 def backtest(seasons):
-    """{rule: {season: [w, l, units]}}, each season's fair prices from the seasons before it only."""
+    """{rule: {season: [w, l, units]}}; each season's fair prices come from the other seasons only."""
     out = {k: {} for k in NAMES}
-    for f in sorted(os.listdir(BREAKS)) if os.path.isdir(BREAKS) else []:
-        if not f[:4].isdigit():
-            continue
-        year = int(f[:4]) - 1
-        past = pool(g for y, gs in seasons.items() if y < year for g in gs.values())
-        for gid, b in ((_read(os.path.join(BREAKS, f), {}) or {}).get('games') or {}).items():
-            g = (seasons.get(year) or {}).get(gid)
-            total = pregame_total(g) if g else None
-            if total is None:
+    for year, games in sorted(seasons.items()):
+        rest = pool(g for y, gs in seasons.items() if y != year for g in gs.values())
+
+        def count(k, won, price):
+            t = out[k].setdefault(f'{year}-{(year + 1) % 100:02d}', [0, 0, 0.0])
+            t[0 if won else 1] += 1
+            t[2] = round(t[2] + (pay(price) if won else -1), 4)
+        for gid, rec in season_prices(year).items():
+            g = games.get(gid)
+            if not g:
                 continue
-            fresh = {k: v for k, v in ((b.get('b2') or {}).get('totals') or {}).items() if (v.get('at') or '') >= b['ends'][1]}
-            c = consensus(fresh)
-            if not c:
-                continue
-            goals, lead = break_state(g)
-            hit = call(lead, c['line'] - goals, c, fair_under(past, total, c['line'] - goals) if lead == 1 else None)
-            if hit:
-                won = (g['as'] + g['hs'] > c['line']) == (hit[1] == 'over')
-                t = out[hit[0]].setdefault(f'{year}-{(year + 1) % 100:02d}', [0, 0, 0.0])
-                t[0 if won else 1] += 1
-                t[2] = round(t[2] + (pay(c[hit[1]]) if won else -1), 4)
+            total, (goals, lead) = pregame_total(g), break_state(g)
+            c = consensus(quotes(rec, 'b2', 'totals'))
+            if c:
+                fair = fair_under(rest, total, c['line'] - goals) if lead == 1 and total is not None else None
+                for k, side in call_total(lead, c['line'] - goals, c, fair):
+                    count(k, (g['as'] + g['hs'] > c['line']) == (side == 'over'), c[side])
+            for brk, n, k, more in (('b1', 1, 'down2a', 1.5), ('b2', 2, 'down2b', 0.5)):
+                a, h = sum(g['als'][:n]), sum(g['hls'][:n])
+                if abs(a - h) != 2:
+                    continue
+                team, now, end = ('a', a, g['as']) if a < h else ('h', h, g['hs'])
+                c = consensus(quotes(rec, brk, 'team_totals', team))
+                if c and c['line'] - now == more:
+                    count(k, end > c['line'], c['over'])
     return out
 
 
@@ -161,7 +186,7 @@ def rules_of(back):
         ps = list(per.values())
         w, l, u = sum(p[0] for p in ps), sum(p[1] for p in ps), round(sum(p[2] for p in ps), 1)
         if len(ps) > 1 and all(p[2] > 0 for p in ps) and w + l >= RULE_MIN:
-            out.append({'kind': 'nhl', 'key': k, 'market': 'under' if k == 'lead1' else 'over', 'name': NAMES[k], 'rec': [w, l, u]})
+            out.append({'kind': 'nhl', 'key': k, 'market': MARKET[k], 'name': NAMES[k], 'rec': [w, l, u]})
     return out
 
 
@@ -190,6 +215,9 @@ def grade(pl, g):
             v, what = line - n, f'{n} goals'
         else:
             v, what = (p1 - line) * (1 if pl['sys'] == 'shutout' else -1), f'{p1} in the 1st period'
+    elif pl.get('team'):   # a live team total
+        n = g['hs'] if pl['team'] == g['home'] else g['as']
+        v, what = (n - line) * (1 if side.endswith('over') else -1), f"Final {g['as']}-{g['hs']}"
     else:
         n = g['as'] + g['hs']
         v, what = (n - line) * (1 if side == 'over' else -1), f"Final {g['as']}-{g['hs']}"

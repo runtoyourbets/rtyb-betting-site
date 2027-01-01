@@ -3106,7 +3106,7 @@
     var tag = p.no_cons ? 'No line' : word || 'Pending';
     return '<div class="lb-row"><span class="lb-res ' + cls + '">' + tag + '</span><div class="lb-main"><b>' + escHtml(shBetText(p)) + ' <i>' + shPrice(p.price) + '</i></b>' +
       '<span>' + (shSport === 'all' ? escHtml(SH_LABEL[p.sport] || '') + ' · ' : '') + escHtml(p.game || '') + (what ? ' · ' + what : '') + '</span>' +
-      (p.wind ? '<span><em class="lb-wind">Second Wind</em> ' + escHtml(shWindWhy(p)) + '</span>' : '') + (p.sport === 'nhl' ? '<span>' + escHtml(p.rule || '') + '</span>' : '') +
+      (p.wind ? '<span><em class="lb-wind">Second Wind</em> ' + escHtml(shWindWhy(p)) + '</span>' : '') + (p.sport === 'nhl' ? '<span>' + escHtml(p.rule || '') + (p.best ? ' · best ' + escHtml(p.best[0]) + ' ' + shPrice(p.best[1]) : '') + '</span>' : '') +
       (p.edge != null && p.edge > 0 ? '<span>' + shNum(p.edge) + ' points better than expected' + (p.fades ? ' · fading ' + escHtml(p.fades) : '') + (p.books ? ' · ' + p.books + ' books' : '') + '</span>' : (p.books ? '<span>' + p.books + ' books</span>' : '')) +
       '</div><span class="lb-u">' + (p.res ? shU(p.u || 0) : (p.size === 1 ? '1 unit' : '½ unit')) + '</span></div>';
   }
@@ -3306,7 +3306,7 @@
       '<p class="sh-note">A regular play only looks at the halftime number. Second Wind also looks at the game <b>before it started</b>: either the total was unusual for one of the teams (an outlier), or the line did something telling (a line move). Then the halftime number has to be good enough too.</p>' +
       '<ol class="lb-how"><li><b>Before the game,</b> it gets marked if it fits one of the four below.</li><li><b>At halftime,</b> the 2nd-half line is checked against what it should be.</li><li><b>Both have to fit.</b> If they do, it goes to Telegram as Second Wind, 1 unit.</li></ol>' + shWindTable() +
       '<p class="sh-note">Past games cover last season and this one. The four came out of about 300 ideas we tested, so some of it is luck. Any bet that loses money in either season turns itself off. Judge it on the plays since Dec 30, in Results.</p>' +
-      '<h3 class="lb-h">How hockey works</h3><ol class="lb-how"><li><b>After the 2nd period, one-goal lead:</b> the live game Under, if the price is no worse than fair. Fair is how often games like it stayed under in past seasons.</li><li><b>After the 2nd period, two-goal lead:</b> the live game Over. Teams down two pull the goalie.</li><li><b>Before the game:</b> the four Edge bets, such as a team that was shut out last game despite plenty of chances.</li></ol><p class="sh-note">Every one is 1 unit. Hockey goes to your own Telegram chat, not the group.</p>' +
+      '<h3 class="lb-h">How hockey works</h3><ol class="lb-how"><li><b>After the 2nd period, one-goal lead:</b> the live game Under, if the price is no worse than fair. Fair is how often games like it stayed under in past seasons.</li><li><b>A team down two after the 1st or the 2nd:</b> its team total Over. It needs two more goals after the 1st, one more after the 2nd. Teams that are down keep pushing, then pull the goalie.</li><li><b>Before the game:</b> the four Edge bets, such as a team that was shut out last game despite plenty of chances.</li></ol><p class="sh-note">Every one is 1 unit. Hockey goes to your own Telegram chat, not the group.</p>' +
       '<p class="sh-note">Plays go to Telegram at halftime. Odds credits used: ' + fmt(cd.used) + ' today, ' + fmt(cr['this month']) + ' this month' + (cd.remaining != null ? ', ' + fmt(cd.remaining) + ' left' : '') + '.</p>';
   }
   function shMoneyline() {
@@ -3323,14 +3323,14 @@
     var games = (htDoc.plays && htDoc.plays.games) || {}, done = function(id) { return games[id] && games[id].done; }, on = shDoc.on || [];
     var pass = Object.keys(games).filter(function(id) { return games[id].sport === 'nhl' && games[id].done && !(games[id].plays || []).length; }).length;
     var out = '<h3 class="lb-h">Today\u2019s plays</h3>' + (calls.length ? '<div class="lb-list">' + calls.map(shPlayRow).join('') + '</div>' : '<p class="lb-empty">No plays yet today.</p>');
-    if (pass) out += '<p class="sh-note">' + pass + ' other game' + (pass === 1 ? '' : 's') + ' checked after the 2nd period: no play.</p>';
+    if (pass) out += '<p class="sh-note">' + pass + ' other game' + (pass === 1 ? '' : 's') + ' checked at a break: no play.</p>';
     var next = (shDoc.live || []).filter(function(g) { return !done(g.id); });
-    out += '<h3 class="lb-h">Coming up after the 2nd period</h3>';
+    out += '<h3 class="lb-h">Coming up at the breaks</h3>';
     if (!next.length) return out + '<p class="lb-empty">No games left today.</p>';
-    return out + '<p class="sh-note">Take the score after two periods, add 2.5 goals, and look at that live total.</p><div class="lb-list">' + next.map(function(g) {
+    return out + '<p class="sh-note">After the 1st: a team down two, its team total Over at 1.5 more goals. After the 2nd: a team down two, its team total Over at 0.5 more; a one-goal game, the live Under at 2.5 more goals, at the price shown or better.</p><div class="lb-list">' + next.map(function(g) {
       var f = (g.fair || {})['2.5'], n = [];
-      if (on.indexOf('lead1') >= 0 && f) n.push('<span class="lb-need">One-goal lead: Under at ' + shPrice(shAm(f)) + ' or better</span>');
-      if (on.indexOf('lead2') >= 0) n.push('<span class="lb-need">Two-goal lead: Over</span>');
+      if (on.indexOf('lead1') >= 0 && f) n.push('<span class="lb-need">One-goal game: Under at ' + shPrice(shAm(f)) + ' or better</span>');
+      if (on.indexOf('down2a') >= 0 || on.indexOf('down2b') >= 0) n.push('<span class="lb-need">Team down two: its Over</span>');
       return '<div class="lb-row lb-up"><span class="lb-time">' + shNhlTime(g.st) + '</span><div class="lb-main"><b>' + escHtml(g.afull) + ' @ ' + escHtml(g.hfull) + '</b><div class="lb-needs">' + n.join('') + '</div></div></div>';
     }).join('') + '</div>';
   }
@@ -3341,15 +3341,16 @@
         return '<div class="lb-row"><div class="lb-main"><b>' + escHtml(nm[k] || k) + '</b><span>All: ' + shWLU(all) + '</span>' + ss.map(function(s) { return '<span>' + escHtml(s) + ': ' + shWLU(bt[k][s]) + '</span>'; }).join('') + '</div></div>';
       }).join('') + '</div>'; };
     var off = Object.keys(bt).filter(function(k) { return on.indexOf(k) < 0; });
-    var no = [['0-0 after the 1st, live Under 4.5', '48-29 this season, but last season those games finished 112-120. Scoring is down this year, so it may just be the season.'],
-      ['5+ goals in the 1st', 'Only 13 games with prices this season, and the three seasons point different ways.'],
-      ['Moneyline after the 1st, better than fair', 'Made money only at the single best price. At the line most books share, it lost last season.'],
-      ['Favorites down two after the 1st', 'Wins are too rare to trust: 43-111, up 8.7 units.']];
-    return '<p class="sh-note">Past games, not live plays. Real prices books had during the intermission.</p><h3 class="lb-h">Live, after the 2nd period</h3>' + rows(on) +
-      (off.length ? '<h3 class="lb-h">Turned off</h3><p class="sh-note">No longer up in both seasons.</p>' + rows(off) : '') +
+    var no = [['0-0 after the 1st, live Under 4.5', '102-80, then 103-108 last season, 52-32 this season: 257-220 and up 6.6 units. One losing season.'],
+      ['Two goals in the 1st, 2nd period Over 1.5', 'Lost 15.8 units in 2024-25, made 35.7 and 10.0 since.'],
+      ['5+ goals in the 1st', 'Over 53-54. Nothing there.'],
+      ['Teams down two after the 1st, moneyline', '113-437, down 34.1 units.'],
+      ['Who had the better chances', 'Shots and expected goals in the game add nothing. The live price already has them.']];
+    return '<p class="sh-note">Past games, not live plays. Real prices books had at the breaks, three seasons.</p><h3 class="lb-h">Live, at the breaks</h3>' + rows(on) +
+      (off.length ? '<h3 class="lb-h">Turned off</h3><p class="sh-note">Not up in every season.</p>' + rows(off) : '') +
       '<h3 class="lb-h">Before the game</h3><div class="lb-list">' + Object.keys(sys).map(function(k) { return '<div class="lb-row"><div class="lb-main"><b>' + escHtml(sys[k].name) + '</b><span>' + escHtml(sys[k].rule) + '</span><span>' + escHtml(sys[k].record) + ' (through Dec 11)</span></div></div>'; }).join('') + '</div>' +
       '<h3 class="lb-h">Tested, not used</h3><div class="lb-list">' + no.map(function(x) { return '<div class="lb-row"><div class="lb-main"><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; }).join('') + '</div>' +
-      '<p class="sh-note">These came out of about 215 ideas, so some of it is luck. Judge them on the plays since Jan 1, in Results.</p>';
+      '<p class="sh-note">These came out of about 14,000 cuts of three seasons, so some of it is luck. Judge them on the plays since Jan 1, in Results.</p>';
   }
   function shNhlSheet() {
     var gs = shDoc.live || [];
