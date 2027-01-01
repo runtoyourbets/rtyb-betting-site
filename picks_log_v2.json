@@ -23249,12 +23249,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2027-01-01T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401913429|game|total|hi": {
    "against": 0,
