@@ -45,7 +45,7 @@ on:
       job:
         description: "backfill, second-half, team-totals, tt-opens, probe, books, markets, baseball-books or baseball-teams"
         type: choice
-        options: [backfill, second-half, team-totals, tt-opens, opens, opens-morning, archive, probe, books, markets, baseball-books, baseball-teams, futures, mma, nhl-breaks, nhl-breaks-test, nhl-breaks-tt]
+        options: [backfill, second-half, team-totals, tt-opens, opens, opens-morning, archive, probe, books, markets, baseball-books, baseball-teams, futures, mma, nhl-breaks, nhl-breaks-test, nhl-breaks-tt, nhl-live, nhl-live-test]
         default: backfill
       sport:
         description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba, ncaabase or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
@@ -116,7 +116,7 @@ jobs:
           exit 1
 
   oddsapi-backfill:
-    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals' || github.event.inputs.job == 'tt-opens' || github.event.inputs.job == 'opens' || github.event.inputs.job == 'opens-morning' || github.event.inputs.job == 'archive' || startsWith(github.event.inputs.job, 'nhl-breaks')
+    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals' || github.event.inputs.job == 'tt-opens' || github.event.inputs.job == 'opens' || github.event.inputs.job == 'opens-morning' || github.event.inputs.job == 'archive' || startsWith(github.event.inputs.job, 'nhl-')
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -149,6 +149,8 @@ jobs:
           if [ "$JOB" = "opens" ]; then EXTRA="--opens"; fi
           if [ "$JOB" = "opens-morning" ]; then EXTRA="--opens --morning"; fi
           if [ "$JOB" = "nhl-breaks" ]; then python3 scripts/nhl_breaks.py --max-credits "$MAX_CREDITS" --season "$([ "$SEASON" = last ] && echo last || echo this)" --commit; exit 0; fi
+          if [ "$JOB" = "nhl-live" ]; then python3 scripts/nhl_live_prices.py --max-credits "$MAX_CREDITS" --commit; exit 0; fi
+          if [ "$JOB" = "nhl-live-test" ]; then python3 scripts/nhl_live_prices.py --max-credits 1000 --limit 3 --commit; exit 0; fi
           if [ "$JOB" = "nhl-breaks-tt" ]; then python3 scripts/nhl_breaks.py --tt-probe; exit 0; fi
           if [ "$JOB" = "nhl-breaks-test" ]; then python3 scripts/nhl_breaks.py --max-credits 400 --limit 3 --commit; exit 0; fi
           if [ "$JOB" = "archive" ]; then
