@@ -1,6 +1,7 @@
 """The Odds API backfill (scripts/backfill_oddsapi.py): the closing-line rule,
 the merge order (admin > Unabated > The Odds API) and no key in any file."""
 import glob
+import gzip
 import io
 import json
 import os
@@ -374,7 +375,7 @@ class NoKey(unittest.TestCase):
 
     def test_committed_files_have_no_key_or_links(self):
         for path in glob.glob(os.path.join(ROOT, 'data_feed', 'oddsapi', '**', '*.json*'), recursive=True):
-            with open(path, encoding='utf-8') as f:
+            with (gzip.open if path.endswith('.gz') else open)(path, 'rt', encoding='utf-8') as f:   # the live prices are gzipped
                 text = f.read()
             self.assertNotIn('apiKey', text, path)
             self.assertNotIn('http', text, path)
