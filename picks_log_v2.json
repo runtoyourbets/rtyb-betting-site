@@ -14177,6 +14177,56 @@
    ],
    "tier": "B"
   },
+  "nba|401910234|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "ny",
+   "close": {
+    "line": 214.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 2.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910234",
+   "home": "phx",
+   "id": "nba|401910234|game|total|hi",
+   "line": 212.5,
+   "lines": [
+    "League: Over: non-conference games 53% (78-69) +3.45u",
+    "PHX GAME total, Last 10 70% (7-3) +3.45u",
+    "Projection GAME 220.9 vs 214.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 212.5",
+   "posted": "2026-12-31T07:22Z",
+   "price": -115,
+   "says": [
+    "League trend: non-conference games have gone Over, 78-69 (53%) this season.",
+    "PHX has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 220.9, against a total of 214.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2027-01-01T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -23155,6 +23205,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "utah-tech-trailblazers",
+   "close": {
+    "line": -2.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": -1.0,
    "date": "2026-12-31",
    "evidence": [
     "E1",
@@ -67253,12 +67309,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-31T23:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020648|1p|btts|lo": {
    "against": 2,
