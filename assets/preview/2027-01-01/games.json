@@ -85,12 +85,12 @@
    },
    {
     "label": "NCAAB · Saint Peter's at Quinnipiac · 2:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401924865"
    },
    {
     "label": "NCAAB · UNC Asheville at South Carolina Upstate · 2:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401924034"
    },
    {
@@ -110,7 +110,7 @@
    },
    {
     "label": "NHL · Philadelphia Flyers at San Jose Sharks · 4:00 PM ET",
-    "trends": 10,
+    "trends": 13,
     "value": "nhl:2026020653"
    },
    {
@@ -135,17 +135,17 @@
    },
    {
     "label": "NCAAB · Charleston Southern at Longwood · 5:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401924031"
    },
    {
     "label": "NCAAB · UIC at Belmont · 5:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401922527"
    },
    {
     "label": "NHL · Minnesota Wild at Pittsburgh Penguins · 6:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nhl:2026020654"
    },
    {
@@ -287,12 +287,12 @@
    },
    {
     "label": "Saint Peter's at Quinnipiac · 2:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401924865"
    },
    {
     "label": "UNC Asheville at South Carolina Upstate · 2:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401924034"
    },
    {
@@ -312,12 +312,12 @@
    },
    {
     "label": "Charleston Southern at Longwood · 5:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401924031"
    },
    {
     "label": "UIC at Belmont · 5:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401922527"
    },
    {
@@ -532,12 +532,12 @@
    },
    {
     "label": "Philadelphia Flyers at San Jose Sharks · 4:00 PM ET",
-    "trends": 10,
+    "trends": 13,
     "value": "nhl:2026020653"
    },
    {
     "label": "Minnesota Wild at Pittsburgh Penguins · 6:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nhl:2026020654"
    }
   ],

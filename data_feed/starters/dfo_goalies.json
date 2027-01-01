@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T16:44Z",
+ "fetched": "2027-01-01T17:04Z",
  "days": {
   "2027-01-01": [
    {
@@ -7,10 +7,10 @@
     "home": "NSH",
     "start": "2027-01-01T19:00:00.000Z",
     "ag": {
-     "name": "Jacob Markstrom",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Akira Schmid",
+     "status": "confirmed",
+     "news": "Schmid will start Friday afternoon in Nashville.",
+     "src": "Doug Plagens"
     },
     "hg": {
      "name": "Justus Annunen",
@@ -101,9 +101,9 @@
     },
     "hg": {
      "name": "Jacob Markstrom",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Markstrom is expected to start Saturday vs. the Canadiens.",
+     "src": "David Dwork"
     }
    },
    {
