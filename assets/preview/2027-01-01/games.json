@@ -110,7 +110,7 @@
    },
    {
     "label": "NHL · Philadelphia Flyers at San Jose Sharks · 4:00 PM ET",
-    "trends": 13,
+    "trends": 10,
     "value": "nhl:2026020653"
    },
    {
@@ -130,7 +130,7 @@
    },
    {
     "label": "NBA · San Antonio Spurs at Washington Wizards · 5:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910235"
    },
    {
@@ -205,7 +205,7 @@
   "games": [
    {
     "label": "San Antonio Spurs at Washington Wizards · 5:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910235"
    },
    {
@@ -532,7 +532,7 @@
    },
    {
     "label": "Philadelphia Flyers at San Jose Sharks · 4:00 PM ET",
-    "trends": 13,
+    "trends": 10,
     "value": "nhl:2026020653"
    },
    {

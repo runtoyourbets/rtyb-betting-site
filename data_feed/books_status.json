@@ -188,7 +188,7 @@
     "ncaab": 70,
     "ncaaf": 95,
     "nfl": 100,
-    "nhl": 91
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2027-01-01",
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 89,
+    "nba": 93,
     "ncaab": 71,
     "ncaaf": 45,
     "nfl": 100,
@@ -240,7 +240,7 @@
     "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 91
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2027-01-01",
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 89,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
@@ -262,7 +262,7 @@
   },
   "hardrockbet": {
    "coverage": {
-    "nba": 93,
+    "nba": 100,
     "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
