@@ -43102,12 +43102,13 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2027-01-01T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5
   },
   "ncaaf|401874396|game|ats|home": {
    "against": 0,
@@ -67761,6 +67762,277 @@
     "Road Weary"
    ],
    "tier": "A"
+  },
+  "nhl|2026020652|1p|total|hi": {
+   "against": 1,
+   "agree": 6,
+   "align": "Split",
+   "away": "NJ",
+   "close": {
+    "line": 1.5,
+    "price": -160
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "2026020652",
+   "home": "ANH",
+   "id": "nhl|2026020652|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "NJ 1P total, leans O 25 of 41",
+    "NJ 1P total, Last 10 70% (7-3) +2.05u",
+    "NJ 1P total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "Due: league-wide, 1st period Unders have hit 29% over the last 7 days, against 40% on the season.",
+   "pick": "1P Over 1.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -160,
+   "says": [
+    "NJ has gone Over in the 1st period in 25 of 41 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "NJ has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "NJ has gone Over in 3 straight 1st periods.",
+    "ANH has gone Over in the 1st period in 15 of 20 at home.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2027-01-01T21:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020652|game|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "NJ",
+   "close": {
+    "line": 1.5,
+    "price": -185
+   },
+   "clv": -0.006,
+   "clv_line": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E4",
+    "E5",
+    "E3",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020652",
+   "home": "ANH",
+   "id": "nhl|2026020652|game|ats|home",
+   "line": 1.5,
+   "lines": [
+    "NJ GAME ats, 5 straight L",
+    "League: Back small underdogs 69% (272-121) +12.75u",
+    "NJ GAME ats, Last 10 30% (3-7) +3.10u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "ANH Game Puck Line +1.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -190,
+   "says": [
+    "NJ has failed to cover 5 straight.",
+    "League trend: backing small underdogs is 272-121 (69%) this season.",
+    "ANH has covered in 26 of 41 this season.",
+    "NJ has covered in just 3 of its last 10 (30%).",
+    "ANH has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2027-01-01T21:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020653|1p|btts|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "PHI",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020653",
+   "home": "SJ",
+   "id": "nhl|2026020653|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "PHI 1P btts, season badge 76% (31-10) +3.65u",
+    "PHI 1P btts, Last 10 70% (7-3) +0.30u",
+    "PHI 1P btts, 3 straight N"
+   ],
+   "mkt": "btts",
+   "net": 4,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2027-01-01T19:16Z",
+   "price": -190,
+   "says": [
+    "PHI has seen a team held scoreless in the 1st period in 31 of 41 this season (76%).",
+    "PHI has seen a team held scoreless in the 1st period in 7 of its last 10 (70%).",
+    "PHI has seen a team held scoreless in 3 straight 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2027-01-01T21:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020653|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "PHI",
+   "close": {
+    "line": null,
+    "price": -105
+   },
+   "clv": -0.0093,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020653",
+   "home": "SJ",
+   "id": "nhl|2026020653|1p|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a blowout 56% (78-61) +2.50u",
+    "PHI 1P ml, Last 10 70% (7-3) +2.99u",
+    "PHI 1P 9-6 with Woll in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "PHI 1P ML",
+   "posted": "2027-01-01T05:27Z",
+   "price": -109,
+   "says": [
+    "League trend: fading teams off a blowout is 78-61 (56%) this season.",
+    "PHI has won the 1st period in 7 of its last 10 (70%).",
+    "With Woll in goal, PHI is 9-6 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2027-01-01T21:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020653|game|ml|home": {
+   "against": 2,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "PHI",
+   "close": {
+    "line": null,
+    "price": -115
+   },
+   "clv": 0.0299,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6",
+    "E3"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "2026020653",
+   "home": "SJ",
+   "id": "nhl|2026020653|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back small favorites 56% (184-142) +3.39u",
+    "PHI GAME ml, leans L 26 of 41",
+    "PHI GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "League trend: fading teams off a blowout is 114-81 (58%) this season.",
+   "pick": "SJ Game ML",
+   "posted": "2027-01-01T05:27Z",
+   "price": -102,
+   "says": [
+    "League trend: backing small favorites is 184-142 (56%) this season.",
+    "PHI has lost in 26 of 41 this season.",
+    "SJ has won in 8 of its last 10 (80%).",
+    "PHI has lost 3 straight games.",
+    "PHI has won in just 6 of 21 on the road."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2027-01-01T21:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
