@@ -50,6 +50,18 @@ the angle someone may have missed. Every number comes from the facts.
 
 A one-game night (a single bowl, Monday or Thursday night) is one or two short paragraphs. A light night stays short.
 
+## Neutral sites (Chris, Jan 1)
+
+- Bowls, Playoff games at a neutral site, conference tournaments, the NCAA Tournament, early-season tournaments and
+  outdoor or overseas games have no real home team. The listed one is the **designated home team**: say that, never "home
+  teams went 4-0" or "the home side won all of them".
+- Don't lead with it. Home and road records are weak on a neutral night, so build the overview on favorites, underdogs and
+  totals. At most one short line, and only when it's striking: "designated home teams went 4-0 (100%)".
+- The facts' Home rows and "Home teams ..." conference lines still count these games: on a bowl or tournament night, skip
+  them as the conference's glaring stat and use its favorites, underdogs or total.
+- Write "vs", not "at": "USC lost 35-24 to Ole Miss in the Las Vegas Bowl", never "at Ole Miss".
+- Real campus games (first-round Playoff games, a conference tournament on a team's own floor) keep normal home-team words.
+
 ## Words
 
 - No "boat race" and no jargon a first-time reader won't know. Say "won every segment" (1st quarter, 1st half and
