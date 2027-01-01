@@ -614,6 +614,15 @@ def build_sport(key, now=None, keep=None, rs_keep=None):
            'games': {'final': sum(1 for r in rs if r['final']) // 2,
                      'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2,
                      'consensus': sum(1 for r in rs if r['final'] and (r['cline'] is not None or r['ctot'] is not None)) // 2}}
+    if key == 'nba':   # The Stack (Chris, Jan 1): every pregame signal on the total, counted
+        try:
+            import stack
+            sig = stack.signals(key, lambda t: (nm.get(t) or [t])[0])
+            doc['stack_rules'], doc['stack'] = stack.half_rule(rs, sig, pay)
+            for g in doc['live']:
+                g['sig'] = stack.card(sig.get(tuple(g['id'].split('|'))))
+        except Exception as e:   # noqa: BLE001
+            print(f'The Stack: skipped ({e!r})')
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f'{key}.json'), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, separators=(',', ':'))
@@ -661,7 +670,7 @@ def rules_of(doc):
                 out.append({'kind': 'any', 'market': m, 'min': float(n), 'rec': [w, l, u],
                             'name': {'side': 'Side', 'over': 'Over', 'under': 'Under'}[m] + f' {n}+ points better'})
                 break   # the smallest size that holds; bigger edges only add to it
-    return out + (doc.get('tag_rules') or [])
+    return out + (doc.get('tag_rules') or []) + (doc.get('stack_rules') or [])
 
 
 def halftime_feed(docs, now):
@@ -681,7 +690,7 @@ def halftime_feed(docs, now):
                        'hn': (nm.get(g['team']) or [g['team']])[0], 'an': (nm.get(g['opp']) or [g['opp']])[0],
                        'hfull': (nm.get(g['team']) or [None, None, None])[-1], 'afull': (nm.get(g['opp']) or [None, None, None])[-1],
                        'base': g['base'], 'btot': g['btot'], 'gline': g['gline'], 'gtot': g['gtot'],
-                       'tags': g.get('pre') or [], 'spots': spots.get(g['id'], [])} for g in games]}
+                       'tags': g.get('pre') or [], 'sig': g.get('sig'), 'spots': spots.get(g['id'], [])} for g in games]}
     try:   # hockey (Chris, Jan 1): the 2nd intermission and the pregame Edge spots
         import nhl_live
         feed['sports']['nhl'] = nhl_live.build(now)

@@ -113,6 +113,31 @@ class Worker(unittest.TestCase):
         self.assertIn('fair is -178', d['games']['4']['pass'])
         self.assertEqual(d['games']['2']['plays'][0]['team'], 'A2')
 
+    def js(self, code):
+        src = open(os.path.join(ROOT, 'worker', 'rtyb-admin-worker.js'), encoding='utf-8').read()
+        lib = src[src.index('const ESPN_BASE'):src.index('async function halftimeScan(env)')].replace('${PREMIUM_REPO}', 'x')
+        r = subprocess.run(['node', '-e', lib + code], capture_output=True, text=True, timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_the_stack(self):
+        d = self.js(r"""
+        const odds = (u) => ({ bookmakers: ["draftkings", "fanduel"].map((b) => ({ key: b, markets: [{ key: "totals", last_update: "2027-01-01T21:00:00Z", outcomes: [{ name: "Over", point: 5.5, price: 200 }, { name: "Under", point: 5.5, price: u }] }] })) });
+        const rules = [{ key: "lead1", name: "one", rec: [1, 1, 1] }, { key: "stack1", name: "stk", rec: [2, 1, 1] }, { key: "tired2", name: "tired", rec: [3, 1, 1] }];
+        const g = { away: "A", home: "H", afull: "Aa", hfull: "Hh", fair: { "2.5": 0.64 }, sig: { v: { rest: -1, due: -1, move: 1, dow: -1 }, w: [[-1, "Hh played last night"], [1, "Total moved up"]], pick: "over" } };
+        const c = (per, u, sig) => nhlCall(rules, { ...g, sig: sig === undefined ? g.sig : sig }, 2, 1, per, odds(u), 0);
+        const nba = { base: 1, btot: 110, sig: { v: { due: -1, dow: -1 }, w: [[-1, "x due"]] }, spots: [], hn: "H", an: "A" }, sp = { rules: [{ kind: "stack", market: "under", min: 2, name: "The Stack", rec: [99, 64, 19] }] };
+        const best = (l) => ({ home: null, away: null, over: { line: l, price: -110, books: ["a", "b"], of: 2 }, under: { line: l, price: -110, books: ["a", "b"], of: 2 } });
+        const t = c(2, -250);
+        console.log(JSON.stringify({ one: c(1, -150).play, two: t.play, text: nhlText(g, 2, 1, 2, t.play), steep: c(1, -400), none: c(1, -150, null), fair: c(2, -150, null).play.rule, both: c(2, -150).play.rules,
+          nba: [110, 109, 112].map((l) => htCall(sp, nba, best(l), 50, 50).plays.map((p) => [p.bet, p.stack, p.says])) }));""")
+        self.assertEqual((d['one']['rule'], d['one']['stack'], d['two']['rule'], d['fair'], d['both']), ('stk', 1, 'tired', 'one', ['tired (3-1, +1u)', 'one (1-1, +1u)']))
+        self.assertIn('THE STACK', d['text'])
+        self.assertIn('For it: Hh played last night\nAgainst: Total moved up\nOur pick on the game: Over (the other way)', d['text'])
+        self.assertTrue('pass' in d['steep'] and 'pass' in d['none'])
+        self.assertEqual([len(x) for x in d['nba']], [1, 0, 1])    # a line a point worse takes a vote away
+        self.assertIn('The line itself', d['nba'][2][0][2])
+
     def test_goes_to_his_own_chat(self):
         src = open(os.path.join(ROOT, 'worker', 'rtyb-admin-worker.js'), encoding='utf-8').read()
         self.assertTrue(re.search(r'mine\.length\) await tgSend\(env, mine\.join\([^)]*\)\);', src))

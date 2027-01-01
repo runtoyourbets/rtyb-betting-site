@@ -1599,6 +1599,7 @@ function htCall(sp, g, best, as, hs) {
     const e = edges[side]; if (e == null || Number(best[side].price) < -150) return [];   // never a price worse than -150
     const mk = side === "home" || side === "away" ? "side" : side;
     return rules.filter((r) => {
+      if (r.kind === "stack") return r.market === mk && !!g.sig && sigNet(g.sig, side) + (Math.abs(e) >= 1 ? Math.sign(e) : 0) >= r.min;   // The Stack (Jan 1): the line gets a vote too
       if (r.kind === "any") return r.market === mk && e >= r.min;
       if (r.kind === "tag") return r.market === mk && e >= r.min && (g.tags || []).includes(r.tag);   // outliers and line moves (Dec 30)
       if (e < r.min) return false;
@@ -1616,14 +1617,16 @@ function htCall(sp, g, best, as, hs) {
       continue;
     }
     const c = cand[0], b = best[c.side], e = edges[c.side], mk = pair[0] === "home" ? "side" : c.side;
-    c.rs.sort((x, y) => (y.kind === "tag") - (x.kind === "tag"));   // the tagged reason first
+    const top = (r) => r.kind === "stack" ? 2 : r.kind === "tag" ? 1 : 0;
+    c.rs.sort((x, y) => top(y) - top(x));   // The Stack first, then the tagged reason
+    const stack = c.rs.some((r) => r.kind === "stack");
     const bet = mk === "side" ? `${name(c.side)} 2H ${sgn(b.line)}` : `2H ${c.side === "over" ? "Over" : "Under"} ${b.line}`;
     const half = (x) => Math.round(x * 2) / 2;
     const live = mk === "side" ? `${name(c.side)} ${sgn(half(b.line + (c.side === "home" ? as - hs : hs - as)))}` : `${c.side === "over" ? "Over" : "Under"} ${half(b.line + as + hs)}`;
     plays.push({ market: mk, side: c.side, team: mk === "side" ? slug(c.side) : null, bet, ticket: `${live} full game (live)`, cons: 1,
       books: b.books.length, of: b.of, at: b.books, line: b.line, price: b.price, edge: e, size: 1,   // Chris, Dec 30: 1 unit all around
      
-      wind: c.rs.some((r) => r.kind === "tag"), rule: c.rs[0].name, rules: c.rs.map((r) => `${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`) });
+      wind: c.rs.some((r) => r.kind === "tag"), ...(stack ? { stack: 1, says: stackLines(g.sig, c.side, Math.abs(e) >= 1 ? Math.sign(e) * (c.side === "over" ? 1 : -1) : 0) } : {}), rule: c.rs[0].name, rules: c.rs.map((r) => `${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`) });
   }
   return { plays, edges, pass: plays.length ? null : (near.join("; ") || (best.home || best.over ? "no better number than expected on any side or total" : "no two books shared a line")) };
 }
@@ -1679,12 +1682,21 @@ function nhlCall(rules, g, as, hs, per, odds, since) {
       line, price: c[k], best: top ? [top.book, top[k]] : null, size: 1, cons: 1, books: c.books.length, of: c.of, at: c.books, rule: r.name,
       rules: [`${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`], good } };
   };
-  if (per === 2 && lead === 1 && rule("lead1")) {
+  // The Stack after the 1st, a tired team after the 2nd (Jan 1): the live Under at -300 or better
+  const extra = lead !== 1 ? null : per === 1 ? (sigNet(g.sig, "under") >= 2 && rule("stack1")) : (((g.sig || {}).v || {}).rest === -1 && rule("tired2"));
+  if (lead === 1 && (extra || (per === 2 && rule("lead1")))) {
     const rows = nhlRows(odds, since, "totals"), c = shared(rows);
     if (!c) return { retry: "no two books shared a line" };
+    if (extra && c.pb >= -300 && c.pb <= 250) {
+      const r = mk(extra, "under", null, c.line, c, "pb", rows, -300), f = (g.fair || {})[String(c.line - as - hs)], l1 = per === 2 && rule("lead1");
+      if (l1 && f != null && nhlProb(c.pb) <= f) r.play.rules.push(`${l1.name} (${l1.rec[0]}-${l1.rec[1]}, ${sgn(l1.rec[2])}u)`);
+      r.play.stack = 1;
+      return r;
+    }
+    if (per === 1) return { pass: `Under ${c.line} is ${pr(c.pb)}, past -300` };
     const fair = (g.fair || {})[String(c.line - as - hs)];
     if (fair == null) return { pass: "no fair price for this total" };
-    return nhlProb(c.pb) <= fair ? mk(rule("lead1"), "under", null, c.line, c, "pb", rows, nhlAm(fair)) : { pass: `Under ${c.line} is ${pr(c.pb)}, fair is ${pr(nhlAm(fair))}` };
+    return fair != null && nhlProb(c.pb) <= fair ? mk(rule("lead1"), "under", null, c.line, c, "pb", rows, nhlAm(fair)) : { pass: `Under ${c.line} is ${pr(c.pb)}, fair is ${pr(nhlAm(fair))}` };
   }
   const r = rule(per === 1 ? "down2a" : "down2b");
   if (lead === 2 && r) {
@@ -1694,10 +1706,16 @@ function nhlCall(rules, g, as, hs, per, odds, since) {
   }
   return { pass: lead ? `${lead}-goal lead` : "tied" };
 }
+function stackLines(sig, side, off) {   // The Stack (Jan 1): what agrees, what doesn't, and our own pick (shown, never counted)
+  const z = side === "over" ? 1 : -1, w = (sig && sig.w) || [], yes = w.filter((x) => x[0] === z).map((x) => x[1]), no = w.filter((x) => x[0] === -z).map((x) => x[1]);
+  if (off) (off === z ? yes : no).push("The line itself");
+  return `${yes.length ? `\nFor it: ${yes.join("; ")}` : ""}${no.length ? `\nAgainst: ${no.join("; ")}` : ""}${sig && sig.pick ? `\nOur pick on the game: ${sig.pick === "over" ? "Over" : "Under"}${sig.pick === side ? "" : " (the other way)"}` : ""}`;
+}
+function sigNet(sig, side) { return Object.values((sig && sig.v) || {}).reduce((n, v) => n + v, 0) * (side === "over" ? 1 : -1); }
 function nhlText(g, as, hs, per, p) {
-  return `🏒 BET · NHL · ${g.afull} ${as}, ${g.hfull} ${hs} after the ${per === 1 ? "1st" : "2nd"}\nBET 1 UNIT: ${p.bet.replace(" (live)", "")}, live (${pr(p.price)})` +
+  return `${p.stack ? "🧱 THE STACK" : "🏒 BET"} · NHL · ${g.afull} ${as}, ${g.hfull} ${hs} after the ${per === 1 ? "1st" : "2nd"}\nBET 1 UNIT: ${p.bet.replace(" (live)", "")}, live (${pr(p.price)})` +
     `${p.best ? `\nBest price: ${p.best[0]} ${pr(p.best[1])}` : ""}\n${p.good != null ? `Good to ${pr(p.good)}. Worse than that, pass.` : "Only at that number. If the next period has started, pass."}` +
-    `\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.rules.join("; ")}`;
+    `\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.rules.join("; ")}${p.team ? "" : stackLines(g.sig, p.market)}`;
 }
 function nhlPre(sp, store, now, hour) {   // pregame Edge spots not sent yet
   const out = [];
@@ -1719,7 +1737,8 @@ async function nhlScan(env, sp, store, spent, now, hour) {   // -> [messages], s
   let changed = pre.length > 0;
   // after the 1st (id|p1) and after the 2nd (id), each called once
   const key = (g, per) => per === 1 ? `${g.id}|p1` : g.id, isDone = (g, per) => !!(store.games[key(g, per)] && store.games[key(g, per)].done);
-  const wants = (per, lead) => (sp.rules || []).some((r) => per === 1 ? r.key === "down2a" && lead === 2 : (r.key === "lead1" && lead === 1) || (r.key === "down2b" && lead === 2));
+  const wants = (per, lead, g) => (sp.rules || []).some((r) => per === 1 ? (r.key === "down2a" && lead === 2) || (r.key === "stack1" && lead === 1 && sigNet(g.sig, "under") >= 2)
+    : ((r.key === "lead1" || (r.key === "tired2" && ((g.sig || {}).v || {}).rest === -1)) && lead === 1) || (r.key === "down2b" && lead === 2));
   const open = (sp.rules || []).length ? (sp.games || []).filter((g) => Date.parse(g.st) < now - 25 * 60e3 && Date.parse(g.st) > now - 4 * 3600e3 && !isDone(g, 2)) : [];
   const ready = [];
   for (const d of [...new Set(open.map((g) => g.d))]) {
@@ -1733,7 +1752,7 @@ async function nhlScan(env, sp, store, spent, now, hour) {   // -> [messages], s
       const g = open.find((x) => x.d === d && nrm((H.team || {}).displayName) === nrm(x.hfull) && nrm((A.team || {}).displayName) === nrm(x.afull));
       if (!g || isDone(g, per)) continue;
       const hs = Number(H.score) || 0, as = Number(A.score) || 0, k = key(g, per), was = store.games[k], lead = Math.abs(as - hs), base = { sport: "nhl", label: `${g.away} @ ${g.home}`, score: [as, hs], per };
-      if (!wants(per, lead)) { store.games[k] = { ...base, at: new Date(now).toISOString(), plays: [], pass: lead ? `${lead}-goal lead` : "tied", done: true }; changed = true; continue; }
+      if (!wants(per, lead, g)) { store.games[k] = { ...base, at: new Date(now).toISOString(), plays: [], pass: lead ? `${lead}-goal lead` : "tied", done: true }; changed = true; continue; }
       if (!was) { store.games[k] = { ...base, seen: now, tries: 0, done: false }; changed = true; continue; }
       if (now - was.seen >= NHL_WAIT) ready.push({ g, as, hs, per, k, was, base });
     }
@@ -1844,8 +1863,8 @@ async function halftimeScan(env) {
       if (call.plays.length) {
         // Second Wind (Chris, Dec 30): the outlier and line-move plays' name; the rest are just BET
         const wind = call.plays.some((p) => p.wind);
-        msgs.push(`${wind ? "🏃 SECOND WIND" : "✅ BET"} · ${head}\n` + call.plays.map((p) =>
-          `BET 1 UNIT: ${p.ticket.replace(" full game (live)", "")} or better, on the live full-game line\nIf your book has a 2nd half line: ${p.bet} (${pr(p.price)}) or better\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.edge > 0 ? `${p.edge} points better than expected` : "the number held"}. ${p.rules.join("; ")}`).join("\n\n"));
+        msgs.push(`${call.plays.some((p) => p.stack) ? "🧱 THE STACK" : wind ? "🏃 SECOND WIND" : "✅ BET"} · ${head}\n` + call.plays.map((p) =>
+          `BET 1 UNIT: ${p.ticket.replace(" full game (live)", "")} or better, on the live full-game line\nIf your book has a 2nd half line: ${p.bet} (${pr(p.price)}) or better\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.edge > 0 ? `${p.edge} points better than expected` : p.stack ? "the signals agree" : "the number held"}. ${p.rules.join("; ")}${p.says || ""}`).join("\n\n"));
       }   // a pass is saved but never sent (Chris, Dec 30: "I don't want my Telegram to be filled with passes")
     }
   }
@@ -1914,6 +1933,7 @@ function rcText(all, day, night, names) {
   if (rcTally(wk)) {
     out.push("", "LAST 7 DAYS BY BET");
     row("Spreads", wk.filter((p) => p.market === "side")); row("Overs", wk.filter((p) => p.market === "over")); row("Unders", wk.filter((p) => p.market === "under"));
+    row("🧱 The Stack", wk.filter((p) => p.stack));
     row("🏃 Second Wind", wk.filter((p) => p.wind));
     row("🏒 NHL before the game", wk.filter((p) => p.market === "pre"));
     out.push("", "LAST 7 DAYS BY SPORT");

@@ -7,6 +7,8 @@ games, 13 markets; about 14,000 cuts looked at), on the consensus line (the numb
            with the same pregame total (within half a goal) and a one-goal lead stayed under, the other seasons only.
   down2a - a team down two after the 1st: its team total Over, at 1.5 more goals.
   down2b - a team down two after the 2nd: its team total Over, at half a goal more.
+  stack1 - one-goal lead after the 1st and The Stack (scripts/stack.py) is net 2+ for the Under: the live game Under.
+  tired2 - one-goal lead after the 2nd and a team played last night: the live game Under at any price -300 or better.
 Each has to be up in every season with 40+ bets, recounted every build, or it turns itself off. Plus the RTYB Edge's
 pregame spots (nhl_edge_today), sent once each.
 
@@ -25,6 +27,8 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import stack
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
 PRICES = os.path.join(ROOT, 'data_feed', 'oddsapi', 'nhl_live')
@@ -33,8 +37,9 @@ RULE_MIN = 40
 MORE = (1.5, 2.5, 3.5)     # goals still allowed by the live line
 POOL = 100                 # past games a fair price needs
 NAMES = {'lead1': 'One-goal lead after the 2nd: live Under', 'down2a': 'Down two after the 1st: that team Over',
-         'down2b': 'Down two after the 2nd: that team Over', 'lead2': 'Two-goal lead after the 2nd: live Over'}
-MARKET = {'lead1': 'under', 'down2a': 'over', 'down2b': 'over', 'lead2': 'over'}
+         'down2b': 'Down two after the 2nd: that team Over', 'stack1': 'The Stack, one-goal lead after the 1st: live Under',
+         'tired2': 'One-goal lead after the 2nd, a team on no rest: live Under', 'lead2': 'Two-goal lead after the 2nd: live Over'}
+MARKET = {'lead1': 'under', 'stack1': 'under', 'tired2': 'under', 'down2a': 'over', 'down2b': 'over', 'lead2': 'over'}
 
 
 def _read(path, default=None):
@@ -149,9 +154,17 @@ def season_prices(year):
         return {}
 
 
-def backtest(seasons):
+def tired(s):
+    return bool(s) and s['v'].get('rest') == -1
+
+
+def stacked(s):
+    return bool(s) and -sum(s['v'].values()) >= 2
+
+
+def backtest(seasons, votes=None):
     """{rule: {season: [w, l, units]}}; each season's fair prices come from the other seasons only."""
-    out = {k: {} for k in NAMES}
+    out, votes = {k: {} for k in NAMES}, votes or {}
     for year, games in sorted(seasons.items()):
         rest = pool(g for y, gs in seasons.items() if y != year for g in gs.values())
 
@@ -167,8 +180,14 @@ def backtest(seasons):
             c = consensus(quotes(rec, 'b2', 'totals'))
             if c:
                 fair = fair_under(rest, total, c['line'] - goals) if lead == 1 and total is not None else None
+                if lead == 1 and tired(votes.get(gid)) and -300 <= c['under'] <= 250:
+                    count('tired2', g['as'] + g['hs'] < c['line'], c['under'])
                 for k, side in call_total(lead, c['line'] - goals, c, fair):
                     count(k, (g['as'] + g['hs'] > c['line']) == (side == 'over'), c[side])
+            if abs(g['als'][0] - g['hls'][0]) == 1 and stacked(votes.get(gid)):
+                c = consensus(quotes(rec, 'b1', 'totals'))
+                if c and -300 <= c['under'] <= 250:
+                    count('stack1', g['as'] + g['hs'] < c['line'], c['under'])
             for brk, n, k, more in (('b1', 1, 'down2a', 1.5), ('b2', 2, 'down2b', 0.5)):
                 a, h = sum(g['als'][:n]), sum(g['hls'][:n])
                 if abs(a - h) != 2:
@@ -237,7 +256,7 @@ def grade_all(plays):
             p['res'], p['u'], p['what'] = grade(p, g)
 
 
-def slate(doc, rows, now):
+def slate(doc, rows, now, votes=None):
     """Yesterday's and today's games not final yet, each with its fair Under at 1.5, 2.5 and 3.5 more goals."""
     teams, today, out = doc.get('teams') or {}, now.astimezone(ET).date(), []
 
@@ -251,7 +270,8 @@ def slate(doc, rows, now):
             total = pregame_total(g)
             fair = {str(m): round(p, 4) for m in MORE for p in [fair_under(rows, total, m) if total is not None else None] if p is not None}
             out.append({'id': str(g['id']), 'd': d, 'st': g['start'], 'home': g['home'], 'away': g['away'],
-                        'hfull': name(g['home']), 'afull': name(g['away']), 'total': total, 'fair': fair})
+                        'hfull': name(g['home']), 'afull': name(g['away']), 'total': total, 'fair': fair,
+                        'sig': stack.card((votes or {}).get(str(g['id'])))})
     return out
 
 
@@ -262,11 +282,13 @@ def build(now=None):
     for f in ('history-2025.json', 'history-games.json', 'sport.json'):
         for k, g in finals(os.path.join(ROOT, 'nhl', f)).items():
             seasons[int(k[:4])][k] = g
-    back = backtest(seasons)
     doc = _read(os.path.join(ROOT, 'nhl', 'sport.json'), {}) or {}
+    short = {k: (v.get('short') or v.get('name') or k) for k, v in (doc.get('teams') or {}).items() if isinstance(v, dict)}
+    votes = {s['id']: s for s in stack.signals('nhl', lambda t: short.get(t, t)).values()}
+    back = backtest(seasons, votes)
     edge = _read(EDGE, {}) or {}
     rules = rules_of(back)
-    games = slate(doc, pool(g for gs in seasons.values() for g in gs.values()), now)
+    games = slate(doc, pool(g for gs in seasons.values() for g in gs.values()), now, votes)
     feed = {'kind': 'nhl', 'label': 'NHL', 'espn': 'hockey/nhl', 'oddsapi': 'icehockey_nhl', 'rules': rules, 'games': games, 'pre': pregame(edge, now)}
     out = {'sport': 'nhl', 'label': 'NHL', 'built': now.isoformat(timespec='minutes'), 'names': NAMES, 'backtest': back,
            'on': [r['key'] for r in rules], 'live': games, 'pre': feed['pre'], 'systems': edge.get('systems') or {}}

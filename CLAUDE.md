@@ -1489,7 +1489,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Results opens on All (Chris, Jan 1: "I want to see an all"): every sport's plays together (Results only; the other tabs are one sport), By sport tiles, the sport
   on each row; a Second Wind category (the play's `wind`, since Dec 30) with its reason on the row; How it works explains Second Wind and its four bets (SH_WIND, keep it in step with second_half.TAGS).
 - Hockey (Chris, Jan 1: "find me a NHL live betting system... I want full unit plays... all the alerts"; scripts/nhl_live.py, the Worker's nhlScan,
-  tests/test_nhl_live.py): tested on scripts/nhl_live_prices.py's pull (job nhl-live, 838,000-odd credits: 13 live markets at both breaks, three
+  tests/test_nhl_live.py): tested on scripts/nhl_live_prices.py's pull (job nhl-live, 786,000 credits: 13 live markets at both breaks, three
   seasons, 3,134 games; data_feed/oddsapi/nhl_live/), at the shared line. On: one-goal lead after the 2nd = live game Under at a fair price or better
   (444-249, +31.0u; best price +61.2u); a team down two after the 1st = its team total Over, 1.5 more (181-103, +16.8u) and after the 2nd, 0.5 more
   (364-182, +13.0u). Each up in all three seasons, recounted every build, off on its own if not. lead2 (two-goal lead, live Over) was on for an hour:
@@ -1498,6 +1498,14 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   about 14,000 clears the bar luck alone sets (best z 4.03, luck's 95th 4.16), so judge these on plays since Jan 1. Plus the four Edge pregame spots,
   each sent once from 10 AM ET (the 1P moneyline waits for confirmed goalies or the last hour; conflicts left out). 1 unit each; the alert names the
   best price; Telegram to Chris's own chat, not the group.
+- The Stack (Chris, Jan 1: "use all of our data... this ultimate system"; scripts/stack.py, tests/test_stack.py): one vote a signal on a game's total
+  (Due Factor, day of week, season lean, 4+ straight, no rest, after overtime, total far from a team's usual, line move; NBA at the half: the line
+  itself), net = for minus against. More agreement wins more on totals in the NHL and NBA only (shuffle test: luck did as well 0.1% / 0.9% of the
+  time); nothing on sides, College Basketball, NFL or College Football. Bets, up in every season, recounted every build: NBA 2nd half total at net 2+
+  (99-64, +19.0u, two seasons; goes to the plays group like the other NBA plays), NHL one-goal lead after the 1st, net 2+ Under (stack1, 214-123,
+  +26.7u), NHL one-goal lead after the 2nd with a team on no rest, Under at -300 or better (tired2, 208-82, +38.3u, the best hockey spot found). Our
+  own pick is shown, never counted (with it the score did a little worse; only a month of picks). Alerts list what's for and against; Results has a
+  Stack category; Plays shows each game's votes.
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 
