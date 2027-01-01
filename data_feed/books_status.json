@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 89,
+    "nba": 91,
     "ncaab": 0,
     "ncaaf": 45,
     "nfl": 100,
@@ -197,20 +197,20 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 89,
+    "nba": 91,
     "ncaab": 0,
     "ncaaf": 45,
     "nfl": 100,
     "nhl": 0
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "name": "betPARX",
    "source": "The Odds API"
   },
   "betrivers": {
    "coverage": {
-    "nba": 93,
+    "nba": 94,
     "ncaab": 71,
     "ncaaf": 45,
     "nfl": 100,
