@@ -36300,12 +36300,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2027-01-01T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924727|game|ats|away": {
    "against": 0,
@@ -36350,13 +36351,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2027-01-01T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924766|game|ml|away": {
    "against": 0,
