@@ -356,14 +356,14 @@
     "value": "ncaaf:401874432"
    },
    {
-    "label": "Memphis at Louisiana Tech · 3:30 PM ET",
-    "trends": 4,
-    "value": "ncaaf:401874433"
-   },
-   {
     "label": "Texas at Wake Forest · 4:00 PM ET",
     "trends": 5,
     "value": "ncaaf:401874321"
+   },
+   {
+    "label": "Memphis at Louisiana Tech · 4:00 PM ET",
+    "trends": 4,
+    "value": "ncaaf:401874433"
    },
    {
     "label": "Ohio at North Dakota State · 4:30 PM ET",
