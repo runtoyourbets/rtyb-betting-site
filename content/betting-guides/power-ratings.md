@@ -103,7 +103,7 @@ Yes. Ratings are the starting point for a line. Oddsmakers adjust it for injurie
 ## Where to go next
 
 - [Power ratings](/power-ratings/): every team, updated every day
-- [NBA power ratings](/nba/power-ratings/) · [NFL power ratings](/nfl/power-ratings/) · [NHL power ratings](/nhl/power-ratings/) · [College Baseball power ratings](/college-baseball/power-ratings/)
+- [NBA power ratings](/nba/power-ratings/) · [NFL power ratings](/nfl/power-ratings/) · [NHL power ratings](/nhl/power-ratings/) · [MLB power ratings](/mlb/power-ratings/) · [College Baseball power ratings](/college-baseball/power-ratings/)
 - [Make your own line](/betting-tools/make-your-own-line/): move the ratings and see your number
 - [Series Price](/betting-tools/series-price/): what a best of 3, 5 or 7 should cost
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/)

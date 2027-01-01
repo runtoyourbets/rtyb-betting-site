@@ -766,7 +766,11 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   none of it on the page. MLB and College Baseball join when they have ratings (the World Series is 2-3-2, the Wild Card all at one park).
 - College Baseball (Chris, Dec 31: "last year's ratings for power conferences"; CFG `only`): /college-baseball/power-ratings/, the 63 SEC, ACC, Big 12 and Big Ten teams, 100 = the middle
   of those; the open rating (Mar 6), the final and the change; the moneyline like hockey, a run line (-1.5) in Make Your Own Line, runs for totals. Words per moneyline sport: CFG `w`. Not rated: the starting
-  pitcher. Off-season pages say Final instead of Current. Books' prices count 60%, scores 40%, tested on 851 games. MLB is next, the same way.
+  pitcher. Off-season pages say Final instead of Current. Books' prices count 60%, scores 40%, tested on 851 games.
+- MLB (Chris, Dec 31: "I want to get MLB up there"): /mlb/power-ratings/, in the MLB nav, on the index and in Make Your Own Line; the final 2026 ratings (playoffs included) until the 2027 season has enough games.
+  Priced on the moneyline like hockey: books' prices 80%, scores 20%. Tested on 6,456 games, 2024 to 2026: 3.7 points of win chance off the books; 6+ points off them went 520-738, so never a pick. Not rated: the starting pitcher.
+  Next: Series Price for MLB (the World Series is 2-3-2, the Wild Card all at one park).
+- Preseason ratings from futures (Chris, Dec 31, idea, not built): title odds line up with our ratings (Dec 31: MLB 0.91, NHL 0.90, NBA 0.86, NFL 0.77, College Baseball 0.65 against last season's final).
 - Table lengths (Chris, Dec 31): pro sports show every team on a computer (phones 10, then Show all teams). College opens on the top 25 (phones 10), then
   10 more a tap, with a conference dropdown and Find a team that drive both the Spread and Totals tables (power_ratings.finder, data-pwr-col); a picked
   conference shows all its teams with their national rank. The day's games: 10, then Show all. College's "Why is ...?" card uses the best teams' game

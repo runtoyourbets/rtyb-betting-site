@@ -45,6 +45,12 @@ CFG = {'nba': {'books': 21, 'sd': 12.75, 'scores': 40, 'cap': 30, 'hold': 0.5, '
        'nhl': {'ml': True, 'books': 10, 'scores': 60, 'cap': 3, 'hold': 0.1, 'shold': 4, 'mix': 0.25, 'per': 13.75, 'warm': 14, 'court': 'rink', 'edge': 'ice', 'n': 32,
                'puck': (-0.8813, 0.9689), 'said': (61, 70), 'gap': (211, 319),
                'w': {'on': 'on neutral ice', 'off': 'neutral ice', 'unit': 'goals', 'line': 'puck line', 'who': 'goalie', 'name': 'hockey', 'far': 'We don&rsquo;t rate the goalie, so check who is starting.'}},
+       # MLB (Chris, Dec 31: "I want to get MLB up there"): the college baseball way, on the moneyline. Tested walk-forward on 6,456 games, 2024 to 2026:
+       # our chance is about 3.7 points off the books', log loss .6810 to their .6772, a point here is a point on the price (slope 1.05); 6+ points off
+       # the books went 520-738, so never a pick. Run line fitted on 6,653 games. per: points a run, fitted the same way
+       'mlb': {'ml': True, 'books': 14, 'scores': 60, 'cap': 10, 'hold': 0.25, 'shold': 20, 'mix': 0.2, 'per': 11.62, 'warm': 21, 'court': 'field', 'edge': 'field', 'n': 30,
+               'puck': (-0.5809, 0.8513),
+               'w': {'on': 'on a neutral field', 'off': 'a neutral field', 'unit': 'runs', 'line': 'run line', 'who': 'starting pitcher', 'name': 'baseball', 'far': 'We don&rsquo;t rate the starting pitcher, so check who is throwing.'}},
        # college baseball (Chris, Dec 31: "last year's ratings for power conferences?"): priced on the moneyline like hockey. Every lined game counts, but
        # only the power conferences (only) get a rating shown, and 100 is their middle: a smaller school has too few games with odds. Tested on
        # 851 power conference games from Mar 20, 2026: our chance is about 4 points off the books', log loss .6485 to their .6475; run line fitted on 2,545 games
@@ -128,7 +134,7 @@ def unit(key):
 
 def group(key):
     """Who the ratings cover, in words."""
-    return 'the power conferences' if CFG[key].get('only') else label(key).lower() if key in sports.COLLEGE else 'the ' + label(key)
+    return 'the power conferences' if CFG[key].get('only') else label(key).lower() if key in sports.COLLEGE else 'MLB' if key == 'mlb' else 'the ' + label(key)
 
 
 _ONLY = {}
@@ -666,16 +672,16 @@ def against_ml(key, doc, sp):
         return ''
     d = lambda t: R[t][0] - R[t][2]
     hi, lo = max(R, key=d), min(R, key=d)
-    tail = 'in the games with odds' if CFG[key].get('only') else 'with overtime counted'
+    tail = ' in the games with odds' if CFG[key].get('only') else ' with overtime counted' if key == 'nhl' else ''
     v = (lambda many, one, past: past if over(doc) else vb(sp, many, one))
     line = lambda t, did: (f'<p>{who(sp, t)} {did} by the most. {vb(sp, "Their", "Its")} prices added up to about {R[t][2]:.0f} wins and {vb(sp, "they", "it")} {v("have", "has", "won")} {R[t][0]}, '
-                           f'for a record of <b class="nw">{rec(*R[t][:2])}</b> {tail}.</p>')
+                           f'for a record of <b class="nw">{rec(*R[t][:2])}</b>{tail}.</p>')
     return '<h2>Who keeps beating the price?</h2>' + (line(hi, v("have beaten", "has beaten", "beat") + ' the prices') if d(hi) > 0.5 else '') + (line(lo, v("have fallen", "has fallen", "fell") + ' short of the prices') if d(lo) < -0.5 else '')
 
 
 # ------------------------------------------------------------------ how a moneyline is made (Chris, Dec 31)
 CHART = {'nba': (1, 3, 5, 7, 10, 14), 'wnba': (1, 3, 5, 7, 10, 14), 'ncaab': (1, 3, 5, 7, 10, 15), 'nfl': (1, 3, 6, 7, 10, 14), 'ncaaf': (1, 3, 7, 10, 14, 21),
-         'nhl': (0, 5, 10, 15, 20, 25), 'ncaabase': (0, 5, 10, 20, 30, 40)}
+         'nhl': (0, 5, 10, 15, 20, 25), 'mlb': (0, 5, 10, 15, 20, 30), 'ncaabase': (0, 5, 10, 20, 30, 40)}
 
 
 def example(key, doc, sp):
@@ -805,7 +811,7 @@ def words(key, doc, sp, root):
         return (f'<section class="fu-about">'
                 + (f'<h2>Why only the power conferences?</h2><p>Books don&rsquo;t post odds on every college baseball game, and smaller schools get the fewest. The SEC, ACC, Big 12 and Big Ten have enough games with odds to rate every team. Their games against smaller schools still count.</p>' if CFG[key].get('only') else '') +
                 f'<h2>How we make these ratings</h2><p>{CFG[key]["w"]["name"].capitalize()} is priced on the moneyline, so that&rsquo;s where we start. Most of a team&rsquo;s rating is how good the books think it is, from the moneylines they post with their cut taken out. '
-                f'The rest is how good it&rsquo;s really been, from the final scores and who it played. {"A blowout only counts for so much" if CFG[key].get("only") else "An overtime win counts as one goal"}, and recent games count more.</p>'
+                f'The rest is how good it&rsquo;s really been, from the final scores and who it played. {"An overtime win counts as one goal" if key == "nhl" else "A blowout only counts for so much"}, and recent games count more.</p>'
                 f'<p>Use them to understand a price, not as a pick by themselves.</p>'
                 f'<h2>Is this how the books do it?</h2><p>Not exactly, and they don&rsquo;t share their formula. But the steps are the same: rate both teams, turn the difference into a chance to win, turn the chance into a price and add a cut. '
                 f'Then {CFG[key]["w"]["who"]}s, injuries and the money that comes in move it from there.</p></section>')
@@ -840,6 +846,7 @@ def qa(key, doc, sp):
                  f'{w["on"].capitalize()} that is {a_pc(c)} chance to win, or {fair(c)}.'),
                 ('Why is the books\' price higher than the fair price?', 'That is how they make money. Add up what both prices stand for and you get more than 100%. The extra is their cut.'),
                 (('Does the rating know who is pitching?', 'No. It is the whole team over the season. A Friday ace and a midweek starter can be very different prices, so check who is throwing before you bet.') if CFG[key].get('only') else
+                 ('Does the rating know who is pitching?', 'No. It is the whole team over the season. The starting pitcher can move the price a lot, so check who is throwing before you bet.') if key == 'mlb' else
                  ('Does the rating know who is in goal?', 'No. It is the whole team over the season. A backup goalie can move the price a lot, so check the starters before you bet.')),
                 (f'How often are the {lab} power ratings updated?', 'Every day. Last night\'s games are in by the morning, and the numbers hold still until the next day so you can compare them to the price.' if not over(doc) else
                  f'Every day during the season. These are the final {doc["season"]} ratings, and they start fresh when the next season has enough games.')]
@@ -915,7 +922,7 @@ def hub_page(docs, root):
     faq = [('What are power ratings in betting?', 'A number for every team that says how good it is right now, and 100 is the middle. Take two teams, subtract, add the home edge, and you have a point spread. In hockey and baseball, you have a chance to win and a moneyline.'),
            ('Why is 100 the middle?', 'It keeps every number easy to read. Over 100 is better than the middle of the league, and under 100 is worse. It means the same thing in every sport.'),
            ('Are power ratings the same as power rankings?', 'No. Rankings only give you an order. Ratings tell you how far apart two teams are, and that is what a betting line is.'),
-           ('Which sports have power ratings?', f'{names(docs)}. Hockey and baseball are priced on the moneyline, so the gap turns into a chance to win instead of points. MLB is next.')]
+           ('Which sports have power ratings?', f'{names(docs)}. Hockey and baseball are priced on the moneyline, so the gap turns into a chance to win instead of points.')]
     return (f'<div class="bb-hub tv-page fu-page pwr-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Power Ratings</h1>'
             f'<p class="ix-sub bb-hub-sub">Every team gets a number. 100 is the baseline, and the gap between two teams is what makes the line.</p></header>'
             f'<div class="pwr-hub">{cards}<section class="st-card pwr-box pwr-wide"><h2>How a rating turns into a line</h2>'
@@ -931,8 +938,8 @@ def pages(now=None):
     docs = {k: d for k in KEYS for d in [load(k, now)] if d}
     if not docs:
         return []
-    out = [(HUB, 'Power Ratings Today: NBA, NFL, NHL & College | Run To Your Bets',
-            'Power ratings for every NBA, NFL, NHL, WNBA and college team, updated daily. 100 is the baseline, and the gap between two teams makes the spread or the moneyline.',
+    out = [(HUB, 'Power Ratings Today: NBA, NFL, NHL, MLB & College | Run To Your Bets',
+            'Power ratings for every NBA, NFL, NHL, MLB, WNBA and college team, updated daily. 100 is the baseline, and the gap between two teams makes the line.',
             lambda root: hub_page(docs, root), None)]
     for k, doc in docs.items():
         sp, T = sport(k), doc['now']['teams']
@@ -1063,7 +1070,7 @@ def team_block(key, team, root):
     return (f'<section class="mx-sec pwr-season" id="power-rating"><div class="mx-head"><h2>{nm} Power Rating, {esc(doc["season"])} Season</h2></div>'
             f'<p class="pwr-line">Our rating is <b>{r100(x["power"])}</b>, No. {rank} of {len(doc["now"]["teams"])} in {group(key)}. That&rsquo;s {abs(x["power"]):.1f} points {"above" if x["power"] >= 0 else "below"} the 100 baseline.{more} {read}</p>'
             f'<div class="pwr-tiles"><div><span>Books, start of season</span><b class="pwr-bk">{bk[0]:.1f}</b></div><div><span>Books, now</span><b class="pwr-bk">{bk[-1]:.1f}</b></div>'
-            f'<div><span>How they&rsquo;ve played</span><b class="pwr-pl">{pl[-1]:.1f}</b></div><div><span>{("Record in games with odds" if CFG[key].get("only") else "Record, overtime counted") if is_ml(key) else "Against the spread"}</span><b class="nw">{rec(w, l, p)}</b></div></div>'
+            f'<div><span>How they&rsquo;ve played</span><b class="pwr-pl">{pl[-1]:.1f}</b></div><div><span>{("Record in games with odds" if CFG[key].get("only") else "Record, overtime counted" if key == "nhl" else "Record, playoffs included" if any(g.get("post") and team in (g["home"], g["away"]) for g, *_ in doc["games"]) else "Record") if is_ml(key) else "Against the spread"}</span><b class="nw">{rec(w, l, p)}</b></div></div>'
             f'<div class="pwr-seas{" pwr-has" if ns else ""}"><div class="st-card pwr-chart"><div class="pwr-key"><span class="pwr-kb">How good the books think they are</span><span class="pwr-kp">How good they&rsquo;ve really been</span></div>'
             f'<div role="img" aria-label="{nm} rating by week. The books went from {bk[0]:.1f} to {bk[-1]:.1f}. Their play went from {pl[0]:.1f} to {pl[-1]:.1f}.">'
             f'{chart(ds, bk, pl, marks, 760 if ns else 1100, 340, False)}{chart(ds, bk, pl, marks, 340, 260, True)}</div>'
