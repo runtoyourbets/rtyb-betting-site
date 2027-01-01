@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T15:23Z",
+ "fetched": "2027-01-01T15:44Z",
  "days": {
   "2027-01-01": [
    {
@@ -128,7 +128,7 @@
     "home": "MIN",
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
-     "name": "Jordan Binnington",
+     "name": "Joel Hofer",
      "status": "projected",
      "news": null,
      "src": null
