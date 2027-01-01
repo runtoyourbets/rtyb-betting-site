@@ -36047,6 +36047,61 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401924032|game|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "gardner-webb-runnin-bulldogs",
+   "close": {
+    "line": 155.5,
+    "price": 100
+   },
+   "clv": -0.0238,
+   "clv_line": -1.5,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E6"
+   ],
+   "for": 6,
+   "game": "401924032",
+   "home": "winthrop-eagles",
+   "id": "ncaab|401924032|game|total|hi",
+   "line": 157.0,
+   "lines": [
+    "WINT GAME total, season badge 75% (9-3) +5.46u",
+    "League: Over: conference games 56% (145-113) +22.10u",
+    "WINT GAME total, Last 10 70% (7-3) +3.58u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "GWEB has gone Over in just 2 of 8 on the road.",
+   "pick": "Game Over 157",
+   "posted": "2027-01-01T05:27Z",
+   "price": -110,
+   "says": [
+    "WINT has gone Over in 9 of 12 this season (75%).",
+    "League trend: conference games have gone Over, 145-113 (56%) this season.",
+    "WINT has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 161.9, against a total of 155.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-01T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924706|1h|total|lo": {
    "against": 2,
    "agree": 4,
@@ -36735,6 +36790,56 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401924849|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "niagara-purple-eagles",
+   "close": {
+    "line": 153.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": -1.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E3",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401924849",
+   "home": "sacred-heart-pioneers",
+   "id": "ncaab|401924849|game|total|hi",
+   "line": 154.5,
+   "lines": [
+    "League: Over: conference games 56% (145-113) +22.10u",
+    "NIAG GAME total, Last 10 70% (7-3) +3.48u",
+    "SHU GAME total, leans O 8 of 13"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 154.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -105,
+   "says": [
+    "League trend: conference games have gone Over, 145-113 (56%) this season.",
+    "SHU has gone Over in 8 of 13 this season.",
+    "NIAG has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-01T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924860|game|total|hi": {
    "against": 1,
    "agree": 5,
@@ -36948,6 +37053,60 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401924865|game|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "saint-peters-peacocks",
+   "close": {
+    "line": 131.5,
+    "price": -105
+   },
+   "clv": -0.007,
+   "clv_line": 1.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401924865",
+   "home": "quinnipiac-bobcats",
+   "id": "ncaab|401924865|game|total|hi",
+   "line": 130.5,
+   "lines": [
+    "League: Over: conference games 56% (145-113) +22.10u",
+    "QUIN GAME total, leans O 9 of 13",
+    "QUIN GAME total, Last 10 70% (7-3) +3.54u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "SPU has gone Under in 7 of 11 this season.",
+   "pick": "Game Over 130.5",
+   "posted": "2027-01-01T08:18Z",
+   "price": -108,
+   "says": [
+    "League trend: conference games have gone Over, 145-113 (56%) this season.",
+    "QUIN has gone Over in 9 of 13 this season.",
+    "QUIN has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 136.3, against a total of 130.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-01T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401924878|1h|ats|away": {
    "against": 0,

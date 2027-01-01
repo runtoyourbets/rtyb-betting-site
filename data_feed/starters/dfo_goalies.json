@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T18:34Z",
+ "fetched": "2027-01-01T19:00Z",
  "days": {
   "2027-01-01": [
    {
@@ -24,10 +24,10 @@
     "home": "CHI",
     "start": "2027-01-01T20:00:00.000Z",
     "ag": {
-     "name": "Michael DiPietro",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jeremy Swayman",
+     "status": "confirmed",
+     "news": "Swayman will start Friday in Chicago.",
+     "src": "Jim McBride"
     },
     "hg": {
      "name": "Spencer Knight",
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Alex Nedeljkovic",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Nedeljkovic will start Friday vs. the Flyers.",
+     "src": "Curtis Pashelka"
     }
    },
    {
@@ -59,9 +59,9 @@
     "start": "2027-01-01T21:00:00.000Z",
     "ag": {
      "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hellebuyck will start Friday in Anaheim.",
+     "src": "Amanda Stein"
     },
     "hg": {
      "name": "Laurent Brossoit",
