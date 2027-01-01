@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T13:37Z",
+ "fetched": "2027-01-01T14:29Z",
  "days": {
   "2027-01-01": [
    {
@@ -13,7 +13,7 @@
      "src": null
     },
     "hg": {
-     "name": "Juuse Saros",
+     "name": "Justus Annunen",
      "status": "projected",
      "news": null,
      "src": null
@@ -81,7 +81,7 @@
      "src": "Kevin Falness"
     },
     "hg": {
-     "name": "Arturs Silovs",
+     "name": "Sergei Murashov",
      "status": "projected",
      "news": null,
      "src": null
@@ -230,7 +230,7 @@
     "home": "CAR",
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
-     "name": "Juuse Saros",
+     "name": "Justus Annunen",
      "status": "projected",
      "news": null,
      "src": null
