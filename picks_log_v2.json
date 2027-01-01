@@ -14222,12 +14222,13 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2027-01-01T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -47529,13 +47530,14 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2027-01-01T01:15Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nfl|401873156|game|total|hi": {
    "against": 0,
@@ -47584,13 +47586,14 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2027-01-01T01:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
