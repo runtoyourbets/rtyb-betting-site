@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T00:24Z",
+ "fetched": "2027-01-01T00:54Z",
  "days": {
   "2026-12-31": [
    {
@@ -110,9 +110,9 @@
     "start": "2027-01-01T01:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "likely",
-     "news": "Skinner is expected to start in Calgary on Thursday.",
-     "src": "Ken Wiebe"
+     "status": "confirmed",
+     "news": "Skinner led the Jets onto the ice for warmups.",
+     "src": "Ryan Pike"
     },
     "hg": {
      "name": "Dustin Wolf",

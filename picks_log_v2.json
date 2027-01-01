@@ -14064,6 +14064,116 @@
    ],
    "tier": "B"
   },
+  "nba|401910232|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "lal",
+   "close": {
+    "line": 58.5,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910232",
+   "home": "no",
+   "id": "nba|401910232|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "NO 1Q total, leans U 22 of 35",
+    "NO 1Q total, Last 10 80% (8-2) +5.37u",
+    "NO 1Q total, 3 straight U"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 58.5",
+   "posted": "2026-12-31T05:45Z",
+   "price": -106,
+   "says": [
+    "NO has gone Under in the 1st quarter in 22 of 35 this season.",
+    "NO has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "NO has gone Under in 3 straight 1st quarters.",
+    "NO has gone Over in the 1st quarter in just 2 of 8 on the 2nd night of a back-to-back."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2027-01-01T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401910233|game|ats|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "mia",
+   "close": {
+    "line": -2.5,
+    "price": -108
+   },
+   "clv": -0.0046,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "401910233",
+   "home": "okc",
+   "id": "nba|401910233|game|ats|home",
+   "line": -2.5,
+   "lines": [
+    "MIA GAME ats, 6 straight L",
+    "MIA GAME ats, leans L 21 of 33",
+    "MIA GAME ats, Last 10 20% (2-8) +5.60u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 42% over the last 7 days, against 52% on the season.",
+   "pick": "OKC Game Spread -2.5",
+   "posted": "2026-12-31T05:45Z",
+   "price": -110,
+   "says": [
+    "MIA has failed to cover 6 straight.",
+    "MIA has failed to cover in 21 of 33 this season.",
+    "MIA has covered in just 2 of its last 10 (20%).",
+    "MIA has covered in just 3 of 15 on the road."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2027-01-01T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -23036,6 +23146,54 @@
    ],
    "tier": "B",
    "units": 0.8696
+  },
+  "ncaab|401913427|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "utah-tech-trailblazers",
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401913427",
+   "home": "idaho-vandals",
+   "id": "ncaab|401913427|1h|ats|home",
+   "line": -3.5,
+   "lines": [
+    "IDHO 1H ats, season badge 80% (8-2) +5.28u",
+    "UTU 1H ats, leans L 7 of 11",
+    "UTU 1H ats, Last 10 30% (3-7) +3.49u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "IDHO 1H Spread -3.5",
+   "posted": "2026-12-31T13:16Z",
+   "price": -110,
+   "says": [
+    "IDHO has covered the 1st-half spread in 8 of 10 this season (80%).",
+    "UTU has failed to cover the 1st-half spread in 7 of 11 this season.",
+    "Matchup: IDHO usually covers the 1st half and UTU usually doesn't (Mismatch).",
+    "UTU has covered the 1st-half spread in just 3 of its last 10 (30%).",
+    "IDHO has covered the 1st-half spread in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2027-01-01T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401913429|game|total|hi": {
    "against": 0,
@@ -36040,6 +36198,107 @@
    "tier": "B",
    "units": 0.8333
   },
+  "ncaab|401924727|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "cornell-big-red",
+   "close": {
+    "line": 78.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": 3.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401924727",
+   "home": "gonzaga-bulldogs",
+   "id": "ncaab|401924727|1h|total|lo",
+   "line": 81.5,
+   "lines": [
+    "GONZ 1H total, season badge 73% (8-3) +4.20u",
+    "GONZ 1H total, Last 10 70% (7-3) +3.30u",
+    "Projection 1H 74.9 vs 78.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 81.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -110,
+   "says": [
+    "GONZ has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "GONZ has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 74.9 in the 1st half, against a total of 78.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2027-01-01T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401924727|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "cornell-big-red",
+   "close": {
+    "line": 32.5,
+    "price": -107
+   },
+   "clv": 0.0047,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401924727",
+   "home": "gonzaga-bulldogs",
+   "id": "ncaab|401924727|game|ats|away",
+   "line": 32.5,
+   "lines": [
+    "GONZ GAME ats, 5 straight L",
+    "GONZ GAME ats, leans L 7 of 11",
+    "GONZ GAME ats, Last 10 30% (3-7) +3.53u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "CORN Game Spread +32.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -105,
+   "says": [
+    "GONZ has failed to cover 5 straight.",
+    "GONZ has failed to cover in 7 of 11 this season.",
+    "GONZ has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2027-01-01T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924766|game|ml|away": {
    "against": 0,
    "agree": 5,
@@ -40640,6 +40899,56 @@
    "status": "pending",
    "tags": [
     "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401927753|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "north-texas-mean-green",
+   "close": {
+    "line": -9.5,
+    "price": -109
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401927753",
+   "home": "wichita-state-shockers",
+   "id": "ncaab|401927753|game|ats|home",
+   "line": -9.5,
+   "lines": [
+    "UNT GAME ats, season badge 25% (3-9) +5.54u",
+    "UNT GAME ats, Last 10 20% (2-8) +5.49u",
+    "WICH GAME ats, Last 10 70% (7-3) +3.81u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "WICH Game Spread -9.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -109,
+   "says": [
+    "UNT has covered in just 3 of 12 this season (25%).",
+    "UNT has covered in just 2 of its last 10 (20%).",
+    "WICH has covered in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2027-01-01T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
     "Hot"
    ],
    "tier": "B"
@@ -66832,6 +67141,70 @@
     "Due"
    ],
    "tier": "B"
+  },
+  "nhl|2026020648|1p|btts|lo": {
+   "against": 2,
+   "agree": 8,
+   "align": "Mixed",
+   "away": "WPG",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E4",
+    "E6",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 10,
+   "game": "2026020648",
+   "home": "CGY",
+   "id": "nhl|2026020648|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "CGY 1P btts, season badge 72% (29-11) +2.42u",
+    "CGY 1P btts, 8 straight N",
+    "WPG 1P btts, leans N 27 of 41"
+   ],
+   "mkt": "btts",
+   "net": 8,
+   "other": "League trend: team off a shutout have gone BTTS Yes, 24-28 (46%) this season.",
+   "pick": "1P BTTS No",
+   "posted": "2026-12-31T18:18Z",
+   "price": -190,
+   "says": [
+    "CGY has seen a team held scoreless in the 1st period in 29 of 40 this season (72%).",
+    "CGY has seen a team held scoreless in 8 straight 1st periods.",
+    "WPG has seen a team held scoreless in the 1st period in 27 of 41 this season.",
+    "Matchup: both teams lean No in the 1st period (Lockdown).",
+    "CGY has seen a team held scoreless in the 1st period in 8 of its last 10 (80%).",
+    "WPG has seen a team held scoreless in 4 straight 1st periods.",
+    "WPG has seen both teams score in the 1st period in just 6 of 21 on the road.",
+    "CGY has seen both teams score in the 1st period in just 1 of 8 with less rest than the opponent."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2027-01-01T01:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
