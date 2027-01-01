@@ -3707,6 +3707,18 @@
     h += '<h3>Hot or due</h3>' + ((d.due || []).length ? cfUl(d.due.map(function(r) {
       return cfLi('<b>' + cfE(cfSp(r.sport)) + ' ' + cfE(r.seg) + ' ' + cfE(r.name) + ': ' + cfE(r.hot) + '</b> ' + cfR(r.last) + ' over the last 7 days of games', 'Season ' + cfR(r.season) + (r.run >= 2 ? ' &middot; ' + r.run + ' days in a row' : '') + (r.day ? ' &middot; last night ' + r.day[0] + '-' + r.day[1] : '') + (r.gap >= 8 ? ' &middot; ' + cfE(r.due) + ' could be due' : ''));
     })) : '<p class="cf-note">Nothing is far from its season number.</p>');
+    // what a team does after overtime or a shutout (Chris, Jan 1): three seasons, and who is in the spot now
+    var af = d.after || {}, KN = { ot: 'After an overtime game', so: 'After getting shut out', so_by: 'After shutting someone out' };
+    if ((af.rows || []).length) {
+      h += '<h3>After overtime, after a shutout</h3><p class="cf-note">What a team does in its next game, last three seasons. Green made money in every season, 40+ bets.</p>';
+      var now = (af.now || []).map(function(r) { return cfLi('<b>' + cfE(r.team) + '</b> ' + cfE(r.ha) + ' ' + cfE(r.opp) + ', ' + cfE(r.when) + ' ET', cfE(cfSp(r.sport)) + ' &middot; ' + cfE(r.last) + (r.next && r.kind === 'ot' ? ' &middot; no day off' : '')); });
+      h += '<h4>In the spot now</h4>' + (now.length ? cfUl(now) : '<p class="cf-note">Nobody playing today.</p>') + '<div class="cf-g">' + ['ot', 'so', 'so_by'].map(function(k) {
+        return af.rows.filter(function(r) { return r.kind === k; }).map(function(r) {
+          return cfBox(cfE(cfSp(r.sport)) + ': ' + (k === 'ot' && r.spot === 'next day' ? 'After overtime, no day off' : KN[k]), cfUl(r.lines.map(function(x) {
+            var nm = (x.seg === 'game' ? 'Game' : x.seg === '1p' ? '1st period' : '1st half') + ' ' + (x.mk === 'ats' ? (r.sport === 'nhl' ? 'puck line' : 'spread') : x.mk === 'over' ? 'Over' : 'Under');
+            return cfLi('<b class="' + (x.held ? 'cf-up' : '') + '">' + nm + '</b> ' + cfR(x.rec, 1)); })));
+        }).join(''); }).join('') + '</div>';
+    }
     h += '<h3>Today</h3>';
     var by = {}; (o.now || []).forEach(function(r) { (by[r.rule] = by[r.rule] || []).push(r); });
     var od = (o.rules || []).map(function(r) {

@@ -16,6 +16,7 @@ Written to premium/second_half/coffee.json (the private repo), read through the 
 """
 import json
 import os
+import re
 import sys
 from collections import defaultdict
 from datetime import date as Date, datetime, timedelta, timezone
@@ -296,6 +297,8 @@ def due_part(S):
             for mid, x in ms.items():
                 if (seg, mid) not in name or not isinstance(x, dict) or not x.get('d'):
                     continue
+                if mid == 'ot':   # how often games go to overtime (Chris, Jan 1: "I don't need to know that")
+                    continue
                 if mid.endswith('_ml') and sp.key != 'nhl':   # favorites win most games: a run of them says nothing
                     continue
                 lab, m = name[(seg, mid)]
@@ -320,6 +323,89 @@ def due_part(S):
                             'last': [last[i], last[1 - i]], 'season': [tot[i], tot[1 - i]], 'run': run if side == hot else 0, 'gap': round(abs(gap), 1),
                             'day': [days[-1][1][i], days[-1][1][1 - i]] if days else None})
     return sorted(out, key=lambda r: (-r['gap'] - 2 * r['run']))[:10]
+
+
+# ------------------------------------------------------------------ after overtime, after a shutout
+REGULAR = {'nba': 4, 'wnba': 4, 'nfl': 4, 'ncaaf': 4, 'ncaab': 2, 'nhl': 3}
+AFTER = {'ot': 'After an overtime game', 'so': 'After getting shut out', 'so_by': 'After shutting someone out'}
+
+
+def after_tags(key, g, home):
+    """What a team comes off of: overtime in any sport, a shutout in football."""
+    sc = result(g, 'game').get('sc') or [g.get('as'), g.get('hs')]
+    out = ['ot'] if g.get('ot') or 'OT' in (g.get('detail') or '') or len(g.get('als') or []) > REGULAR.get(key, 99) else []
+    if key in ('nfl', 'ncaaf') and None not in sc:
+        out += (['so'] if sc[home] == 0 else []) + (['so_by'] if sc[1 - home] == 0 else [])
+    return out
+
+
+def after_part(S, today):
+    """Chris, Jan 1: "what a team does after an overtime game... shutouts in the NFL... the last 3 years". Each team's next
+    game, three seasons: the spread and the total (game and first half / period), all of them and with no day off; a total
+    counts once a game. `held`: 40+ bets and up in every season. And the teams in the spot today (football: the next 7 days)."""
+    rows, now, have = [], [], {sp.key: sp for sp in S}
+    for conf in sports.SPORTS:
+        key = conf['key']
+        if key not in REGULAR or not (key in have or key in ('nfl', 'ncaaf') and conf.get('launched')):
+            continue
+        sp = have.get(key) or Sport(conf, today)
+        d = os.path.join(ROOT, sp.slug)
+        files = sorted(f for f in os.listdir(d) if re.fullmatch(r'history-20\d\d\.json', f)) + ['history-games.json' if key == 'nhl' else 'history.json']
+        first = '1p' if key == 'nhl' else '1h'
+        rec, seen = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0.0])), set()
+        for n, games in enumerate([games_of(read(os.path.join(d, f))) for f in files] + [sp.games]):
+            last = {}
+            for g in games:
+                if g.get('state') in ('postponed', 'canceled'):
+                    continue
+                for home, t in enumerate((g['away'], g['home'])):
+                    was = last.get(t)
+                    tags = after_tags(key, *was) if was else []
+                    gap = (day_of(g) - day_of(was[0])).days if was else None
+                    if g.get('state') == 'final':
+                        for tag in tags:
+                            for spot in ('all',) + (('next day',) if gap <= 1 and key not in ('nfl', 'ncaaf') else ()):
+                                for seg in ('game', first):
+                                    r = result(g, seg)
+                                    u = r.get('u') or {}
+                                    v = of_team(g, t, seg, 'ats')
+                                    if v in ('W', 'L', 'P') and not (key == 'nhl' and seg == first):
+                                        add(rec[(tag, spot, seg, 'ats')][n], v, u=(u.get('ats') or [0, 0])[home])
+                                    v, once = r.get('tot'), (n, str(g.get('id')), tag, spot, seg)
+                                    if v in ('O', 'U', 'P') and once not in seen:
+                                        seen.add(once)
+                                        x = u.get('tot') or [0, 0]
+                                        add(rec[(tag, spot, seg, 'over')][n], {'O': 'W', 'U': 'L'}.get(v, 'P'), u=x[0])
+                                        add(rec[(tag, spot, seg, 'under')][n], {'O': 'L', 'U': 'W'}.get(v, 'P'), u=x[1])
+                    elif games is sp.games and tags and g.get('state') in ('pre', None) and 0 <= (day_of(g) - today).days <= (6 if key in ('nfl', 'ncaaf') else 0):
+                        b = was[0]
+                        sc = result(b, 'game').get('sc') or [b.get('as'), b.get('hs')]
+                        foe = b['away'] if b['home'] == t else b['home']
+                        me, op = (sc[1], sc[0]) if b['home'] == t else (sc[0], sc[1])
+                        for tag in tags:
+                            now.append({'sport': key, 'kind': tag, 'team': sp.name(t), 'ha': ('vs' if home or g.get('neutral') else 'at'), 'opp': sp.name(g['away'] if home else g['home']),
+                                        'st': g['start'], 'when': (day_of(g).strftime('%a, ') if day_of(g) != today else '') + when(g), 'next': gap <= 1,
+                                        'last': f"{'beat' if me > op else 'lost to'} {sp.name(foe)} {max(me, op)}-{min(me, op)}{' in overtime' if tag == 'ot' else ''} {day_of(b).strftime('%b')} {day_of(b).day}"})
+                    if g.get('state') == 'final':
+                        last[t] = (g, home)
+        def total(k):
+            xs = list(rec[k].values()) if k in rec else []
+            return [round(sum(x[i] for x in xs), 2) for i in range(4)], sum(x[3] > 0 for x in xs), len(xs)
+        for tag in AFTER:
+            for spot in ('all', 'next day'):
+                lines_ = []
+                for seg in ('game', first):
+                    for mk in ('ats', 'over'):
+                        m = mk
+                        t, up, of = total((tag, spot, seg, mk))
+                        if mk == 'over' and t[1] > t[0]:
+                            m = 'under'
+                            t, up, of = total((tag, spot, seg, 'under'))
+                        if t[0] + t[1]:
+                            lines_.append({'seg': seg, 'mk': m, 'rec': t, 'up': up, 'of': of, 'held': of >= 3 and up == of and t[0] + t[1] >= 40})
+                if lines_:
+                    rows.append({'sport': key, 'kind': tag, 'spot': spot, 'lines': lines_})
+    return {'rows': rows, 'now': sorted(now, key=lambda r: r['st'])}
 
 
 # ------------------------------------------------------------------ outliers
@@ -614,6 +700,7 @@ def build(now=None, write=True):
     out['live'] = part('live', live_part, yday)
     out['due'] = part('due', due_part, S) or []
     out['outliers'] = part('outliers', outliers_part, S, yday, today) or {'rules': [], 'day': [], 'tally': [0, 0, 0, 0.0], 'now': []}
+    out['after'] = part('after overtime', after_part, S, today) or {'rows': [], 'now': []}
     out['rest'] = part('rest', rest_part, S, today) or []
     out['early'] = part('afternoon games', early_part, S) or []
     out['dow'] = part('day of week', dow_part, S, today)

@@ -39,6 +39,13 @@ class Coffee(unittest.TestCase):
         self.assertEqual([C.grade(g, s, 156.5) for s in ('over', 'under')], ['W', 'L'])
         self.assertEqual((C.grade(g, 'home', 1), C.grade(g, 'away', -2.5)), ('P', 'L'))
 
+    def test_what_a_team_comes_off_of(self):
+        g = game(20, 'a', 'b', 156.5, [34, 0])
+        self.assertEqual((C.after_tags('nfl', g, 0), C.after_tags('nfl', g, 1), C.after_tags('ncaab', g, 1)), (['so_by'], ['so'], []))
+        self.assertEqual(C.after_tags('nba', dict(g, als=[1, 2, 3, 4, 5]), 0), ['ot'])
+        self.assertEqual(C.after_tags('ncaab', dict(g, als=[30, 30]), 0), [])
+        self.assertEqual(C.after_tags('nhl', dict(g, als=[1, 0, 0], ot='SO'), 0), ['ot'])
+
     def test_parlays(self):
         log = {i: {'status': s} for i, s in (('w1', 'W'), ('w2', 'W'), ('l', 'L'), ('p', 'P'), ('o', 'pending'))}
         c = lambda *ids, **k: dict({'type': 'anchor', 'legs': [{'id': i, 'price': 100} for i in ids]}, **k)   # noqa: E731

@@ -1524,6 +1524,10 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Outliers (coffee.OUT, tested Dec 31 over three seasons; records recounted every build): College Basketball total 10+ above a team's usual: a season high
   = Over (363-301), seen before = Under (257-191); NBA favorite laying 12+ more than usual (116-80); College Football total under both teams' season low =
   Under (32-19); NFL favorite laying 8+ more than usual (33-21). Picked from about 60 cuts, so some of it is luck: judge them on games from Dec 31 on.
+- After overtime, after a shutout (Chris, Jan 1; coffee.after_part): every team's next game over three seasons (ATS and the total, game and first half /
+  period; all, and with no day off), who is in the spot today (football: the next 7 days); green = up in all three seasons, 40+ bets: NBA Under after OT
+  (149-116, no day off 31-17), NFL Under after OT (51-37), College Football after being shut out ATS (44-30). Football shutouts both ways. Hot or due never
+  lists overtime vs regulation.
 - Parlays: every posted ticket in premium/parlays/ (the All set, a ticket on two pages once), 1 unit at the posted price, a push drops out.
 - Next: injuries, and the pace question (who dictates it).
 
