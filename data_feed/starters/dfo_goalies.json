@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T17:04Z",
+ "fetched": "2027-01-01T17:34Z",
  "days": {
   "2027-01-01": [
    {
@@ -118,9 +118,9 @@
     },
     "hg": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Postava will start Saturday vs. the Oilers.",
+     "src": "Helene St. James"
     }
    },
    {
