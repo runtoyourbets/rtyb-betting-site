@@ -33,9 +33,14 @@ def games(d):
 
 
 def spans(d):
-    """('Games 1-21', 'Games 22-42'): the two stretches' names, everywhere on the card."""
+    """The two stretches' names, everywhere on the card (Chris, Jan 1: "first quarter... second quarter" reads better than
+    "games 1-21"); span_note says which games they are."""
+    return 'First quarter', 'Second quarter'
+
+
+def span_note(d):
     c = _cfg(d)
-    return f"Games 1-{c['first']}", f"Games {c['first'] + 1}-{c['half']}"
+    return f"First quarter of the season: games 1-{c['first']}. Second quarter: games {c['first'] + 1}-{c['half']}."
 
 
 def short_note(d):
@@ -45,7 +50,7 @@ def short_note(d):
     if not n or min(n) >= half:
         return ''
     lo, hi = min(n), max(n)
-    return f" Teams have played {lo if lo == hi else f'{lo} to {hi}'} games so far, so the second stretch isn't finished for everyone."
+    return f" Teams have played {lo if lo == hi else f'{lo} to {hi}'} games so far, so the second quarter isn't finished for everyone."
 
 
 def wlo(g):
@@ -100,7 +105,7 @@ def grades_block(d, root):
     return (f'<div class="rc-res rc-pu rg-conf" data-n="{STEP}"><div class="rc-tg">{pills}{recaps.pu_toggle(uid)}</div>{panes}'
             f'<div class="rg-btns"><button type="button" class="lm-btn" data-rgmore>{STEP} more</button>'
             f'<button type="button" class="lm-btn" data-rgless hidden>{STEP} less</button></div>'
-            f'<p class="rc-note">{RC.SCALE} A tied 1st period is a push and gets your money back. Totals don\'t count toward a grade.{short_note(d)}</p></div>')
+            f'<p class="rc-note">{RC.SCALE} A tied 1st period is a push and gets your money back. Totals don\'t count toward a grade. {span_note(d)}{short_note(d)}</p></div>')
 
 
 def movers(d):
@@ -118,7 +123,7 @@ def movers_block(d, root):
                      f'&rarr; {RC.badge(r["b"]["all"])} {recaps._u(r["b"]["u"])}</span></li>' for i, r in enumerate(xs, 1))
         return f'<div class="rc-box"><h3 class="rc-bh">{title}</h3><ol class="rg-top">{li}</ol></div>'
     return (f'<div class="rg-two rg-mv">{box("Most improved", up_down[0])}{box("Fell the most", up_down[1])}</div>'
-            f'<p class="rc-note">{spans(d)[0]}, then {spans(d)[1].lower()}, ranked by the change in profit per bet.</p>')
+            f'<p class="rc-note">First quarter of the season, then the second, ranked by the change in profit per bet.</p>')
 
 
 def totals_block(d, root):
@@ -304,7 +309,7 @@ def bounce_rows(d, way):
 def bounce_block(d, root, way):
     import recaps
     S = recaps._sport_obj(d)
-    s1, s2 = (x.replace('Games ', 'Games <span class="nw">') + '</span>' for x in spans(d))   # phones: "Games" over "22-42"
+    s1, s2 = spans(d)
     p = lambda v: '-' if v is None else f'{v:.0f}%'
     tone = lambda r: ' rc-g' if round(r['exp']) > round(r['be']) else ' rc-r' if round(r['exp']) < round(r['be']) else ''
     rec = lambda v, w: f'{p(v)} <span class="rg-rec">({w})</span>'   # the record beside the % (Chris, Dec 29)
