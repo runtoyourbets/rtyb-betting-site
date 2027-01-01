@@ -770,7 +770,8 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
 - MLB (Chris, Dec 31: "I want to get MLB up there"): /mlb/power-ratings/, in the MLB nav, on the index and in Make Your Own Line; the final 2026 ratings (playoffs included) until the 2027 season has enough games.
   Priced on the moneyline like hockey: books' prices 80%, scores 20%. Tested on 6,456 games, 2024 to 2026: 3.7 points of win chance off the books; 6+ points off them went 520-738, so never a pick. Not rated: the starting pitcher.
   Next: Series Price for MLB (the World Series is 2-3-2, the Wild Card all at one park).
-- Preseason ratings from futures (Chris, Dec 31, idea, not built): title odds line up with our ratings (Dec 31: MLB 0.91, NHL 0.90, NBA 0.86, NFL 0.77, College Baseball 0.65 against last season's final).
+- The index (Chris, Dec 31; HUB_ORDER): in season first, NBA, NHL, College Basketball, NFL, College Football, College Baseball, WNBA, MLB; links read "All NBA Power Ratings" (phones "All NBA").
+- Preseason ratings from futures (Chris, Dec 31, on hold: "we could hold off on that for now"): title odds line up with our ratings (Dec 31: MLB 0.91, NHL 0.90, NBA 0.86, NFL 0.77, College Baseball 0.65 against last season's final).
 - Table lengths (Chris, Dec 31): pro sports show every team on a computer (phones 10, then Show all teams). College opens on the top 25 (phones 10), then
   10 more a tap, with a conference dropdown and Find a team that drive both the Spread and Totals tables (power_ratings.finder, data-pwr-col); a picked
   conference shows all its teams with their national rank. The day's games: 10, then Show all. College's "Why is ...?" card uses the best teams' game

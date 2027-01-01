@@ -904,9 +904,14 @@ def hub_ml(docs):
     return out
 
 
+# the index's order (Chris, Dec 31): sports in season first, then the ones on their final ratings, each in this order
+HUB_ORDER = ('nba', 'nhl', 'ncaab', 'nfl', 'ncaaf', 'ncaabase', 'wnba', 'mlb')
+
+
 def hub_page(docs, root):
     import futures_pages
     import icons
+    docs = dict(sorted(docs.items(), key=lambda x: (over(x[1]), HUB_ORDER.index(x[0]))))
     cards = ''
     for k, doc in docs.items():
         sp, T = sport(k), doc['now']['teams']
@@ -914,7 +919,7 @@ def hub_page(docs, root):
         rows = ''.join(f'<tr><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th><td class="pwr-p">{r100(T[t]["power"])}</td></tr>'
                        for i, t in enumerate(sorted(T, key=lambda t: -T[t]['power'])[:5], 1))
         cards += (f'<section class="st-card pwr-box"><h2>{icons.sport_icon(k)}<a href="{root}{path(k)}">{lab}</a>{f"<small>Final {doc['season']}</small>" if over(doc) else ""}</h2><table class="pwr-mini pwr-hubt"><tbody>{rows}</tbody></table>'
-                  f'<p><a href="{root}{path(k)}">All {lab} teams &rarr;</a></p></section>')
+                  f'<p><a href="{root}{path(k)}">All <span class="pwr-l">{lab} Power Ratings</span><span class="pwr-s">{esc(sports.PILL_SHORT.get(k) or lab)}</span> &rarr;</a></p></section>')
     k0 = next(iter(docs))
     sp, T = sport(k0), docs[k0]['now']['teams']
     by = sorted(T, key=lambda t: -T[t]['power'])

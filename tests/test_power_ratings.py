@@ -34,6 +34,12 @@ class PowerRatingsTest(unittest.TestCase):
         for k in P.CFG:
             self.assertIn('ratings', [s for s, _l, _p in sports.page_links(k)])
 
+    def test_the_index_order(self):
+        self.assertEqual(set(P.HUB_ORDER), set(P.KEYS))   # a new sport needs its spot
+        docs = {k: d for k in P.KEYS for d in [P.load(k)] if d}
+        at = [P.hub_page(docs, '').index(f'<a href="{P.path(k)}">{P.label(k)}</a>') for k in sorted(docs, key=lambda k: (P.over(docs[k]), P.HUB_ORDER.index(k)))]
+        self.assertEqual(at, sorted(at))
+
     def test_ratings_add_up(self):
         for k in P.KEYS:
             doc = P.load(k)
