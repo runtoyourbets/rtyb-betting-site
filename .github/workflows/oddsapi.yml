@@ -37,6 +37,8 @@ name: The Odds API
 #   open (kept as open_am, the Open column unchanged), for the three-season backtest.
 # - nhl-breaks: this season's NHL prices inside each intermission (scripts/nhl_breaks.py, 80 credits a
 #   game; admin backtest; Chris, Dec 26). nhl-breaks-test: three games only.
+# - hoops-live: live NBA / College Basketball prices at the breaks, three seasons (scripts/hoops_live_prices.py;
+#   sport nba or ncaab; Chris, Jan 1). hoops-live-test: three games a season.
 # - archive: the season before last for every sport (all markets, then its
 #   2nd halves), then team totals for last season and that one. Resumable.
 on:
@@ -45,7 +47,7 @@ on:
       job:
         description: "backfill, second-half, team-totals, tt-opens, probe, books, markets, baseball-books or baseball-teams"
         type: choice
-        options: [backfill, second-half, team-totals, tt-opens, opens, opens-morning, archive, probe, books, markets, baseball-books, baseball-teams, futures, mma, nhl-breaks, nhl-breaks-test, nhl-breaks-tt, nhl-live, nhl-live-test]
+        options: [backfill, second-half, team-totals, tt-opens, opens, opens-morning, archive, probe, books, markets, baseball-books, baseball-teams, futures, mma, nhl-breaks, nhl-breaks-test, nhl-breaks-tt, nhl-live, nhl-live-test, hoops-live, hoops-live-test]
         default: backfill
       sport:
         description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba, ncaabase or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
@@ -116,7 +118,7 @@ jobs:
           exit 1
 
   oddsapi-backfill:
-    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals' || github.event.inputs.job == 'tt-opens' || github.event.inputs.job == 'opens' || github.event.inputs.job == 'opens-morning' || github.event.inputs.job == 'archive' || startsWith(github.event.inputs.job, 'nhl-')
+    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals' || github.event.inputs.job == 'tt-opens' || github.event.inputs.job == 'opens' || github.event.inputs.job == 'opens-morning' || github.event.inputs.job == 'archive' || startsWith(github.event.inputs.job, 'nhl-') || startsWith(github.event.inputs.job, 'hoops-')
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -151,6 +153,8 @@ jobs:
           if [ "$JOB" = "nhl-breaks" ]; then python3 scripts/nhl_breaks.py --max-credits "$MAX_CREDITS" --season "$([ "$SEASON" = last ] && echo last || echo this)" --commit; exit 0; fi
           if [ "$JOB" = "nhl-live" ]; then python3 scripts/nhl_live_prices.py --max-credits "$MAX_CREDITS" --commit; exit 0; fi
           if [ "$JOB" = "nhl-live-test" ]; then python3 scripts/nhl_live_prices.py --max-credits 1000 --limit 3 --commit; exit 0; fi
+          if [ "$JOB" = "hoops-live" ]; then pip install -q pandas pyarrow; python3 scripts/hoops_live_prices.py --sport "$SPORT" --max-credits "$MAX_CREDITS" --commit; exit 0; fi
+          if [ "$JOB" = "hoops-live-test" ]; then pip install -q pandas pyarrow; python3 scripts/hoops_live_prices.py --sport "$SPORT" --max-credits 3000 --limit 3 --commit; exit 0; fi
           if [ "$JOB" = "nhl-breaks-tt" ]; then python3 scripts/nhl_breaks.py --tt-probe; exit 0; fi
           if [ "$JOB" = "nhl-breaks-test" ]; then python3 scripts/nhl_breaks.py --max-credits 400 --limit 3 --commit; exit 0; fi
           if [ "$JOB" = "archive" ]; then
