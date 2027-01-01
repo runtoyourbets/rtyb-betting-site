@@ -199537,3 +199537,5 @@
 {"credits": 130, "endpoint": "/historical/sports/icehockey_nhl/events/b99000fb6de5782563a48e05c5a88e8c/odds", "remaining": 4993754, "sport": "nhl", "time": "2027-01-01T20:55:04+00:00"}
 {"credits": 130, "endpoint": "/historical/sports/icehockey_nhl/events/302ea8c3354a7e856039f838aeeeaaf9/odds", "remaining": 4993624, "sport": "nhl", "time": "2027-01-01T20:55:04+00:00"}
 {"credits": 130, "endpoint": "/historical/sports/icehockey_nhl/events/302ea8c3354a7e856039f838aeeeaaf9/odds", "remaining": 4993494, "sport": "nhl", "time": "2027-01-01T20:55:05+00:00"}
+{"credits": 1, "endpoint": "/historical/sports/icehockey_nhl/events", "remaining": 4993493, "sport": "nhl", "time": "2027-01-01T20:55:09+00:00"}
+{"credits": 130, "endpoint": "/historical/sports/icehockey_nhl/events/2aa3249b78d693529c951547a82f134f/odds", "remaining": 4993363, "sport": "nhl", "time": "2027-01-01T20:55:09+00:00"}
