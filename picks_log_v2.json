@@ -32700,6 +32700,58 @@
    "tier": "A",
    "units": 0.9174
   },
+  "ncaab|401921197|1h|total|hi": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "iona-gaels",
+   "close": {
+    "line": 77.5,
+    "price": -115
+   },
+   "clv": 0.0349,
+   "clv_line": -1.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [
+    "E8"
+   ],
+   "for": 5,
+   "game": "401921197",
+   "home": "siena-saints",
+   "id": "ncaab|401921197|1h|total|hi",
+   "line": 78.5,
+   "lines": [
+    "SIEN 1H total, season badge 73% (11-4) +6.05u",
+    "League: Over: conference games 57% (146-112) +21.29u",
+    "SIEN 1H total, Last 10 70% (7-3) +3.29u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "Season scoring averages project 73.1 in the 1st half, against a total of 77.5.",
+   "pick": "1H Over 78.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": 100,
+   "says": [
+    "SIEN has gone Over in the 1st half in 11 of 15 this season (73%).",
+    "League trend: conference games have gone Over, 146-112 (57%) this season.",
+    "SIEN has gone Over in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-01T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401921246|1h|ats|home": {
    "against": 0,
    "agree": 3,
@@ -67600,6 +67652,115 @@
    ],
    "tier": "A",
    "units": 0.5263
+  },
+  "nhl|2026020651|1p|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "BOS",
+   "close": {
+    "line": null,
+    "price": 110
+   },
+   "clv": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020651",
+   "home": "CHI",
+   "id": "nhl|2026020651|1p|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back rested teams 56% (108-84) +4.11u",
+    "BOS 1P ml, Last 10 30% (3-7) +3.08u",
+    "BOS 1P 8-12 with Swayman in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "CHI 1P ML",
+   "posted": "2027-01-01T19:49Z",
+   "price": 110,
+   "says": [
+    "League trend: backing rested teams is 108-84 (56%) this season.",
+    "BOS has won the 1st period in just 3 of its last 10 (30%).",
+    "With Swayman in goal, BOS is 8-12 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2027-01-01T20:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020651|1p|total|hi": {
+   "against": 1,
+   "agree": 6,
+   "align": "Split",
+   "away": "BOS",
+   "close": {
+    "line": 1.5,
+    "price": -151
+   },
+   "clv": 0.0271,
+   "clv_line": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 8,
+   "game": "2026020651",
+   "home": "CHI",
+   "id": "nhl|2026020651|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "BOS 1P total, season badge 78% (31-9) +13.89u",
+    "BOS 1P total, 18 straight O",
+    "BOS 1P total, Last 10 100% (10-0) +7.11u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": "Due: league-wide, 1st period Unders have hit 29% over the last 7 days, against 40% on the season.",
+   "pick": "1P Over 1.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -135,
+   "says": [
+    "BOS has gone Over in the 1st period in 31 of 40 this season (78%).",
+    "BOS has gone Over in 18 straight 1st periods.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "BOS has gone Over in the 1st period in 10 of its last 10 (100%).",
+    "BOS has gone Over in the 1st period in 12 of 16 on the road.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2027-01-01T20:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

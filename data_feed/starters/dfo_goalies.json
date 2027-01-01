@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T19:34Z",
+ "fetched": "2027-01-01T19:56Z",
  "days": {
   "2027-01-01": [
    {
@@ -42,9 +42,9 @@
     "start": "2027-01-01T21:00:00.000Z",
     "ag": {
      "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Woll will start Friday in San Jose.",
+     "src": "@NHLFlyers"
     },
     "hg": {
      "name": "Alex Nedeljkovic",
@@ -213,7 +213,7 @@
     "home": "CBJ",
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
-     "name": "Michael DiPietro",
+     "name": "Jeremy Swayman",
      "status": "projected",
      "news": null,
      "src": null
