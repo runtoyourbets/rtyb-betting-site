@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T19:00Z",
+ "fetched": "2027-01-01T19:34Z",
  "days": {
   "2027-01-01": [
    {
@@ -30,10 +30,10 @@
      "src": "Jim McBride"
     },
     "hg": {
-     "name": "Spencer Knight",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Drew Commesso",
+     "status": "confirmed",
+     "news": "Commesso led the Blackhawks onto the ice for warmups.",
+     "src": "Mark Lazerus"
     }
    },
    {
