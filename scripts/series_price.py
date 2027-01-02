@@ -144,9 +144,9 @@ def page(root):
     faq = [('How is a series price calculated?', 'Start with the chance to win one game at home and one game on the road. Then play out every way the series can go, add up the ones each team wins, and turn that chance into a price.'),
            ('Why is a series price bigger than the price of one game?', 'The better team gets more chances to prove it. A team that wins 60% of its games against you wins a best of 7 about 71% of the time.'),
            ('Why are NHL series prices shorter than NBA series prices?', 'Single hockey games are closer to 50-50. The favorite wins less often, so even seven games leave the underdog a real chance.'),
-           ('Why don&rsquo;t these ratings match the power ratings pages?', 'A power rating moves with the last few weeks. A series is a bigger question, so this one goes by the whole season, plus the title odds in the NBA, NHL and WNBA. Home also counts for more in the playoffs.'),
+           ("Why don't these ratings match the power ratings pages?", 'A power rating moves with the last few weeks. A series is a bigger question, so this one goes by the whole season, plus the title odds in the NBA, NHL and WNBA. Home also counts for more in the playoffs.'),
            ('Is this what the books would post?', 'It is a projection, not a posted price. The books also look at injuries, matchups and how people are betting, and they add their cut.')]
-    steps = (('Price one playoff game', 'We start with the whole season, not just the last few weeks, then add the title odds and a playoff home edge.'),
+    steps = (('Price one playoff game', 'We start with the whole season, not just the last few weeks, then add a playoff home edge. Title odds count too, except in baseball.'),
              ('Play out the series', 'We add up every way each team can win it, with each game in the right building.'),
              ('Turn it into a price', 'A 75% chance to win the series is a fair price of -300. The books add their cut.'))
     return (f'<div class="lr hp-sec" data-lr-root="{root}">{T.head("Series Price Calculator", "If they met right now, what would the series price be? Pick two teams and see our best guess.")}'
