@@ -352,7 +352,7 @@
    },
    {
     "label": "NCAAB · Texas Tech at Cincinnati · 12:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401922774"
    },
    {
@@ -577,7 +577,7 @@
    },
    {
     "label": "NCAAB · West Georgia at Bellarmine · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401917912"
    },
    {
@@ -587,7 +587,7 @@
    },
    {
     "label": "NCAAB · Wofford at UNC Greensboro · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401911842"
    },
    {
@@ -642,7 +642,7 @@
    },
    {
     "label": "NCAAB · Arkansas State at Marshall · 4:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401911969"
    },
    {
@@ -697,7 +697,7 @@
    },
    {
     "label": "NCAAB · North Carolina at Boston College · 4:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401918107"
    },
    {
@@ -812,7 +812,7 @@
    },
    {
     "label": "NCAAB · East Tennessee State at Samford · 5:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401911840"
    },
    {
@@ -857,7 +857,7 @@
    },
    {
     "label": "NCAAB · Grambling at Prairie View A&M · 5:30 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926122"
    },
    {
@@ -922,7 +922,7 @@
    },
    {
     "label": "NHL · Buffalo Sabres at Tampa Bay Lightning · 7:00 PM ET",
-    "trends": 12,
+    "trends": 10,
     "value": "nhl:2026020657"
    },
    {
@@ -1077,7 +1077,7 @@
    },
    {
     "label": "NCAAB · Nevada at Wyoming · 8:15 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911438"
    },
    {
@@ -1137,7 +1137,7 @@
    },
    {
     "label": "NCAAB · Cal State Bakersfield at Sacramento State · 10:00 PM ET",
-    "trends": 3,
+    "trends": 2,
     "value": "ncaab:401917392"
    },
    {
@@ -1545,7 +1545,7 @@
    },
    {
     "label": "Texas Tech at Cincinnati · 12:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401922774"
    },
    {
@@ -1755,7 +1755,7 @@
    },
    {
     "label": "West Georgia at Bellarmine · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401917912"
    },
    {
@@ -1765,7 +1765,7 @@
    },
    {
     "label": "Wofford at UNC Greensboro · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401911842"
    },
    {
@@ -1815,7 +1815,7 @@
    },
    {
     "label": "Arkansas State at Marshall · 4:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401911969"
    },
    {
@@ -1870,7 +1870,7 @@
    },
    {
     "label": "North Carolina at Boston College · 4:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401918107"
    },
    {
@@ -1960,7 +1960,7 @@
    },
    {
     "label": "East Tennessee State at Samford · 5:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401911840"
    },
    {
@@ -2005,7 +2005,7 @@
    },
    {
     "label": "Grambling at Prairie View A&M · 5:30 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926122"
    },
    {
@@ -2150,7 +2150,7 @@
    },
    {
     "label": "Nevada at Wyoming · 8:15 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911438"
    },
    {
@@ -2175,7 +2175,7 @@
    },
    {
     "label": "Cal State Bakersfield at Sacramento State · 10:00 PM ET",
-    "trends": 3,
+    "trends": 2,
     "value": "ncaab:401917392"
    },
    {
@@ -2406,7 +2406,7 @@
    },
    {
     "label": "Buffalo Sabres at Tampa Bay Lightning · 7:00 PM ET",
-    "trends": 12,
+    "trends": 10,
     "value": "nhl:2026020657"
    },
    {

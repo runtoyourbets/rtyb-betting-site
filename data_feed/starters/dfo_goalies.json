@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T15:35Z",
+ "fetched": "2027-01-02T16:04Z",
  "days": {
   "2027-01-02": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Jacob Markstrom",
-     "status": "likely",
-     "news": "Markstrom is expected to start Saturday vs. the Canadiens.",
-     "src": "David Dwork"
+     "status": "confirmed",
+     "news": "Markstrom starts Saturday vs. Montreal.",
+     "src": "Doug Plagens"
     }
    },
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Vasilevskiy is expected to start Saturday vs. Buffalo.",
+     "src": "Benjamin Pierce"
     }
    },
    {
@@ -76,15 +76,15 @@
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
      "name": "Linus Ullmark",
-     "status": "likely",
-     "news": "Linus Ullmark is expected to start Saturday in Washington.",
-     "src": "Graeme Nichols"
+     "status": "confirmed",
+     "news": "Ullmark starts Saturday in Washington.",
+     "src": "Jackson Starr"
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Thompson starts Saturday vs. Ottawa.",
+     "src": "Sammi Silber"
     }
    },
    {
@@ -166,7 +166,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jake Oettinger",
+     "name": "Casey DeSmith",
      "status": "projected",
      "news": null,
      "src": null
