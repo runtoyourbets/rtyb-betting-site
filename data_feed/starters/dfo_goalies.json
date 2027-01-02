@@ -1,93 +1,6 @@
 {
- "fetched": "2027-01-02T04:34Z",
+ "fetched": "2027-01-02T05:04Z",
  "days": {
-  "2027-01-01": [
-   {
-    "away": "FLA",
-    "home": "NSH",
-    "start": "2027-01-01T19:00:00.000Z",
-    "ag": {
-     "name": "Akira Schmid",
-     "status": "confirmed",
-     "news": "Schmid will start Friday afternoon in Nashville.",
-     "src": "Doug Plagens"
-    },
-    "hg": {
-     "name": "Justus Annunen",
-     "status": "confirmed",
-     "news": "Annunen led the Predators onto the ice for warmups.",
-     "src": "Brooks Bratten"
-    }
-   },
-   {
-    "away": "BOS",
-    "home": "CHI",
-    "start": "2027-01-01T20:00:00.000Z",
-    "ag": {
-     "name": "Jeremy Swayman",
-     "status": "confirmed",
-     "news": "Swayman will start Friday in Chicago.",
-     "src": "Jim McBride"
-    },
-    "hg": {
-     "name": "Drew Commesso",
-     "status": "confirmed",
-     "news": "Commesso led the Blackhawks onto the ice for warmups.",
-     "src": "Mark Lazerus"
-    }
-   },
-   {
-    "away": "NJ",
-    "home": "ANH",
-    "start": "2027-01-01T21:00:00.000Z",
-    "ag": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck will start Friday in Anaheim.",
-     "src": "Amanda Stein"
-    },
-    "hg": {
-     "name": "Laurent Brossoit",
-     "status": "confirmed",
-     "news": "Brossoit will start vs. New Jersey on Friday.",
-     "src": "Derek Lee"
-    }
-   },
-   {
-    "away": "PHI",
-    "home": "SJ",
-    "start": "2027-01-01T21:00:00.000Z",
-    "ag": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start Friday in San Jose.",
-     "src": "@NHLFlyers"
-    },
-    "hg": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed",
-     "news": "Nedeljkovic will start Friday vs. the Flyers.",
-     "src": "Curtis Pashelka"
-    }
-   },
-   {
-    "away": "MIN",
-    "home": "PIT",
-    "start": "2027-01-01T23:00:00.000Z",
-    "ag": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start in Pittsburgh on Friday.",
-     "src": "Kevin Falness"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start Friday vs. the Wild.",
-     "src": "Seth Rorabaugh"
-    }
-   }
-  ],
   "2027-01-02": [
    {
     "away": "MTL",
@@ -322,6 +235,93 @@
     },
     "hg": {
      "name": "Carter Hart",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2027-01-03": [
+   {
+    "away": "EDM",
+    "home": "PIT",
+    "start": "2027-01-03T20:00:00.000Z",
+    "ag": {
+     "name": "Devon Levi",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Sergei Murashov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CBJ",
+    "home": "NYR",
+    "start": "2027-01-03T23:00:00.000Z",
+    "ag": {
+     "name": "Cam Talbot",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joonas Korpisalo",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CGY",
+    "home": "STL",
+    "start": "2027-01-04T00:00:00.000Z",
+    "ag": {
+     "name": "Dustin Wolf",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "PHI",
+    "home": "ANH",
+    "start": "2027-01-04T01:00:00.000Z",
+    "ag": {
+     "name": "Joseph Woll",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Laurent Brossoit",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "VAN",
+    "home": "SEA",
+    "start": "2027-01-04T01:00:00.000Z",
+    "ag": {
+     "name": "Leevi Merilainen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joey Daccord",
      "status": "projected",
      "news": null,
      "src": null

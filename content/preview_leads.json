@@ -2398,5 +2398,61 @@
    "start": "2027-01-01T20:00:00Z",
    "trend": "BOS has gone Over 1.5"
   }
+ },
+ "2027-01-02": {
+  "all": {
+   "away": "incarnate-word-cardinals",
+   "chip": "HCU OVER 1H TOTAL · 10 OF 11",
+   "home": "houston-christian-huskies",
+   "id": "401924959",
+   "sport": "ncaab",
+   "start": "2027-01-02T21:30Z",
+   "trend": "HCU has gone Over the 1st half total"
+  },
+  "nba": {
+   "away": "bos",
+   "chip": "BOS WON 1H · 26 OF 35",
+   "home": "por",
+   "id": "401910250",
+   "sport": "nba",
+   "start": "2027-01-03T03:00Z",
+   "trend": "BOS has won the 1st half"
+  },
+  "ncaab": {
+   "away": "incarnate-word-cardinals",
+   "chip": "HCU OVER 1H TOTAL · 10 OF 11",
+   "home": "houston-christian-huskies",
+   "id": "401924959",
+   "sport": "ncaab",
+   "start": "2027-01-02T21:30Z",
+   "trend": "HCU has gone Over the 1st half total"
+  },
+  "ncaaf": {
+   "away": "iowa-state-cyclones",
+   "chip": "ISU OVER 1H TOTAL · 10 OF 12",
+   "home": "lsu-tigers",
+   "id": "401874395",
+   "sport": "ncaaf",
+   "start": "2027-01-03T00:30Z",
+   "trend": "ISU has gone Over the 1st half total"
+  },
+  "nfl": {
+   "away": "min",
+   "chip": "NYJ COVERED 1H SPREAD · 12 OF 15",
+   "home": "nyj",
+   "id": "401873163",
+   "sport": "nfl",
+   "start": "2027-01-03T18:00Z",
+   "trend": "NYJ has covered the 1st half spread"
+  },
+  "nhl": {
+   "away": "NYI",
+   "chip": "SEA OVER 1.5 1P · 30 OF 38",
+   "home": "SEA",
+   "id": "2026020668",
+   "sport": "nhl",
+   "start": "2027-01-03T03:00:00Z",
+   "trend": "SEA has gone Over 1.5"
+  }
  }
 }

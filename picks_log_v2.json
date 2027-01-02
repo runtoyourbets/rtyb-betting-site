@@ -14561,12 +14561,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2027-01-02T02:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5
   },
   "nba|401910240|1q|total|lo": {
    "against": 0,
@@ -14611,12 +14612,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2027-01-02T02:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
