@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T16:04Z",
+ "fetched": "2027-01-02T16:43Z",
  "days": {
   "2027-01-02": [
    {
@@ -167,9 +167,9 @@
     },
     "hg": {
      "name": "Casey DeSmith",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "DeSmith is expected to start Saturday vs. Chicago.",
+     "src": "Bruce LeVine"
     }
    },
    {
