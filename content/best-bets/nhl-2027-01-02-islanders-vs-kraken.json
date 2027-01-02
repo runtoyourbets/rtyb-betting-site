@@ -1,0 +1,64 @@
+{
+ "id": "nhl-2027-01-02-islanders-vs-kraken",
+ "sport": "nhl",
+ "game": "2026020668",
+ "date": "2027-01-02",
+ "away": "NYI",
+ "home": "SEA",
+ "start": "2027-01-03T03:00:00Z",
+ "status": "live",
+ "headline": "Islanders vs Kraken Best Bets, Picks & Predictions: 1st Period (Jan 2)",
+ "dek": "Islanders vs Kraken is the late game on Saturday night. Seattle games have had two or more 1st period goals in 30 of 38, and New York starts fast on the road.",
+ "summary": [
+  "The Islanders visit the Kraken on Saturday at 10:00 PM ET to open their road trip.",
+  "Key number: Seattle games are 30-8 to the 1st period Over this season.",
+  "Expect goals early, and expect New York to get one of them."
+ ],
+ "take": "If you like goals in the 1st period, you should know about the Kraken.\n\nNobody has to guess with this team. 38 games, and 30 of them had at least two goals in the 1st period. Some nights Seattle scores them. Some nights the other team does. We don't care who.\n\nThat's the first bet. The second one is about who gets there.\n\nThe Islanders don't score a lot, but they score early when they leave home. They've had a 1st period goal in six straight road games. And now they get a Seattle team that gives one up most nights.\n\n**Ilya Sorokin** is the reason to think twice. He's one of the best goalies in the league, and his games start quieter. But he can't help us or hurt us on the Islanders' own goal, and that's why we're playing it both ways.\n\nIt's the late game on Saturday night. One from each side before the first intermission and we're done early.",
+ "angle": "### How the 1st period plays\n\nSeattle is **30-8 (79%)** to the 1st period Over 1.5 this season. At home the Kraken are **15-5**, and they've gone Over in **9 of their last 10**.\n\nThey've allowed a 1st period goal in **28 of 38** games.\n\n### The Islanders on the road\n\nNew York has scored in the 1st period in **15 of 19** road games, including the last **six in a row**. At home it's 9 of 21.\n\n### What's working against us\n\nIslanders games are only **18-22** to the 1st period Over, and **10-16** with Sorokin in net. Seattle's last two games had 1st periods of 0-0 and 0-2.\n\nThe Islanders' goal costs **-175**, so it has to hit about 64% of the time.",
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "total",
+   "side": "over",
+   "line": 1.5,
+   "price": -130,
+   "u": 1
+  },
+  {
+   "seg": "1p",
+   "mk": "tt",
+   "side": "away",
+   "ou": "over",
+   "line": 0.5,
+   "price": -175,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2027-01-02T14:41:16Z",
+  "bets": [
+   {
+    "seg": "1p",
+    "mk": "total",
+    "side": "over"
+   },
+   {
+    "seg": "1p",
+    "mk": "tt",
+    "side": "away",
+    "ou": "over"
+   }
+  ]
+ },
+ "image": null,
+ "published": "2027-01-02T14:41:16Z",
+ "updated": "2027-01-02T14:41:16Z",
+ "lines_at": "2027-01-02T14:41:16Z"
+}
