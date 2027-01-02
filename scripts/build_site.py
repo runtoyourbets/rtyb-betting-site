@@ -2169,7 +2169,7 @@ def main():
                    'desc': SECTION_DESC['trends'].format(label='NHL', segs='1st Period')}
     write_light(render_page(template, 'sport', teams_menu_html, meta=trends_meta, sport=nhl,
                             sport_body=trends_tabs_html(nhl, 'trends') + '<div id="sportApp" data-section="trends"><div class="no-games-note">Loading&hellip;</div>'
-                                       '<noscript>This page needs JavaScript.</noscript></div>' + front.running_tab()), 'nhl/trends')
+                                       '<noscript>This page needs JavaScript.</noscript></div>' + plain_text.page(nhl, 'trends') + front.running_tab()), 'nhl/trends')
     # /nhl/teams/ and /nhl/teams/<code>/: the shared Teams list and team
     # pages (assets/sport.js), from nhl/sport.json like every sport's
     nhl_teams = sorted(({'slug': team_slug(code), 'code': code, 'name': t['name'], 'short': t['short'], 'color': t.get('color'),

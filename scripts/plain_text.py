@@ -179,21 +179,25 @@ STREAK = {('su', 'W'): 'wins', ('su', 'L'): 'losses', ('ats', 'W'): 'covers', ('
 
 
 def streaks(sp, now=None):
-    """The open In Play streak (the one a guest sees) and how many are on the slate."""
+    """The longest open streak (the one a guest sees): on the slate still to start, else of every run whose team hasn't started
+    its next game (a game under way may have ended it)."""
     now = now or datetime.now(timezone.utc)
-    S, doc = front.Sport(sp), read(sp, 'streaks.json').get('tonight') or {}
+    S, full = front.Sport(sp), read(sp, 'streaks.json')
     lab = dict([('game', 'full game'), ('2h', '2nd half')] + [(x['key'], x['label'].replace('Half', 'half').replace('Quarter', 'quarter').replace('Period', 'period')) for x in S.segments])
-    gs = [g for g in doc.get('games') or [] if front.parse(g.get('start')) and front.parse(g['start']) > now]   # started: the run may be over
-    best = max(((s, g) for g in gs for s in g.get('s') or [] if (s.get('m'), s.get('kd')) in STREAK and s.get('v') == 'all' and s.get('k') in lab), key=lambda x: x[0]['n'], default=None)
+    ahead = lambda x: bool(x and front.parse(x.get('start')) and front.parse(x['start']) > now)
+    gs = [g for g in (full.get('tonight') or {}).get('games') or [] if ahead(g)]
+    nxt = full.get('next') or {}
+    runs = [s for g in gs for s in g.get('s') or []] or [s for s in full.get('running') or [] if ahead(nxt.get(s.get('t')))]
+    best = max((s for s in runs if (s.get('m'), s.get('kd')) in STREAK and s.get('v') == 'all' and s.get('k') in lab), key=lambda s: s['n'], default=None)
     if not best:
         return ''
-    s, g = best
-    nm = sports.seo_name(sp)
-    row = (f"<li><b>{esc(name(S, s['t']))}</b>: {s['n']} straight {esc(lab[s['k']])} {STREAK[(s['m'], s['kd'])]}. "
-           f"Next: {esc(name(S, g['away']))} at {esc(name(S, g['home']))}{esc(when(S, g, now.astimezone(ET).date().isoformat()))}.</li>")
-    n = sum(len(x.get('s') or []) for x in gs)
-    word = ' This Week' if S.key in WEEK else ''
-    return box('streaks-text', f'{nm} Betting Streaks{word}', f'Run To Your Bets {nm} streaks: {n} are in play on the slate. One of them:', [row])
+    nm, today = sports.seo_name(sp), now.astimezone(ET).date().isoformat()
+    g = next((g for g in gs if best['t'] in (g['away'], g['home'])), None) or nxt.get(best['t']) or {}
+    foe = g.get('opp') or (g.get('home') if g.get('away') == best['t'] else g.get('away'))
+    row = (f"<li><b>{esc(name(S, best['t']))}</b>: {best['n']} straight {esc(lab[best['k']])} {STREAK[(best['m'], best['kd'])]}."
+           + (f" Next: {esc(name(S, foe))}{esc(when(S, g, today))}." if foe else '') + '</li>')
+    lead = f'{len(runs)} are in play on the slate. One of them:' if gs else 'one of the longest still going:'
+    return box('streaks-text', f'{nm} Betting Streaks' + (' This Week' if S.key in WEEK else ''), f'Run To Your Bets {nm} streaks: {lead}', [row])
 
 
 PAGES = {'odds': odds, 'games': matchups, 'trends': trends, 'streaks': streaks}

@@ -159,7 +159,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   heading ("Lines update until games begin...") and Updated time; games 6 then More, 3 a row from 1200px; LM_V rewrites past days. No picks section (the badge does it). Dec 21 (Chris): no record line on the page (graded at the close it sits near 50%; tallies stay in the data); the Top 10 note says games move in and out. The badge is Market Up /
   Market Down (trend arrows, green / red); the popover: Open, Now, the move, moves like this, "See all {sport} line
   moves" to #g-{id}. Odds pages: Line Moves | Big Numbers | Futures (bignums.odds_chips). Futures and Line Moves pages
-  carry the nav row (nav.ODDS_SUB). Odds Today text (front.odds_text): a closed box, 15 games. Parked (Chris, Dec 19 night: "table it"): the badge popover's two-season records (artifact "Line Moves:
+  carry the nav row (nav.ODDS_SUB). Odds Today text (now plain_text.odds): a closed box, 16 games. Parked (Chris, Dec 19 night: "table it"): the badge popover's two-season records (artifact "Line Moves:
   badge records and odds arrows", options A / B / C; Claude's pick B, 100+ bets, losing records shown too) and arrows on moved
   Matchups / Odds cells (D / E / F; pick E, the whole marked cell opens open -> now). The two-season recount (Dec 19) is in chat;
   the line-move picks backtest is its own project (start: NBA game total Under, NBA 1Q spread, MLB F5 Over, NCAAF 1Q Under,
@@ -612,6 +612,12 @@ an intro of live numbers (guide_stats tokens in content/seo/{slug}__stats.md `in
 learning links "{sport} 1st ... stats" (seg_pages.keep_learning). One page per search: no separate "1st period stats" page.
 
 SEO plan, Jan 1 (Chris: "I'd like all of this done"; Google impressions fell 94% from Dec 24, still indexed, no manual action): segment Odds pages carry the segment's team records in the built page (seg_pages.records: the free view, 1H ATS / NHL 1P Over 1.5, every team, college the top 25; 1Q the top 5 and a link to the Teams index; no 2nd Half, its lines aren't in the team records) and "& ATS Records" in the title; /tv/{sport}/ titles read "{sport} Games Today ({date}): TV Channel, Live Stream..." every day (football: no game today says so and names the next one); parlay titles carry {{today}} ("Jan 1"; off-season: the season); parlays.free_words writes the guest's open parlay in plain words; general guides' <title> ends "| Run To Your Bets"; quarters-halves answers "What does H1 mean".
+Readable before the script runs (Chris, Jan 1: "make all changes that gets my site, if I type it in on any sport, any page... it should come up first"; Google's
+AI box said we had no 1st period odds): scripts/plain_text.py (replaces front.odds_text) writes a closed box on every sport's Odds, segment Odds, Matchups, Trends and
+Streaks pages from today's data, prices included, a segment page's own segment first; football the week's games; Trends and Streaks only the one card a guest sees.
+One job per Odds page: the main one is "{sport} Odds Today: Game & 1st Period Lines" (H1 "NHL Lines & Odds", sports.h1), the segment pages own "1st Period Odds".
+Each page is named the way people type it with our name, at its foot ("Run To Your Bets NHL Odds · Updated...") and in its data (seo_text.brand_name / page_graph,
+breadcrumbs on Power Ratings, Line Moves and Futures too). No week number (bowls): "This Week". tests/test_plain_text.py. Judge it by Search Console in late January.
 Site name (Chris, Dec 21: Google's results read "Porkbun", the registrar's parking page it saw before launch): the home
 page carries WebSite + Organization JSON-LD (seo.site_name_ld: name "Run To Your Bets", alternateName RTYB, logo, socials);
 after it goes live, request indexing of the home page in Search Console. Google updates site names on its own schedule.
