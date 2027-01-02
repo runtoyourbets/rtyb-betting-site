@@ -14443,14 +14443,15 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2027-01-02T01:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Tired"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910239|game|ats|away": {
    "against": 0,
@@ -14503,7 +14504,7 @@
    "sel": "away",
    "sport": "nba",
    "start": "2027-01-02T01:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
@@ -14511,7 +14512,8 @@
     "Due",
     "Fresh"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910240|1h|ml|away": {
    "against": 0,
