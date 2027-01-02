@@ -5,6 +5,7 @@ yesterday and the day before, in basketball and football.
   data_feed/pbp/{sport}/{date}.json  {"games": {espn id: {
       "pre2": [away, home]           the score with 2:00 left in regulation (null: no plays),
       "late": [[period, "1:23", away, home, "text"], ...]   every score from then on (overtime too),
+      "h2": {...}                    what happened after halftime (second_half_facts.py),
       "leaders": [{"side": "away"|"home", "name": "Jalen Brunson", "stat": "points", "value": "38"}, ...]}}}
 
 Only games still missing are asked (one call each, no API key). Hockey's goals come from the NHL in the same step
@@ -19,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import second_half_facts  # noqa: E402
 import sports  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -98,7 +100,12 @@ def summarize(sport, data):
             if top and side:
                 leaders.append({'side': side, 'name': ((top.get('athlete') or {}).get('displayName') or '').strip(),
                                 'stat': cat.get('name'), 'value': str(top.get('displayValue') or '')})
-    return {'pre2': pre2, 'late': late, 'leaders': [x for x in leaders if x['name']]}
+    try:   # after halftime: shooting, turnovers, red zone, called back (Live Betting's notes, Jan 2)
+        h2 = second_half_facts.facts(sport, data, side_of)
+    except Exception as e:   # noqa: BLE001
+        print(f'pbp: 2nd half facts: {e!r}', file=sys.stderr)
+        h2 = {}
+    return {'pre2': pre2, 'late': late, 'leaders': [x for x in leaders if x['name']], 'h2': h2}
 
 
 def lined_finals(sport, day):
@@ -136,7 +143,7 @@ def run(days=None):
                 doc = json.load(open(path, encoding='utf-8'))
             except (OSError, ValueError):
                 doc = {'games': {}}
-            todo = [i for i in ids if i not in doc['games']]
+            todo = [i for i in ids if 'h2' not in (doc['games'].get(i) or {})]
             if day not in days:
                 todo = todo[:max(left, 0)]
                 left -= len(todo)

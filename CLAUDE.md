@@ -1526,7 +1526,8 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Right side or wrong side (Chris, Jan 2: "start grading the bets afterwards... they just started fouling"; scripts/late_grade.py, tests/test_late_grade.py): every
   basketball and football play, where it stood with 2:00 left against what teams normally score in the last 2:00 of a game that close (our saved endings):
   60%+ = Right side, 40-60% = Toss-up, under 40% = Wrong side; a loss on the right side = bad beat, a win on the wrong side = got lucky. Results: on each row and three
-  tiles. It changes no record. fetch_espn_pbp catches up Dec 20-31 (ESPN refused those nights) until Jan 6. Admin only. Plays marks the games already on Second Wind before halftime.
+  tiles. It changes no record. Notes (scripts/second_half_facts.py, saved as `h2` in data_feed/pbp): what happened after halftime, as Hurt the bet / Helped the bet: shooting,
+  threes, late free throws, turnovers; football's red zone trips with no points, downs, called-back, return and 50+ yard touchdowns. They never change the grade. fetch_espn_pbp catches up Dec 20-31 (ESPN refused those nights) until Jan 6. Admin only. Plays marks the games already on Second Wind before halftime.
 - NFL has no angle (checked Jan 2): 2nd half Overs and sides at a better number made money last season and lost this season. College Football's rules lean on few games
   last season (28 Overs, 7 Unders), so they're less proven than they look.
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet

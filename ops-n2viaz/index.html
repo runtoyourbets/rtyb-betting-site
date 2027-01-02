@@ -3171,18 +3171,35 @@
       return '<span><em class="lb-wind">Second Wind</em> ' + (x ? escHtml(x[4]) : '') + ' ' + (r.market === 'side' ? 'Either side' : r.market === 'over' ? 'The Over' : 'The Under') + ' needs ' + r.min + '+ points better.</span>';
     }).join('');
   }
+  // the same, at the top of each sport's Plays page: which games are on it today, or why there are none (Chris, Jan 2)
+  function shWindTop(next) {
+    var label = escHtml(shDoc.label || ''), mine = SH_WIND.filter(function(w) { return w[0] === shSport; }), on = next.filter(function(g) { return shWindNext(g); });
+    var head = '<h3 class="lb-h">Second Wind ' + (shDoc.weekly ? 'this week' : 'today') + '</h3>';
+    if (!mine.length) return head + '<p class="lb-empty">No Second Wind bets for ' + label + '. Nothing we tested made money in every season.</p>';
+    if (shSport === 'ncaab') {
+      var t = next.filter(function(g) { return (g.pre || []).indexOf('high') >= 0; });
+      return head + '<p class="sh-note">Tracked only, no bets. The Under on unusually high totals went 53-45 on games it had never seen, about break-even.</p>' +
+        (t.length ? '<p class="sh-note"><b>Being tracked:</b> ' + t.map(function(g) { return escHtml(shName(g.opp)) + ' @ ' + escHtml(shName(g.team)); }).join(', ') + '</p>' : '');
+    }
+    return head + (on.length ? '<div class="lb-list">' + on.map(function(g) {
+      return '<div class="lb-row lb-up"><span class="lb-time">' + escHtml(shWhen(g)) + '</span><div class="lb-main"><b>' + escHtml(shName(g.opp)) + ' @ ' + escHtml(shName(g.team)) + '</b>' + shWindNext(g) + '</div></div>'; }).join('') + '</div>' : '<p class="lb-empty">No ' + label + ' games fit right now.</p>');
+  }
   // Right side or wrong side (Chris, Jan 2; scripts/late_grade.py): where the bet stood with 2:00 left
   var SH_LATE = { right: 'Right side', toss: 'Toss-up', wrong: 'Wrong side' };
   function shLate(p) {
     if (!p.late) return '';
     var x = p.late, extra = x.g === 'right' && p.res === 'L' ? ', bad beat' : x.g === 'wrong' && p.res === 'W' ? ', got lucky' : '';
-    return '<span><b class="lb-stk">' + SH_LATE[x.g] + extra + ' (' + Math.round(100 * x.p) + '%)</b></span><span>' + escHtml(x.t) + '</span>';
+    return '<span><b class="lb-stk">' + SH_LATE[x.g] + extra + ' (' + Math.round(100 * x.p) + '%)</b></span><span>' + escHtml(x.t) + '</span>' + shNotes(x.n, -1, 'Hurt the bet') + shNotes(x.n, 1, 'Helped the bet');
+  }
+  function shNotes(n, z, name) {   // what happened after halftime (Chris, Jan 2; scripts/second_half_facts.py)
+    var xs = (n || []).filter(function(x) { return x[0] === z; }).map(function(x) { return escHtml(x[1]); });
+    return xs.length ? '<span><b class="lb-stk">' + name + ':</b> ' + xs.join('; ') + '</span>' : '';
   }
   function shLateBox(xs) {
     var g = xs.filter(function(p) { return p.late && p.res; }); if (!g.length) return '';
     var n = function(k, r) { return g.filter(function(p) { return p.late.g === k && (!r || p.res === r); }).length; };
     var tile = function(name, k) { return '<div class="lb-tile"><span>' + name + '</span><b>' + n(k) + '</b><em>' + n(k, 'W') + ' won, ' + n(k, 'L') + ' lost</em></div>'; };
-    return '<h3 class="lb-h">Right side or wrong side?</h3><p class="sh-note">Where each bet stood with 2:00 left, against how games that close normally finish. ' + g.length + ' of ' + xs.filter(function(p) { return p.res; }).length + ' plays graded so far. A loss on the right side is a bad beat. A win on the wrong side was lucky. Basketball and football only.</p>' +
+    return '<h3 class="lb-h">Right side or wrong side?</h3><p class="sh-note">Where each bet stood with 2:00 left, against how games that close normally finish. ' + g.length + ' of ' + xs.filter(function(p) { return p.res; }).length + ' plays graded so far. A loss on the right side is a bad beat. A win on the wrong side was lucky. The notes on each play say what helped or hurt it after halftime, like hot shooting, late fouls, empty red zone trips or a touchdown called back. They don\u2019t change the grade. Basketball and football only.</p>' +
       '<div class="lb-tiles">' + tile('Right side', 'right') + tile('Toss-up', 'toss') + tile('Wrong side', 'wrong') + '</div>';
   }
   function shPlays() {
@@ -3194,6 +3211,7 @@
     if (pass) out += '<p class="sh-note">' + pass + ' other game' + (pass === 1 ? '' : 's') + ' checked at halftime: no play.</p>';
     var rules = ((((htDoc.rules || {})[shSport]) || {}).rules) || [];
     var next = (shDoc.live || []).filter(function(g) { return checked.indexOf(g.id) < 0 && (shDoc.weekly ? g.d >= today : g.d === today); });
+    if (next.length) out += shWindTop(next);
     out += '<h3 class="lb-h">Coming up at halftime</h3>';
     if (!next.length) return out + '<p class="lb-empty">No games left ' + (shDoc.weekly ? 'this week' : 'today') + '.</p>';
     if (!rules.length) return out + '<p class="lb-empty">No ' + escHtml(shDoc.label || '') + ' angle has made money in every season, so nothing gets called. The calculator still works for these games.</p>';

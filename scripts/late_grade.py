@@ -4,11 +4,13 @@ needed against what teams normally do in the last 2:00 of a game that close (our
 
   right - 60%+ to win from there     toss - 40% to 60%     wrong - under 40%
 So a loss on the right side is a bad beat, and a win on the wrong side was lucky. Needs the night's play-by-play
-(fetch_espn_pbp.py); hockey isn't graded. Overtime counts as the finish, like the bet does."""
+(fetch_espn_pbp.py); notes say what happened after halftime (second_half_facts.py) and never change the grade; hockey isn't graded. Overtime counts as the finish, like the bet does."""
 import json
 import math
 import os
 from collections import defaultdict
+
+import second_half_facts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = {'ncaab': 2}
@@ -35,6 +37,17 @@ def endings(key):
                 last = v['late'][-1][2:4] if v.get('late') else v['pre2']
                 ot = any(x[0] > REG.get(key, 4) for x in v.get('late') or [])
                 out[gid] = (tuple(v['pre2']), tuple(last), ot)
+    return out
+
+
+def halves(key):
+    """{espn id: what happened after halftime} (second_half_facts)"""
+    out, d = {}, os.path.join(ROOT, 'data_feed', 'pbp', key)
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        try:
+            out.update({k: v.get('h2') for k, v in (json.load(open(os.path.join(d, f), encoding='utf-8')).get('games') or {}).items() if v.get('h2')})
+        except (OSError, ValueError):
+            pass
     return out
 
 
@@ -89,7 +102,7 @@ def apply(plays, byk, slugs):
         ends = endings(key)
         if not ends:
             continue
-        nm, ids = norms(key, ends), {}
+        nm, ids, h2 = norms(key, ends), {}, halves(key)
         try:
             days = json.load(open(os.path.join(ROOT, slugs[key], 'data.json'), encoding='utf-8')).get('games') or {}
         except (OSError, ValueError):
@@ -103,3 +116,5 @@ def apply(plays, byk, slugs):
             if p.get('sport') != key or not p.get('res') or not r or not g or p.get('line') is None:
                 continue
             p['late'] = grade(p, dict(r, tt=g[1] + g[2], hm=g[2] - g[1]), ends[g[0]][0], nm)
+            two = str(p.get('game') or '').split(' @ ')
+            p['late']['n'] = second_half_facts.notes(h2.get(g[0]), p, {'away': two[0], 'home': two[-1]})
