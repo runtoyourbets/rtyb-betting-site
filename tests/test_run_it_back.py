@@ -90,6 +90,36 @@ class Stories(unittest.TestCase):
         self.assertIn('late_winner_flip', x['tags'])
 
 
+    def late_game(self, pre2, late, sa, sh, line, total):
+        n = night()
+        n.pbp = {'1': {'pre2': pre2, 'late': late, 'leaders': []}}
+        x = n.game(game('phi', 'mil', sa, sh, line, total, -500, 400))
+        return n.rows([x])
+
+    def test_late_over_does_the_math(self):   # Chris, Jan 2: "they needed 1 point... that game was going over"
+        self.assertEqual(self.late_game([60, 72], [], 62, 74, -30.5, 133)['beats'], [])
+        b = self.late_game([60, 67], [], 66, 74, -30.5, 133.5)
+        self.assertEqual([(r['text'], r['pill']) for r in b['beats']],
+                         [('Under 133.5 had 6.5 points to spare with 2:00 left. They scored 13', ['over', 'Over by 6.5'])])
+        self.assertEqual(b['late'], [])   # never the same game twice
+
+    def test_lost_cover_says_what_did_it(self):
+        late = [[4, '1:00', 109, 101, 'x'], [4, '31.0', 113, 101, 'Dominick Barlow makes free throw 2 of 2']]
+        b = self.late_game([104, 101], late, 113, 101, -11.5, 240.5)
+        self.assertEqual(b['beats'][0]['text'], 'Mil +11.5: down 3 with 2:00 left, lost by 12. The Phi scored the last 9 points')
+        self.assertEqual(b['late'], [])
+
+    def test_play_words(self):
+        import run_it_back as r
+        self.assertEqual(r.play_words('Dominick Barlow makes free throw 2 of 2'), "Dominick Barlow's free throw")
+        self.assertEqual(r.play_words('Kyler Kasper 4 Yd pass from Bear Bachmeier (Bear Bachmeier Pass to Walker Lyons for Two-Point Conversion)'),
+                         "Bear Bachmeier's 4-yard touchdown pass to Kyler Kasper and a two-point conversion")
+
+    def test_repeats_asks_for_another_try(self):
+        import run_it_back as r
+        self.assertEqual(r.repeats({'sports': {'nba': {'lines': ['A tough beat.']}}}), [])
+        self.assertEqual(len(r.repeats({'sports': {'nba': {'lines': ['A tough beat.']}, 'nhl': {'lines': ['A bad beat.']}}})), 1)
+
     def test_how_it_ended(self):   # Chris, Jan 1: Utah's two late goals in the Winter Classic
         n = night('nhl')
         n.first = {'key': '1p', 'label': '1st Period'}

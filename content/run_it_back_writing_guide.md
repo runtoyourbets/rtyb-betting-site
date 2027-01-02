@@ -58,6 +58,17 @@ A one-game night (a single bowl, Monday or Thursday night) is one or two short p
 - Name the occasion when a game's `note` has one (the Winter Classic, a bowl, a tournament), once, where the game comes up.
 - No `finish` for a game: don't guess how it ended.
 
+## Don't repeat, and do the math (Chris, Jan 2)
+
+- A game is told once. If it's in one paragraph, don't bring it back in another, and don't read the boxes back to the reader: the
+  facts' `boxes` (bad beats, dogs, late drama) are drawn right under the write-up. Pick the one that matters and add what the box can't.
+- A late finish needs its numbers: where it stood, how many were needed, how many they scored. "Merrimack and Manhattan needed 7 in the last
+  two minutes and scored 13", never just "the Over got there in the final 2:00". If a total only needed a point or two, it was going Over: skip it.
+- Never count them up ("the Over got there late four times").
+- Name a play only when it changed a bet, and say what it changed. A free throw that just padded a score isn't a story.
+- Say a phrase once a night, all sports together: "the final 2:00", "bad beat", "tough beat", "got there", "the most profitable market of the night".
+  The next time, say it another way or leave it out. Each sport opens differently.
+
 ## Neutral sites (Chris, Jan 1)
 
 - Bowls, Playoff games at a neutral site, conference tournaments, the NCAA Tournament, early-season tournaments and

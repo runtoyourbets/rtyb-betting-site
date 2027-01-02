@@ -162,6 +162,47 @@ def streak_words(key, team, kind, seg, m, v, kd, n, vals):
     return {'text': f'{team} {did}{at}', 'sub': sub, 'pill': f'{n} straight'}
 
 
+# Points an Over still needs with 2:00 left before it counts as a late one (Chris, Jan 2: "do the math on it... they needed 1
+# point"): games score 9 or 10 in those two minutes (112 games, Dec 30 to Jan 1), so a short gap was going Over anyway.
+LATE_NEED = {'nba': 7, 'wnba': 7, 'ncaab': 7, 'nfl': 4, 'ncaaf': 4}
+LATE_SAY = ('Under {line} had {room} points to spare with 2:00 left. They scored {got}',
+            'Needed {need} points in the last two minutes to go Over {line} and got {got}',
+            '{got} points in the final 2:00 took it from {pts} to {end}, past {line}',
+            'Sitting on {pts} late, then a {got}-point finish sent it Over {line}')   # in turn, so no two rows read the same
+
+
+def secs(clock):
+    """'1:34' or '31.0' -> seconds left."""
+    try:
+        m, _, s = str(clock).rpartition(':')
+        return 60 * int(m or 0) + float(s)
+    except ValueError:
+        return 999
+
+
+def play_words(text):
+    """ESPN's play as a person says it: "Dominick Barlow's free throw"; None when it isn't one we know."""
+    own = lambda n: n.strip() + ("'" if n.strip().endswith('s') else "'s")
+    two = ' and a two-point conversion' if re.search(r'two-point conversion\)', text or '', re.I) and 'fail' not in text.lower() else ''
+    m = re.match(r'(.+?) (\d+) Yd pass from ([^(]+?)\s*(?:\(|$)', text or '', re.I)
+    if m:
+        return f"{own(m[3])} {m[2]}-yard touchdown pass to {m[1]}{two}"
+    m = re.match(r'(.+?) (\d+) Yd (?:run|rush)', text or '', re.I)
+    if m:
+        return f"{own(m[1])} {m[2]}-yard touchdown run{two}"
+    m = re.match(r'(.+?) (\d+) Yd field goal', text or '', re.I)
+    if m:
+        return f"{own(m[1])} {m[2]}-yard field goal"
+    m = re.match(r'(.+?) makes (.+)', text or '')
+    if m:
+        what = re.sub(r'\(.*', '', m[2])
+        for k, w in (('free throw', 'free throw'), ('three point', 'three'), ('dunk', 'dunk'), ('layup', 'layup'), ('jump', 'jumper')):
+            if k in what:
+                return f'{own(m[1])} {w}'
+        return f'{own(m[1])} basket'
+    return None
+
+
 def price(p):
     return '-' if p is None else (f'+{int(p)}' if p > 0 else str(int(p)))
 
@@ -340,12 +381,25 @@ class Night:
             if sp and sp['covered'] != 'push':
                 before = (a2 - h2) + sp['away_line']
                 if before and (before > 0) != (sp['cover'] > 0):
-                    x['tags'].append('late_cover_flip')
-            if tot and tot['diff']:
-                if (a2 + h2 - tot['line'] < 0) and tot['diff'] > 0:
+                    turn = self.turn(x, lambda a, h: (a - h) + sp['away_line'] > 0)
+                    if abs(before) >= 3 or (turn and secs(turn[1]) <= 30):   # a cushion gone, or gone at the buzzer
+                        x['tags'].append('late_cover_flip')
+            if tot and tot['diff'] > 0 and a2 + h2 < tot['line']:
+                need = int(tot['line'] - a2 - h2) + 1
+                if need >= LATE_NEED.get(k, 7):   # fewer than that was going Over anyway
                     x['tags'].append('late_over')
+                    x['late_need'] = need
             if ml and ml.get('winner') and a2 != h2 and ((a2 > h2) != (ml['winner'] == 'away')):
                 x['tags'].append('late_winner_flip')
+
+    def turn(self, x, side):
+        """The scoring play of the final 2:00 that settled it: the last time side(away, home) changed, or None."""
+        was, hit = side(*x['pre2']), None
+        for p in x.get('late') or []:
+            now = side(p[2], p[3])
+            if now != was:
+                was, hit = now, p
+        return hit
 
     # ---- Chris's walkthrough (Dec 15): the Results box, then the angles he reads every night
     def results(self):
@@ -647,31 +701,75 @@ class Night:
                 rest = x['as'] + x['hs'] - g1
                 out['swings'].append(self.row(x, f"{g1} goals in the 1st period, {rest} the rest of the way", ('over' if g1 >= 4 else 'under', f'1st period {g1}'), None))
         out['swings'] = out['swings'][:4]
+        used = {(r['away'], r['home']) for r in out['beats']}   # a game is told once (Chris, Jan 2: "no repeat stuff")
         for x in xs:
-            for gl in x.get('goals') or []:
-                if gl['per'] == 4:
-                    who = f" ({gl['who']})" if gl['who'] else ''
-                    out['late'].append(self.row(x, f"{self.side_name(x, gl['side'])} won it in overtime{who}{self.decided(x, gl)}", ('win', 'OT winner'), gl['side']))
-                elif gl['per'] == 3 and gl['left'] <= 120:
-                    m, s = divmod(int(gl['left']), 60)
-                    en = 'empty-net goal' if gl['en'] else 'goal'
-                    who = f" ({gl['who']})" if gl['who'] else ''
-                    extra = self.decided(x, gl)
-                    out['late'].append(self.row(x, f"{self.side_name(x, gl['side'])} {en} with {m}:{s:02d} left{who}{extra}", ('win', 'Late goal'), gl['side']))
-            if 'late_winner_flip' in x['tags'] or ('late_cover_flip' in x['tags'] and x.get('late')):
-                last = (x.get('late') or [[None, '', 0, 0, '']])[-1]
-                out['late'].append(self.row(x, f"Final 2:00: {last[4] or 'the last score'} ({last[2]}-{last[3]})", ('win', 'Late swing'), None))
-            if 'late_over' in x['tags'] and x.get('pre2'):
-                a2, h2 = x['pre2']
-                out['late'].append(self.row(x, f"{a2 + h2} {word} with 2:00 left, {x['total']['pts']} at the end: the Over {fmt(x['total']['line'])} got there late", ('over', 'Late Over'), None))
+            hit = None if (x['away'], x['home']) in used else self.late_win(x, len(out['late']))
+            if not hit:
+                continue
+            dog = next((r for r in out['dogs'] if (r['away'], r['home']) == (x['away'], x['home'])), None)
+            if dog:   # the upset's own row says how it ended
+                dog['text'] += f". {hit[0]}"
+            else:
+                out['late'].append(self.row(x, hit[0], ('win', hit[1]), hit[2]))
         out['late'] = out['late'][:4]
         return out
+
+    def late_win(self, x, n=0):
+        """(text, pill, side) for a game won at the end: an overtime winner, a tying or winning goal in the final 2:00, a
+        team behind with 2:00 left that won. A goal or basket that changed nothing isn't drama."""
+        if self.key == 'nhl':
+            goals, tied, hit = x.get('goals') or [], None, None
+            for gl in goals:
+                a, h = gl['score']
+                up = (a - h) if gl['side'] == 'away' else (h - a)
+                who = gl['who'] or self.side_name(x, gl['side'])
+                clock = f"{int(gl['left']) // 60}:{int(gl['left']) % 60:02d}"
+                if gl['per'] == 3 and gl['left'] <= 120 and up == 0:
+                    tied = f'{who} tied it with {clock} left'
+                elif gl['per'] == 3 and gl['left'] <= 120 and up == 1:
+                    hit = (f'{who} won it with {clock} left', 'Late winner', gl['side'])
+                elif gl['per'] == 4:
+                    hit = ((f'{tied}, then ' if tied else '') + f'{who} won it in overtime', 'OT winner', gl['side'])
+            if not hit and tied:
+                w = 'away' if x['as'] > x['hs'] else 'home'
+                hit = (f'{tied}, and {self.side_name(x, w)} won the shootout', 'Shootout', w)
+            return hit
+        if 'late_winner_flip' not in x['tags']:
+            return None
+        a, h = x['pre2']
+        w = x['ml']['winner']
+        p = self.turn(x, lambda s, o: (s > o) if w == 'away' else (o > s))
+        said = p and play_words(p[4])
+        name, down, sc = self.side_name(x, w), abs(a - h), f"{max(x['as'], x['hs'])}-{min(x['as'], x['hs'])}"
+        text = (f'{name} trailed by {down} with 2:00 left and won {sc}', f'Down {down} in the last two minutes, {name} came back to win {sc}',
+                f'{name} won {sc} after trailing by {down} late', f'{name} erased a {down}-point deficit at the end to win {sc}')[n % 4]
+        lead = ('{s} put them ahead', '{s} was the go-ahead score', '{s} gave them the lead for good', 'The winner: {s}')[n % 4]
+        return text + (f'. {lead.format(s=said)}' if said else ''), 'Late comeback', w
+
+    def lost_late(self, x, miss, n=0):
+        """A cover lost in the final 2:00, with the math: where they stood, where it ended, and what did it."""
+        i = 0 if miss == 'away' else 1
+        then, now = x['pre2'][i] - x['pre2'][1 - i], [x['as'], x['hs']][i] - [x['as'], x['hs']][1 - i]
+        stood = f'up {then}' if then > 0 else f'down {-then}' if then < 0 else 'tied'
+        ended = f'won by {now}' if now > 0 else f'lost by {-now}' if now < 0 else 'tied'
+        run = [x['as'], x['hs']][1 - i] - x['pre2'][1 - i]
+        al = x['spread']['away_line']
+        p = self.turn(x, lambda a, h: (a - h) + al > 0)
+        said = p and play_words(p[4])
+        why = ''
+        if self.key not in ('nfl', 'ncaaf') and run >= 6 and [x['as'], x['hs']][i] == x['pre2'][i]:
+            why = f". {'' if self.key in sports.COLLEGE else 'The '}{self.side_name(x, self.other(miss))} scored the last {run} points"
+        elif said:
+            clock = f'{int(secs(p[1])) // 60}:{int(secs(p[1])) % 60:02d}'
+            why = '. ' + ('{s} did it', 'Gone on {s} with {c} left', 'The one that hurt: {s} with {c} left', '{s} with {c} left was the difference')[n % 4].format(s=said, c=clock)
+        return f'{self.side_name(x, miss)} {self.line_of(x, miss)}: {stood} with 2:00 left, {ended}{why}'
 
     def bad_beats(self, xs, word):
         """Only the real ones (Chris, Dec 17): a lead blown late, a cover lost in the final 2:00, a total that
         exploded (or died) after a pace that said the other way. A half-point miss on its own is not a bad beat."""
         k, out = self.key, []
-        for x in xs:
+        say = {'ncaab': 1, 'nfl': 2, 'ncaaf': 3}.get(k, 0)
+        for x in sorted(xs, key=lambda x: ('late_cover_flip' not in x['tags'], -x.get('late_need', 0))):
             sp, tot, hv = x.get('spread'), x.get('total'), x.get('halves')
             final = [x['as'], x['hs']]
             if k == 'nhl':
@@ -700,8 +798,7 @@ class Night:
             if sp and sp['covered'] != 'push':
                 miss = self.other(sp['covered'])
                 if 'late_cover_flip' in x['tags']:
-                    out.append(self.row(x, f"{self.side_name(x, miss)} {self.line_of(x, miss)} were covering with 2:00 left and missed by {fmt(abs(sp['cover']))}",
-                                        ('loss', 'Lost it late'), miss))
+                    out.append(self.row(x, self.lost_late(x, miss, len(out)), ('loss', f"Missed by {fmt(abs(sp['cover']))}"), miss))
                 elif hv:
                     i = 0 if miss == 'away' else 1
                     half = hv[0][i] - hv[0][1 - i]
@@ -711,8 +808,8 @@ class Night:
                         opp = self.side_name(x, self.other(miss))
                         out.append(self.row(x, f"{self.side_name(x, miss)} {self.line_of(x, miss)} led {opp} by {half} at the half and didn't cover",
                                             ('loss', f"Missed by {fmt(abs(sp['cover']))}"), miss))
-            if tot and tot['diff'] and hv:
-                t1 = sum(hv[0])
+            if tot and tot['diff']:
+                t1 = sum(hv[0]) if hv else tot['line'] / 2
                 if tot['diff'] > 0 and t1 <= 0.42 * tot['line']:
                     out.append(self.row(x, f"The Under {fmt(tot['line'])} looked safe at the half ({t1} {word}), then {tot['pts'] - t1} in the 2nd half sent it Over",
                                         ('over', 'Under busted'), None))
@@ -720,8 +817,18 @@ class Night:
                     out.append(self.row(x, f"{t1} {word} at the half, {tot['pts']} at the end: the Over {fmt(tot['line'])} stalled",
                                         ('under', 'Over stalled'), None))
                 elif 'late_over' in x['tags']:
-                    out.append(self.row(x, f"The Over {fmt(tot['line'])} got there in the final 2:00 ({tot['pts']} {word})", ('over', 'Under lost late'), None))
-        return out
+                    pts = sum(x['pre2'])
+                    out.append(self.row(x, LATE_SAY[say % len(LATE_SAY)].format(line=fmt(tot['line']), room=fmt(tot['line'] - pts), need=x['late_need'], pts=pts,
+                                                                                got=tot['pts'] - pts, end=tot['pts']), ('over', f"Over by {fmt(tot['diff'])}"), None))
+                    say += 1
+        one = {}   # a game with two bad beats is one row
+        for r in out:
+            k2 = (r['away'], r['home'])
+            if k2 in one:
+                one[k2]['text'] += '. ' + r['text']
+            else:
+                one[k2] = r
+        return list(one.values())
 
     def decided(self, x, gl):
         """What a late NHL goal did to the puck line or the total."""
@@ -965,13 +1072,13 @@ def draft(night=None, now_utc=None, force=False):
                 'drafted': {'model': model, 'at': stamp}, 'published': None}
 
     doc = made(*write(facts, night))
-    problems = checks(doc)
-    if problems:   # one more try, told what was wrong, before it waits on Chris
-        print('Run It Back held on the first try:', '; '.join(problems))
+    problems, nags = checks(doc), repeats(doc)
+    if problems or nags:   # one more try, told what was wrong, before it waits on Chris
+        print('Run It Back held on the first try:', '; '.join(problems + nags))
         try:
-            again = made(*write(facts, night, problems))
+            again = made(*write(facts, night, problems + nags))
             left = checks(again)
-            if len(left) < len(problems) or not left:
+            if len(left) < len(problems) or (not left and (problems or len(repeats(again)) < len(nags))):
                 doc, problems = again, left
         except Exception as e:   # keep the first draft
             print('Run It Back second try failed:', e)
@@ -988,6 +1095,21 @@ def draft(night=None, now_utc=None, force=False):
         doc['published'] = stamp
         save(doc)
     return doc
+
+
+REPEATS = [(r'final (?:2:00|two minutes)|last (?:2:00|two minutes)|2:00 left', 2, 'the last two minutes'), (r'(?:bad|tough) beat', 1, '"bad beat" or "tough beat"'),
+           (r'most profitable', 1, '"most profitable"'), (r'got there', 1, '"got there"'), (r'cashed', 2, '"cashed"')]
+
+
+def repeats(doc):
+    """Phrases the write-up leans on too often, all sports together (Chris, Jan 2). Asks for one more try; never holds the page."""
+    body = ' '.join(x for s in (doc.get('sports') or {}).values() for x in s.get('lines') or [])
+    out = []
+    for rx, most, what in REPEATS:
+        n = len(re.findall(rx, body, re.I))
+        if n > most:
+            out.append(f'{what} comes up {n} times: say it at most {most}, in different words')
+    return out
 
 
 def checks(doc):
