@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T18:13Z",
+ "fetched": "2027-01-02T18:54Z",
  "days": {
   "2027-01-02": [
    {
@@ -116,9 +116,9 @@
     },
     "hg": {
      "name": "Nico Daws",
-     "status": "likely",
-     "news": "Daws is expected to start Saturday vs. Calgary.",
-     "src": "Kelly Moore"
+     "status": "confirmed",
+     "news": "Daws starts Saturday vs. Calgary.",
+     "src": "Ken Wiebe"
     }
    },
    {
@@ -183,10 +183,10 @@
      "src": null
     },
     "hg": {
-     "name": "Anton Forsberg",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Darcy Kuemper",
+     "status": "confirmed",
+     "news": "Kuemper starts Saturday vs. New Jersey.",
+     "src": "Zach Dooley"
     }
    },
    {
@@ -195,15 +195,15 @@
     "start": "2027-01-03T03:00:00.000Z",
     "ag": {
      "name": "Leevi Merilainen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Meril\u00e4inen is expected to start Saturday vs. Utah.",
+     "src": "Brendan Batchelor"
     },
     "hg": {
      "name": "Sebastian Cossa",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Cossa is expected to start Saturday vs. Vancouver.",
+     "src": "Cole Bagley"
     }
    },
    {
@@ -218,9 +218,9 @@
     },
     "hg": {
      "name": "Philipp Grubauer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Grubauer is expected to start Saturday vs. the Islanders.",
+     "src": "Mike Benton"
     }
    },
    {
