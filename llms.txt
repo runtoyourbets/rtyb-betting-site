@@ -100,7 +100,7 @@ Key facts:
 
 - [Power ratings](https://runtoyourbets.com/power-ratings/): every NBA, NFL, NHL, MLB, WNBA, college basketball and college football team rated, plus the power conferences in college baseball, 100 is the baseline, with the chance to win and fair moneyline, updated every day
 - [Make Your Own Line](https://runtoyourbets.com/betting-tools/make-your-own-line/): pick two teams, change the ratings and see the projected spread, moneyline and total
-- [Series Price Calculator](https://runtoyourbets.com/betting-tools/series-price/): the projected series price for any two NBA, NHL or WNBA teams, best of 3, 5 or 7, with home court
+- [Series Price Calculator](https://runtoyourbets.com/betting-tools/series-price/): the projected series price for any two NBA, NHL, MLB or WNBA teams, best of 3, 5 or 7, with home court
 
 ## Futures odds
 
