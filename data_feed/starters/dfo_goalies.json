@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T17:06Z",
+ "fetched": "2027-01-02T17:37Z",
  "days": {
   "2027-01-02": [
    {
@@ -42,9 +42,9 @@
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
      "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hofer starts Saturday in Minnesota.",
+     "src": "St. Louis Blues"
     },
     "hg": {
      "name": "Filip Gustavsson",
@@ -167,9 +167,9 @@
     },
     "hg": {
      "name": "Casey DeSmith",
-     "status": "likely",
-     "news": "DeSmith is expected to start Saturday vs. Chicago.",
-     "src": "Bruce LeVine"
+     "status": "confirmed",
+     "news": "DeSmith starts Saturday vs. Chicago.",
+     "src": "Brien Rea"
     }
    },
    {

@@ -23279,6 +23279,62 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401911967|1h|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "louisiana-ragin-cajuns",
+   "close": {
+    "line": 61.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
+   "date": "2027-01-02",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401911967",
+   "home": "georgia-state-panthers",
+   "id": "ncaab|401911967|1h|total|hi",
+   "line": 62.5,
+   "lines": [
+    "League: Over: conference games 56% (152-118) +20.88u",
+    "UL 1H total, leans O 8 of 12",
+    "GAST 1H total, leans O 9 of 14"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Over 62.5",
+   "posted": "2027-01-02T05:20Z",
+   "price": -110,
+   "says": [
+    "League trend: conference games have gone Over, 152-118 (56%) this season.",
+    "UL has gone Over in the 1st half in 8 of 12 this season.",
+    "GAST has gone Over in the 1st half in 9 of 14 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "GAST has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 67.5 in the 1st half, against a total of 61.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-02T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401912218|1h|ats|away": {
    "against": 0,
    "agree": 4,
@@ -30262,6 +30318,61 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401920781|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "colgate-raiders",
+   "close": {
+    "line": -4.5,
+    "price": -104
+   },
+   "clv": -0.014,
+   "clv_line": 1.0,
+   "date": "2027-01-02",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401920781",
+   "home": "lafayette-leopards",
+   "id": "ncaab|401920781|game|ats|away",
+   "line": -3.5,
+   "lines": [
+    "LAF GAME ats, 5 straight L",
+    "COLG GAME ats, leans W 8 of 13",
+    "COLG GAME ats, Last 10 70% (7-3) +3.71u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "COLG Game Spread -3.5",
+   "posted": "2027-01-02T05:20Z",
+   "price": -110,
+   "says": [
+    "LAF has failed to cover 5 straight.",
+    "COLG has covered in 8 of 13 this season.",
+    "LAF has failed to cover in 8 of 13 this season.",
+    "Matchup: COLG usually covers and LAF usually doesn't (Mismatch).",
+    "COLG has covered in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2027-01-02T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401920803|1h|total|lo": {
    "against": 0,
@@ -40931,6 +41042,59 @@
    ],
    "tier": "B",
    "units": 0.9524
+  },
+  "ncaab|401927217|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "duquesne-dukes",
+   "close": {
+    "line": 147.0,
+    "price": -110
+   },
+   "clv": 0.0069,
+   "clv_line": 2.5,
+   "date": "2027-01-02",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401927217",
+   "home": "vcu-rams",
+   "id": "ncaab|401927217|game|total|hi",
+   "line": 144.5,
+   "lines": [
+    "DUQ GAME total, 5 straight O",
+    "League: Over: conference games 57% (153-117) +25.59u",
+    "DUQ GAME total, leans O 8 of 12"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 144.5",
+   "posted": "2027-01-02T05:20Z",
+   "price": -107,
+   "says": [
+    "DUQ has gone Over in 5 straight games.",
+    "League trend: conference games have gone Over, 153-117 (57%) this season.",
+    "DUQ has gone Over in 8 of 12 this season.",
+    "DUQ has gone Over in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2027-01-02T17:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401927334|game|ats|away": {
    "against": 0,
@@ -68776,6 +68940,115 @@
    ],
    "tier": "A",
    "units": 0.5405
+  },
+  "nhl|2026020656|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "MTL",
+   "close": {
+    "line": null,
+    "price": 120
+   },
+   "clv": -0.0333,
+   "date": "2027-01-02",
+   "evidence": [
+    "E5",
+    "E6",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020656",
+   "home": "FLA",
+   "id": "nhl|2026020656|1p|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back opponents of a back-to-back team 59% (46-32) +2.57u",
+    "FLA 1P ml, Tired 2-6-3",
+    "MTL 1P 6-1 with Fowler in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "MTL 1P ML",
+   "posted": "2027-01-02T05:20Z",
+   "price": 105,
+   "says": [
+    "League trend: backing opponents of a back-to-back team is 46-32 (59%) this season.",
+    "FLA has won the 1st period in just 2 of 8 with less rest than the opponent.",
+    "With Fowler in goal, MTL is 6-1 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2027-01-02T18:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020656|1p|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "MTL",
+   "close": {
+    "line": 1.5,
+    "price": -134
+   },
+   "clv": 0.0211,
+   "clv_line": 0.0,
+   "date": "2027-01-02",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020656",
+   "home": "FLA",
+   "id": "nhl|2026020656|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "MTL 1P total, leans O 27 of 42",
+    "MTL 1P total, Last 10 80% (8-2) +4.56u",
+    "MTL 1P total, 4 straight O"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2027-01-02T05:20Z",
+   "price": -123,
+   "says": [
+    "MTL has gone Over in the 1st period in 27 of 42 this season.",
+    "FLA has gone Over in the 1st period in 26 of 41 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "MTL has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "MTL has gone Over in 4 straight 1st periods.",
+    "MTL has gone Over in the 1st period in 7 of 10 with more rest than the opponent.",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2027-01-02T18:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
