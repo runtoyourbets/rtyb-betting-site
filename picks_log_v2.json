@@ -14336,14 +14336,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2027-01-02T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Fresh",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910238|1h|total|lo": {
    "against": 0,
