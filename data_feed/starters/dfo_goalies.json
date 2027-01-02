@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T17:37Z",
+ "fetched": "2027-01-02T18:13Z",
  "days": {
   "2027-01-02": [
    {
@@ -8,9 +8,9 @@
     "start": "2027-01-02T18:00:00.000Z",
     "ag": {
      "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Fowler led the Canadiens onto the ice for warmups.",
+     "src": "David Dwork"
     },
     "hg": {
      "name": "Jacob Markstrom",
