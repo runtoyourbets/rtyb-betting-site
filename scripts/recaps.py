@@ -226,6 +226,11 @@ def words(d, lab):
     return lab.replace('ATS', 'Run Line' if k in BASEBALL else 'Puck Line' if k == 'nhl' else 'ATS')
 
 
+def row_head(d, lab):
+    """A Results row's name: Favorites-Underdogs spelled out where there's room, Favs-Dogs on phones (Chris, Jan 2)."""
+    return esc(words(d, lab)).replace('Faves-Dogs', '<span class="rc-lg">Favorites-Underdogs</span><span class="rc-sm">Favs-Dogs</span>')
+
+
 def is_ml(d):
     return (_sp(d) or {}).get('key') in BASEBALL
 
@@ -263,7 +268,7 @@ def results_block(d):
     boxes = ''
     for k, n in segs:
         ts = [tally(g, k, ml) for _, g in cols]
-        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th>' + ''.join(pu_cell(t[key], a, b, t['u'][key]) for t in ts) + '</tr>'
+        rows = ''.join(f'<tr><th scope="row">{row_head(d, lab)}</th>' + ''.join(pu_cell(t[key], a, b, t['u'][key]) for t in ts) + '</tr>'
                        for lab, key, a, b in ROWS if any(sum(t[key].values()) for t in ts))
         head = ''.join(f'<th scope="col">{esc(c)}</th>' for c, _ in cols)
         boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == on else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'

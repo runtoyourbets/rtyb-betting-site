@@ -4709,6 +4709,8 @@ __THEME_HEAD__
   .rc-tab thead th { font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--title-text); background: var(--title-bg); }
   .rc-tab th[scope="row"], .rc-tab thead th:first-child { text-align: left; font-weight: var(--fw-body); white-space: normal; }
   .rc-tab tr:last-child th, .rc-tab tr:last-child td { border-bottom: 0; }
+  .rc-sm { display: none; }   /* Favorites-Underdogs; Favs-Dogs on phones (Chris, Jan 2) */
+  @media (max-width: 640px) { .rc-lg { display: none; } .rc-sm { display: inline; } }
   .rc-note { margin: 8px 0 0; }
   .rc-box { margin: 18px 0 22px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
   .rc-bh { margin: 0 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
