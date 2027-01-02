@@ -766,6 +766,11 @@ def halftime_results(rs_by, now):
         u = pay(price) if res == 'W' else (-1.0 if res == 'L' else 0.0)
         pl['res'], pl['u'] = res, round(u * float(pl.get('size') or 1), 2)
         pl['score2h'] = r['t2'], r['m2']
+    try:   # right side or wrong side, with 2:00 left (Chris, Jan 2)
+        import late_grade
+        late_grade.apply(plays, byk, SPORTS)
+    except Exception as e:   # noqa: BLE001
+        print(f'late grades: skipped ({e!r})')
 
     def tal(xs):
         g = [x for x in xs if x.get('res')]

@@ -3123,7 +3123,7 @@
       '<span>' + (shSport === 'all' ? escHtml(SH_LABEL[p.sport] || '') + ' · ' : '') + escHtml(p.game || '') + (what ? ' · ' + what : '') + '</span>' +
       (p.stack ? '<span><em class="lb-wind">The Stack</em>' + (p.says ? ' ' + escHtml(String(p.says).trim().replace(/\n/g, ' · ')) : '') + '</span>' : '') +
       (p.wind ? '<span><em class="lb-wind">Second Wind</em> ' + escHtml(shWindWhy(p)) + '</span>' : '') + (p.sport === 'nhl' ? '<span>' + escHtml(p.rule || '') + (p.best ? ' · best ' + escHtml(p.best[0]) + ' ' + shPrice(p.best[1]) : '') + '</span>' : '') +
-      (p.edge != null && p.edge > 0 ? '<span>' + shNum(p.edge) + ' points better than expected' + (p.fades ? ' · fading ' + escHtml(p.fades) : '') + (p.books ? ' · ' + p.books + ' books' : '') + '</span>' : (p.books ? '<span>' + p.books + ' books</span>' : '')) +
+      (p.edge != null && p.edge > 0 ? '<span>' + shNum(p.edge) + ' points better than expected' + (p.fades ? ' · fading ' + escHtml(p.fades) : '') + (p.books ? ' · ' + p.books + ' books' : '') + '</span>' : (p.books ? '<span>' + p.books + ' books</span>' : '')) + shLate(p) +
       '</div><span class="lb-u">' + (p.res ? shU(p.u || 0) : (p.size === 1 ? '1 unit' : '½ unit')) + '</span></div>';
   }
 
@@ -3152,6 +3152,7 @@
       if (k === 'over' && g.btot != null) add(k, g.btot - min, 'Over ' + shNum(half(g.btot - min, false)) + ' or lower');
     }
     rules.forEach(function(r) {
+      if (r.kind === 'tag') { if ((g.pre || []).indexOf(r.tag) >= 0) (r.market === 'side' ? ['home', 'away'] : [r.market]).forEach(function(k) { market(k, r.min); }); return; }
       if (r.kind === 'stack') {   // votes before the game; the line can add one or take one away
         var n = shNet(g.sig) * (r.market === 'over' ? 1 : -1); if (g.btot != null && n >= 1) market(r.market, n === 1 ? 1 : n === 2 ? -0.5 : -3); return;
       }
@@ -3162,6 +3163,27 @@
       });
     });
     return ['under', 'over', 'home', 'away'].filter(function(k) { return by[k]; }).map(function(k) { return '<span class="lb-need">' + by[k].text + '</span>'; }).join('');
+  }
+  function shWindNext(g) {   // Second Wind, before halftime (Chris, Jan 2): the game already fits; the halftime number decides
+    var rules = ((((htDoc || {}).rules || {})[shSport] || {}).rules) || [];
+    return rules.filter(function(r) { return r.kind === 'tag' && (g.pre || []).indexOf(r.tag) >= 0; }).map(function(r) {
+      var x = SH_WIND.filter(function(w) { return w[0] === shSport && w[1] === r.tag; })[0];
+      return '<span><em class="lb-wind">Second Wind</em> ' + (x ? escHtml(x[4]) : '') + ' ' + (r.market === 'side' ? 'Either side' : r.market === 'over' ? 'The Over' : 'The Under') + ' needs ' + r.min + '+ points better.</span>';
+    }).join('');
+  }
+  // Right side or wrong side (Chris, Jan 2; scripts/late_grade.py): where the bet stood with 2:00 left
+  var SH_LATE = { right: 'Right side', toss: 'Toss-up', wrong: 'Wrong side' };
+  function shLate(p) {
+    if (!p.late) return '';
+    var x = p.late, extra = x.g === 'right' && p.res === 'L' ? ', bad beat' : x.g === 'wrong' && p.res === 'W' ? ', got lucky' : '';
+    return '<span><b class="lb-stk">' + SH_LATE[x.g] + extra + ' (' + Math.round(100 * x.p) + '%)</b></span><span>' + escHtml(x.t) + '</span>';
+  }
+  function shLateBox(xs) {
+    var g = xs.filter(function(p) { return p.late && p.res; }); if (!g.length) return '';
+    var n = function(k, r) { return g.filter(function(p) { return p.late.g === k && (!r || p.res === r); }).length; };
+    var tile = function(name, k) { return '<div class="lb-tile"><span>' + name + '</span><b>' + n(k) + '</b><em>' + n(k, 'W') + ' won, ' + n(k, 'L') + ' lost</em></div>'; };
+    return '<h3 class="lb-h">Right side or wrong side?</h3><p class="sh-note">Where each bet stood with 2:00 left, against how games that close normally finish. ' + g.length + ' of ' + xs.filter(function(p) { return p.res; }).length + ' plays graded so far. A loss on the right side is a bad beat. A win on the wrong side was lucky. Basketball and football only.</p>' +
+      '<div class="lb-tiles">' + tile('Right side', 'right') + tile('Toss-up', 'toss') + tile('Wrong side', 'wrong') + '</div>';
   }
   function shPlays() {
     var today = shToday(), calls = shCalls().filter(function(p) { return p.day === today; }).sort(function(a, b) { return (b.at || '').localeCompare(a.at || ''); });
@@ -3178,7 +3200,7 @@
     var rows = next.map(function(g) { return [g, shNeeds(g)]; }).filter(function(x) { return x[1]; }), cut = shAllGames ? rows.length : 12;
     return out + '<p class="sh-note">Bet a 2nd half only if the line reaches the number shown.</p><div class="lb-list">' + rows.slice(0, cut).map(function(x) {
       var g = x[0];
-      return '<div class="lb-row lb-up"><span class="lb-time">' + escHtml(shWhen(g)) + '</span><div class="lb-main"><b>' + escHtml(shName(g.opp)) + ' @ ' + escHtml(shName(g.team)) + '</b><div class="lb-needs">' + x[1] + '</div>' + (g.sig ? shStack(g.sig) : '') + '</div>' +
+      return '<div class="lb-row lb-up"><span class="lb-time">' + escHtml(shWhen(g)) + '</span><div class="lb-main"><b>' + escHtml(shName(g.opp)) + ' @ ' + escHtml(shName(g.team)) + '</b><div class="lb-needs">' + x[1] + '</div>' + shWindNext(g) + (g.sig ? shStack(g.sig) : '') + '</div>' +
         '<button type="button" class="sh-tocalc" data-sh-calc="' + escHtml(g.id) + '">Calculator</button></div>';
     }).join('') + '</div>' + (rows.length > cut ? '<button type="button" class="lb-more" data-lb-all>Show all ' + rows.length + ' games</button>' : '');
   }
@@ -3220,6 +3242,7 @@
     out += '<h3 class="lb-h">' + shLong(sel) + (shSport === 'nhl' || shSport === 'all' ? '' : ' · 2nd half') + (dt[0] + dt[1] + dt[2] ? ' <span>' + shTalText(dt) + ' · ' + shU(dt[3]) + '</span>' : '') + '</h3>' +
       (counted.length ? '<div class="lb-list">' + counted.map(shPlayRow).join('') + '</div>' : '<p class="lb-empty">Nothing to grade that day.</p>');
     if (counted.length < list.length) out += '<p class="sh-note">' + (list.length - counted.length) + ' more left out: no two books shared a 2nd-half line.</p>';
+    if (!fade) out += shLateBox(mine);
     if (shSport === 'all') {
       var sp = []; SH_GROUPS.forEach(function(g) { g[1].forEach(function(x) { if (calls.some(function(p) { return p.sport === x[0]; })) sp.push(x); }); });
       out += '<h3 class="lb-h">By sport' + (shCat === 'all' ? '' : ' · ' + SH_CATS.filter(function(c) { return c[0] === shCat; })[0][1]) + '</h3><div class="lb-tiles">' + sp.map(function(x) { return shTile(x[1], shTal(mine.filter(function(p) { return p.sport === x[0]; }))); }).join('') + '</div>';

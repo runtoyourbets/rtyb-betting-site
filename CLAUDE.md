@@ -1523,6 +1523,12 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   237-164 (+37.6u), Unders 137-80, Overs 100-84 (stack.TESTED + the games since). Luck: "stay with the hot team" (181-183, never turned on), 10 or fewer 1st
   half turnovers (98-99), quarter breaks. Changed: NBA sides need 5+ points better (second_half.FLOOR, was 4), the NBA Over after the 1st half total
   moved up is gone, College Basketball's outlier Under is tracked and never sent (TRACKED). Any new halftime idea gets tested there on a season it wasn't found in.
+- Right side or wrong side (Chris, Jan 2: "start grading the bets afterwards... they just started fouling"; scripts/late_grade.py, tests/test_late_grade.py): every
+  basketball and football play, where it stood with 2:00 left against what teams normally score in the last 2:00 of a game that close (our saved endings):
+  60%+ = Right side, 40-60% = Toss-up, under 40% = Wrong side; a loss on the right side = bad beat, a win on the wrong side = got lucky. Results: on each row and three
+  tiles. It changes no record. fetch_espn_pbp catches up Dec 20-31 (ESPN refused those nights) until Jan 6. Admin only. Plays marks the games already on Second Wind before halftime.
+- NFL has no angle (checked Jan 2): 2nd half Overs and sides at a better number made money last season and lost this season. College Football's rules lean on few games
+  last season (28 Overs, 7 Unders), so they're less proven than they look.
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 

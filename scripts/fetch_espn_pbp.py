@@ -27,6 +27,7 @@ PATHS = {'nba': 'basketball/nba', 'wnba': 'basketball/wnba', 'ncaab': 'basketbal
          'nfl': 'football/nfl', 'ncaaf': 'football/college-football'}
 REG = {'ncaab': 2}            # regulation periods (halves); the rest play 4 quarters
 LATE = 120                    # the final 2:00
+BACK, BACK_UNTIL, BACK_MAX = '2026-12-20', '2027-01-06', 120   # the nights ESPN refused (Dec 20-31), caught up a few games a run: Live Betting's right side / wrong side grades
 STATS = {'basketball': ['points'], 'football': ['passingYards', 'rushingYards', 'receivingYards']}
 
 
@@ -115,12 +116,18 @@ def lined_finals(sport, day):
 def run(days=None):
     from zoneinfo import ZoneInfo
     today = datetime.now(ZoneInfo('America/New_York')).date()
-    days = days or [(today - timedelta(days=i)).isoformat() for i in (1, 2)]
+    days, asked = days or [(today - timedelta(days=i)).isoformat() for i in (1, 2)], bool(days)
+    every, left = list(days), BACK_MAX
+    if not asked and today.isoformat() <= BACK_UNTIL:
+        d = today - timedelta(days=3)
+        while d.isoformat() >= BACK:
+            every.append(d.isoformat())
+            d -= timedelta(days=1)
     total = 0
     for sport in PATHS:
         if sport not in {s['key'] for s in sports.SPORTS if s.get('launched')}:
             continue
-        for day in days:
+        for day in every:
             ids = lined_finals(sport, day)
             if not ids:
                 continue
@@ -130,6 +137,9 @@ def run(days=None):
             except (OSError, ValueError):
                 doc = {'games': {}}
             todo = [i for i in ids if i not in doc['games']]
+            if day not in days:
+                todo = todo[:max(left, 0)]
+                left -= len(todo)
             if not todo:
                 continue
             with ThreadPoolExecutor(max_workers=6) as pool:
