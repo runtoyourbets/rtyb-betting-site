@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T18:54Z",
+ "fetched": "2027-01-02T19:34Z",
  "days": {
   "2027-01-02": [
    {
@@ -235,9 +235,9 @@
     },
     "hg": {
      "name": "Adin Hill",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hill is expected to start Saturday vs. Colorado.",
+     "src": "Jesse Granger"
     }
    }
   ],

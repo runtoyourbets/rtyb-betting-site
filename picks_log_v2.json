@@ -29674,12 +29674,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2027-01-02T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
@@ -36609,13 +36610,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2027-01-02T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401922776|game|total|hi": {
    "against": 0,
@@ -41524,13 +41526,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2027-01-02T17:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401927334|game|ats|away": {
    "against": 0,
