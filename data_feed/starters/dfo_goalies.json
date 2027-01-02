@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T16:43Z",
+ "fetched": "2027-01-02T17:06Z",
  "days": {
   "2027-01-02": [
    {
@@ -59,9 +59,9 @@
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
      "name": "Alex Lyon",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Lyon starts Saturday in Tampa Bay.",
+     "src": "Mike Harrington"
     },
     "hg": {
      "name": "Andrei Vasilevskiy",
@@ -110,9 +110,9 @@
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
      "name": "Dustin Wolf",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wolf starts Saturday in Winnipeg.",
+     "src": "Derek Wills"
     },
     "hg": {
      "name": "Nico Daws",
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "likely",
-     "news": "Greaves is expected to start Saturday vs. Boston.",
-     "src": "Mark Scheig"
+     "status": "confirmed",
+     "news": "Greaves starts Saturday vs. Boston.",
+     "src": "Aaron Portzline"
     }
    },
    {
@@ -144,9 +144,9 @@
     "start": "2027-01-03T00:00:00.000Z",
     "ag": {
      "name": "Juuse Saros",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Saros is expected to start Saturday in Carolina.",
+     "src": "Alex Daugherty"
     },
     "hg": {
      "name": "Pyotr Kochetkov",
@@ -190,23 +190,6 @@
     }
    },
    {
-    "away": "NYI",
-    "home": "SEA",
-    "start": "2027-01-03T03:00:00.000Z",
-    "ag": {
-     "name": "Ilya Sorokin",
-     "status": "likely",
-     "news": "Sorokin will likely start Saturday in Seattle.",
-     "src": "Andrew Gross"
-    },
-    "hg": {
-     "name": "Philipp Grubauer",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
     "away": "VAN",
     "home": "UTA",
     "start": "2027-01-03T03:00:00.000Z",
@@ -218,6 +201,23 @@
     },
     "hg": {
      "name": "Sebastian Cossa",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "SEA",
+    "start": "2027-01-03T03:00:00.000Z",
+    "ag": {
+     "name": "Ilya Sorokin",
+     "status": "likely",
+     "news": "Sorokin will likely start Saturday in Seattle.",
+     "src": "Andrew Gross"
+    },
+    "hg": {
+     "name": "Philipp Grubauer",
      "status": "projected",
      "news": null,
      "src": null

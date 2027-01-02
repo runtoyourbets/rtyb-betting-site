@@ -29295,6 +29295,60 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401920585|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "seton-hall-pirates",
+   "close": {
+    "line": 7.5,
+    "price": -102
+   },
+   "clv": -0.0072,
+   "clv_line": 0.0,
+   "date": "2027-01-02",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401920585",
+   "home": "xavier-musketeers",
+   "id": "ncaab|401920585|game|ats|away",
+   "line": 7.5,
+   "lines": [
+    "HALL GAME ats, season badge 73% (11-4) +6.23u",
+    "HALL GAME ats, Last 10 70% (7-3) +3.49u",
+    "XAV GAME ats, leans L 9 of 15"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "HALL Game Spread +7.5",
+   "posted": "2027-01-02T05:20Z",
+   "price": -105,
+   "says": [
+    "HALL has covered in 11 of 15 this season (73%).",
+    "XAV has failed to cover in 9 of 15 this season.",
+    "Matchup: HALL usually covers and XAV usually doesn't (Mismatch).",
+    "HALL has covered in 7 of its last 10 (70%).",
+    "XAV has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2027-01-02T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
    "agree": 2,
@@ -36009,6 +36063,65 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401922774|1h|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "texas-tech-red-raiders",
+   "close": {
+    "line": 65.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.0,
+   "date": "2027-01-02",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 8,
+   "game": "401922774",
+   "home": "cincinnati-bearcats",
+   "id": "ncaab|401922774|1h|total|lo",
+   "line": 65.5,
+   "lines": [
+    "TTU 1H total, season badge 75% (9-3) +5.07u",
+    "CIN 1H total, season badge 79% (11-3) +7.02u",
+    "TTU 1H total, Last 10 70% (7-3) +3.25u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": "League trend: conference games have gone Over, 152-118 (56%) this season.",
+   "pick": "1H Under 65.5",
+   "posted": "2027-01-02T05:20Z",
+   "price": -105,
+   "says": [
+    "TTU has gone Under in the 1st half in 9 of 12 this season (75%).",
+    "CIN has gone Under in the 1st half in 11 of 14 this season (79%).",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "TTU has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "CIN has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "CIN has gone Over in the 1st half in just 1 of 10 at home."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2027-01-02T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
   },
   "ncaab|401923266|1h|ats|home": {
    "against": 0,
@@ -44328,6 +44441,55 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaaf|401874432|1h|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "oklahoma-sooners",
+   "close": {
+    "line": null,
+    "price": -145
+   },
+   "clv": 0.0174,
+   "date": "2027-01-02",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401874432",
+   "home": "wisconsin-badgers",
+   "id": "ncaaf|401874432|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back small favorites 61% (94-61) +12.04u",
+    "WIS 1H ml, leans W 8 of 12",
+    "WIS 1H ml, 4 straight W"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "WIS 1H ML",
+   "posted": "2027-01-02T16:27Z",
+   "price": -135,
+   "says": [
+    "League trend: backing small favorites is 94-61 (61%) this season.",
+    "WIS has won the 1st half in 8 of 12 this season.",
+    "WIS has won 4 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaaf",
+   "start": "2027-01-02T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
