@@ -417,7 +417,7 @@
    },
    {
     "label": "NCAAB · NJIT at UMBC · 1:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401913274"
    },
    {
@@ -677,7 +677,7 @@
    },
    {
     "label": "NCAAB · Mississippi Valley State at Alabama State · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401925668"
    },
    {
@@ -832,7 +832,7 @@
    },
    {
     "label": "NCAAB · North Florida at Tarleton State · 5:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401922229"
    },
    {
@@ -1127,7 +1127,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910250"
    },
    {
@@ -1225,7 +1225,7 @@
    },
    {
     "label": "Boston Celtics at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910250"
    }
   ],
@@ -1595,7 +1595,7 @@
    },
    {
     "label": "NJIT at UMBC · 1:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401913274"
    },
    {
@@ -1850,7 +1850,7 @@
    },
    {
     "label": "Mississippi Valley State at Alabama State · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401925668"
    },
    {
@@ -1980,7 +1980,7 @@
    },
    {
     "label": "North Florida at Tarleton State · 5:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401922229"
    },
    {
