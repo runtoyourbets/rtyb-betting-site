@@ -14284,6 +14284,66 @@
    ],
    "tier": "B"
   },
+  "nba|401910236|1h|total|lo": {
+   "against": 1,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "orl",
+   "close": {
+    "line": 108.5,
+    "price": -105
+   },
+   "clv": -0.0024,
+   "clv_line": -1.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E6",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [
+    "E3"
+   ],
+   "for": 6,
+   "game": "401910236",
+   "home": "det",
+   "id": "nba|401910236|1h|total|lo",
+   "line": 107.5,
+   "lines": [
+    "ORL 1H total, leans U 20 of 33",
+    "ORL 1H total, 4 straight U",
+    "DET 1H total, leans U 20 of 33"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "DET has gone Over in the 1st half in 7 of its last 10 (70%).",
+   "pick": "1H Under 107.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -106,
+   "says": [
+    "ORL has gone Under in the 1st half in 20 of 33 this season.",
+    "DET has gone Under in the 1st half in 20 of 33 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "ORL has gone Under in 4 straight 1st halfs.",
+    "DET has gone Over in the 1st half in just 4 of 16 at home.",
+    "DET has gone Over in the 1st half in just 2 of 8 when the opponent is on the 2nd night of a back-to-back."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2027-01-02T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Fresh",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
