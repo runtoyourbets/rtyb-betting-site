@@ -987,7 +987,7 @@
    },
    {
     "label": "NBA · Dallas Mavericks at Atlanta Hawks · 7:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910245"
    },
    {
@@ -1007,7 +1007,7 @@
    },
    {
     "label": "NBA · Utah Jazz at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910247"
    },
    {
@@ -1127,7 +1127,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910250"
    },
    {
@@ -1200,7 +1200,7 @@
    },
    {
     "label": "Dallas Mavericks at Atlanta Hawks · 7:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910245"
    },
    {
@@ -1210,7 +1210,7 @@
    },
    {
     "label": "Utah Jazz at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910247"
    },
    {
@@ -1225,7 +1225,7 @@
    },
    {
     "label": "Boston Celtics at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910250"
    }
   ],
