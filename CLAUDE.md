@@ -1589,3 +1589,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 scripts/cheat_sheets.py OUT_DIR [first start, e.g. 14:00]: a 1200x1350 card each for NHL, NBA and College Basketball (the 10 best 1st period / quarter /
 half bets by last 10; last 5, season, the running streak, best odds; logo and runtoyourbets.com), for one post in r/RunToYourBets, the title "Cheat Sheets
 for ...". Never part of the site build. Dec 30's got 271 views. Chris posts by hand. Informative, never bragging: no "Best Bets went 8-1" posts. A game with no saved line ends a streak (Chris, Jan 2; RUN).
+
+Pick of the Day in r/sportsbook (Chris edited the Jan 2 draft himself: "just keeping it more simple"; he posts by hand): Record / Net Units / ROI / Last Pick, then "Basketball | NBA | 8:00 PM ET" and the
+matchup, then "RTYB Pick: {bet} ({price}), 1 unit" (always "RTYB Pick" there), three short paragraphs of 3 to 6 short sentences (the case; the other side; the line and a closing thought), no "What worries me"
+label, no one-line paragraphs, no injury lists, no links, "Good luck if tailing!". The full example is in the nightly "Reddit Pick of the Day" scheduled task.
