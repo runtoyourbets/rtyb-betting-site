@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-02T15:08Z",
+ "fetched": "2027-01-02T15:35Z",
  "days": {
   "2027-01-02": [
    {
@@ -14,7 +14,7 @@
     },
     "hg": {
      "name": "Jacob Markstrom",
-     "status": "confirmed",
+     "status": "likely",
      "news": "Markstrom is expected to start Saturday vs. the Canadiens.",
      "src": "David Dwork"
     }
@@ -116,9 +116,9 @@
     },
     "hg": {
      "name": "Nico Daws",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Daws is expected to start Saturday vs. Calgary.",
+     "src": "Kelly Moore"
     }
    },
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Greaves is expected to start Saturday vs. Boston.",
+     "src": "Mark Scheig"
     }
    },
    {
@@ -150,9 +150,9 @@
     },
     "hg": {
      "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Pyotr Kochetkov is expected to start Saturday vs. Nashville.",
+     "src": "Cory Lavalette"
     }
    },
    {
