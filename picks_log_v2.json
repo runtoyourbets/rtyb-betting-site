@@ -14511,6 +14511,109 @@
    ],
    "tier": "A"
   },
+  "nba|401910240|1h|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "bos",
+   "close": {
+    "line": null,
+    "price": -230
+   },
+   "clv": 0.0303,
+   "date": "2027-01-01",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910240",
+   "home": "utah",
+   "id": "nba|401910240|1h|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 64% (129-73) +1.53u",
+    "BOS 1H ml, leans W 25 of 34",
+    "BOS 1H ml, 3 straight W"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "BOS 1H ML",
+   "posted": "2027-01-01T20:09Z",
+   "price": -200,
+   "says": [
+    "League trend: backing road favorites is 129-73 (64%) this season.",
+    "BOS has won the 1st half in 25 of 34 this season.",
+    "UTA has lost the 1st half in 24 of 34 this season.",
+    "Matchup: BOS usually wins the 1st half and UTA usually doesn't (Mismatch).",
+    "BOS has won 3 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2027-01-02T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "nba|401910240|1q|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "bos",
+   "close": {
+    "line": 57.5,
+    "price": 100
+   },
+   "clv": -0.0413,
+   "clv_line": 1.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910240",
+   "home": "utah",
+   "id": "nba|401910240|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "BOS 1Q total, season badge 71% (24-10) +12.14u",
+    "BOS 1Q total, Away 4-13",
+    "Projection 1Q 55.8 vs 58.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 58.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -118,
+   "says": [
+    "BOS has gone Under in the 1st quarter in 24 of 34 this season (71%).",
+    "BOS has gone Over in the 1st quarter in just 4 of 17 on the road.",
+    "Season scoring averages project 55.8 in the 1st quarter, against a total of 58.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2027-01-02T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
