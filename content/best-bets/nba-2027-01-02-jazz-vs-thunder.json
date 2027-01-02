@@ -44,8 +44,15 @@
    }
   ]
  },
- "image": null,
+ "image": {
+  "v": "jan2ac",
+  "focus": [
+   0.62,
+   0.3
+  ],
+  "alt": "Alex Caruso and the Thunder defense host the Jazz on Saturday night."
+ },
  "published": "2027-01-02T14:41:16Z",
- "updated": "2027-01-02T14:41:16Z",
+ "updated": "2027-01-02T14:43:36Z",
  "lines_at": "2027-01-02T14:41:16Z"
 }

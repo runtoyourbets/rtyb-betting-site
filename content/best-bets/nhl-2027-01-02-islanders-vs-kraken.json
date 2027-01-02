@@ -57,8 +57,15 @@
    }
   ]
  },
- "image": null,
+ "image": {
+  "v": "jan2ms",
+  "focus": [
+   0.55,
+   0.25
+  ],
+  "alt": "Matthew Schaefer and the Islanders open their road trip in Seattle."
+ },
  "published": "2027-01-02T14:41:16Z",
- "updated": "2027-01-02T14:41:16Z",
+ "updated": "2027-01-02T14:43:36Z",
  "lines_at": "2027-01-02T14:41:16Z"
 }
