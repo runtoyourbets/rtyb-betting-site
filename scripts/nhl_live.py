@@ -9,8 +9,8 @@ games, 13 markets; about 14,000 cuts looked at), on the consensus line (the numb
   down2b - a team down two after the 2nd: its team total Over, at half a goal more.
   stack1 - one-goal lead after the 1st and The Stack (scripts/stack.py) is net 2+ for the Under: the live game Under.
   tired2 - one-goal lead after the 2nd and a team played last night: the live game Under at any price -300 or better.
-Each has to be up in every season with 40+ bets, recounted every build, or it turns itself off. Plus the RTYB Edge's
-pregame spots (nhl_edge_today), sent once each.
+Each has to be up in every season with 40+ bets, recounted every build, or it turns itself off. No bets from
+before the game (Chris, Jan 2: the four Edge spots were here for a day, 0-2; they live in the Edge tab only).
 
 lead2 (two-goal lead after the 2nd: live Over) was on for an hour on Jan 1: up in two seasons, then the third one pulled
 went 147-168, -18.6u. Off. Also out, all three seasons at the shared line: 0-0 after the 1st, Under 4.5 (102-80, 103-108,
@@ -32,7 +32,6 @@ import stack
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
 PRICES = os.path.join(ROOT, 'data_feed', 'oddsapi', 'nhl_live')
-EDGE = os.path.join(ROOT, 'premium', 'edge', 'nhl.json')
 RULE_MIN = 40
 MORE = (1.5, 2.5, 3.5)     # goals still allowed by the live line
 POOL = 100                 # past games a fair price needs
@@ -209,32 +208,10 @@ def rules_of(back):
     return out
 
 
-def pregame(edge, now):
-    """Tonight's Edge spots as plays; two that pull opposite ways on a team are left out."""
-    day, out = now.astimezone(ET).date().isoformat(), []
-    for x in (edge or {}).get('spots') or []:
-        if x.get('date') != day or x.get('conflict') or x.get('price') is None or not x.get('start'):
-            continue
-        out.append({'id': str(x['game']), 'st': x['start'], 'sys': x['system'], 'team': x['team'],
-                    'bet': x['bet'], 'line': x.get('line'), 'price': x['price'], 'name': x['name'], 'record': x['record'], 'story': x['story'],
-                    'wait': x['system'] == 'ml1p' and not (x.get('goalies') or {}).get('confirmed')})
-    return out
-
-
 def grade(pl, g):
     """(result, units, what happened) of a saved play against its final game."""
     side, line = pl.get('side') or '', pl.get('line')
-    if pl.get('market') == 'pre':
-        home = pl.get('team') == g['home']
-        p1, op1 = (g['hls'][0], g['als'][0]) if home else (g['als'][0], g['hls'][0])
-        if pl['sys'] == 'ml1p':
-            v, what = p1 - op1, f'1st period {p1}-{op1}'
-        elif pl['sys'] == 'hot5':
-            n = g['hs'] if home else g['as']
-            v, what = line - n, f'{n} goals'
-        else:
-            v, what = (p1 - line) * (1 if pl['sys'] == 'shutout' else -1), f'{p1} in the 1st period'
-    elif pl.get('team'):   # a live team total
+    if pl.get('team'):   # a live team total
         n = g['hs'] if pl['team'] == g['home'] else g['as']
         v, what = (n - line) * (1 if side.endswith('over') else -1), f"Final {g['as']}-{g['hs']}"
     else:
@@ -286,12 +263,11 @@ def build(now=None):
     short = {k: (v.get('short') or v.get('name') or k) for k, v in (doc.get('teams') or {}).items() if isinstance(v, dict)}
     votes = {s['id']: s for s in stack.signals('nhl', lambda t: short.get(t, t)).values()}
     back = backtest(seasons, votes)
-    edge = _read(EDGE, {}) or {}
     rules = rules_of(back)
     games = slate(doc, pool(g for gs in seasons.values() for g in gs.values()), now, votes)
-    feed = {'kind': 'nhl', 'label': 'NHL', 'espn': 'hockey/nhl', 'oddsapi': 'icehockey_nhl', 'rules': rules, 'games': games, 'pre': pregame(edge, now)}
+    feed = {'kind': 'nhl', 'label': 'NHL', 'espn': 'hockey/nhl', 'oddsapi': 'icehockey_nhl', 'rules': rules, 'games': games}
     out = {'sport': 'nhl', 'label': 'NHL', 'built': now.isoformat(timespec='minutes'), 'names': NAMES, 'backtest': back,
-           'on': [r['key'] for r in rules], 'live': games, 'pre': feed['pre'], 'systems': edge.get('systems') or {}}
+           'on': [r['key'] for r in rules], 'live': games}
     path = os.path.join(ROOT, 'premium', 'second_half', 'nhl.json')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:

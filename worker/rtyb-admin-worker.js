@@ -1655,8 +1655,8 @@ function htTagged(sp, now, day) {
 }
 
 // ---- Hockey (Chris, Jan 1: "all the alerts in there for hockey too... full unit plays") ---- scripts/nhl_live.py writes the
-// feed: each game's fair Under after the 2nd period, the live rules up in all three seasons, and the day's pregame Edge
-// spots. The live ones are called inside the 1st and 2nd intermissions (ESPN: the period ended), a few minutes in, from books that
+// feed: each game's fair Under after the 2nd period, and the live rules up in all three
+// seasons (no bets before the game: Chris, Jan 2). They're called inside the 1st and 2nd intermissions (ESPN: the period ended), a few minutes in, from books that
 // updated since it ended. Sent to Chris's own chat (no `to`), not the plays group, until he says so.
 // nhl:start
 const NHL_WAIT = 4 * 60e3, NHL_TRIES = 5;
@@ -1717,26 +1717,12 @@ function nhlText(g, as, hs, per, p) {
     `${p.best ? `\nBest price: ${p.best[0]} ${pr(p.best[1])}` : ""}\n${p.good != null ? `Good to ${pr(p.good)}. Worse than that, pass.` : "Only at that number. If the next period has started, pass."}` +
     `\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.rules.join("; ")}${p.team ? "" : stackLines(g.sig, p.market)}`;
 }
-function nhlPre(sp, store, now, hour) {   // pregame Edge spots not sent yet
-  const out = [];
-  if (hour < 10) return out;
-  for (const x of sp.pre || []) {
-    const left = Date.parse(x.st) - now, key = `${x.id}|${x.sys}|${x.team}`;
-    if (!(left > 0) || store.games[key] || (x.wait && left > 60 * 60e3)) continue;   // the moneyline waits for confirmed goalies, or the last hour
-    const g = (sp.games || []).find((y) => y.id === x.id) || {};
-    store.games[key] = { sport: "nhl", label: `${g.away || ""} @ ${g.home || ""}`, at: new Date(now).toISOString(), done: true, pass: null,
-      plays: [{ market: "pre", side: `${x.sys}-${x.team}`, sys: x.sys, team: x.team, bet: x.bet, line: x.line, price: x.price, size: 1, rule: x.name, rules: [`${x.name} (${x.record})`] }] };
-    out.push(`• ${etTime(x.st)} ${g.afull || g.away || ""} @ ${g.hfull || g.home || ""}\n  BET 1 UNIT: ${x.bet} (${pr(x.price)})\n  ${x.name}. ${x.story}\n  Past seasons: ${x.record}${x.wait ? "\n  Goalies aren't confirmed yet." : ""}`);
-  }
-  return out;
-}
 // nhl:end
-async function nhlScan(env, sp, store, spent, now, hour) {   // -> [messages], store changed in place
-  const msgs = [], pre = nhlPre(sp, store, now, hour);
-  if (pre.length) msgs.push(`🏒 NHL, before the game\n\n${pre.join("\n\n")}`);
-  let changed = pre.length > 0;
+async function nhlScan(env, sp, store, spent, now, prev) {   // -> [messages], store changed in place
+  const msgs = [];
+  let changed = false;
   // after the 1st (id|p1) and after the 2nd (id), each called once
-  const key = (g, per) => per === 1 ? `${g.id}|p1` : g.id, isDone = (g, per) => !!(store.games[key(g, per)] && store.games[key(g, per)].done);
+  const key = (g, per) => per === 1 ? `${g.id}|p1` : g.id, isDone = (g, per) => [store.games, prev || {}].some((m) => m[key(g, per)] && m[key(g, per)].done);
   const wants = (per, lead, g) => (sp.rules || []).some((r) => per === 1 ? (r.key === "down2a" && lead === 2) || (r.key === "stack1" && lead === 1 && sigNet(g.sig, "under") >= 2)
     : ((r.key === "lead1" || (r.key === "tired2" && ((g.sig || {}).v || {}).rest === -1)) && lead === 1) || (r.key === "down2b" && lead === 2));
   const open = (sp.rules || []).length ? (sp.games || []).filter((g) => Date.parse(g.st) < now - 25 * 60e3 && Date.parse(g.st) > now - 4 * 3600e3 && !isDone(g, 2)) : [];
@@ -1814,13 +1800,15 @@ async function halftimeScan(env) {
     store.watch_sent = true; changed = true;
   }
   const mine = [];   // hockey: Chris's own chat
+  // after midnight the day's file is new: a game already called before midnight stays called (Jan 2: Timberwolves @ Nuggets went out twice, Dec 28-29)
+  const prev = et.hour < 6 ? (((await premiumGet(env, `halftime/${rcDay(et.day, -1)}.json`)).data || {}).games || {}) : {};
   for (const [key, sp] of Object.entries(feed.sports)) {
     if (sp.kind === "nhl") {
-      try { const r = await nhlScan(env, sp, store, spent, now, et.hour); mine.push(...r.msgs); changed = changed || r.changed; } catch (e) { console.log(`nhl: ${e.message}`); }
+      try { const r = await nhlScan(env, sp, store, spent, now, prev); mine.push(...r.msgs); changed = changed || r.changed; } catch (e) { console.log(`nhl: ${e.message}`); }
       continue;
     }
     if (!(sp.rules || []).length) continue;   // no proven angle (NFL today): no calls, no credits, no PASS noise
-    const open = (sp.games || []).filter((g) => g.st && Date.parse(g.st) < now && Date.parse(g.st) > now - 5 * 3600e3 && !(store.games[g.id] && store.games[g.id].done));
+    const open = (sp.games || []).filter((g) => g.st && Date.parse(g.st) < now && Date.parse(g.st) > now - 5 * 3600e3 && ![store.games, prev].some((m) => m[g.id] && m[g.id].done));
     if (!open.length) continue;
     const days = [...new Set(open.map((g) => g.d.replace(/-/g, "")))];
     const half = [];
@@ -1905,8 +1893,9 @@ function rcTally(xs) {
 // the graded plays plus any the refresh hasn't read yet (sent, still playing)
 function rcAll(results, stores) {
   const rows = (results && results.plays) || [], key = (p) => `${p.id}|${p.side}|${p.market}`, seen = new Set(rows.map(key));
-  const plays = rows.filter((p) => !p.no_cons);   // no shared line that week: never graded
+  const plays = rows.filter((p) => !p.no_cons && p.market !== "pre");   // no shared line that week: never graded; hockey before the game: gone (Jan 2)
   for (const st of stores) for (const [id, g] of Object.entries((st && st.games) || {})) for (const p of g.plays || []) {
+    if (p.market === "pre") continue;
     const x = { ...p, id, sport: g.sport, game: g.label, at: g.at, day: st.day };
     if (!seen.has(key(x))) { seen.add(key(x)); plays.push(x); }
   }
@@ -1935,7 +1924,6 @@ function rcText(all, day, night, names) {
     row("Spreads", wk.filter((p) => p.market === "side")); row("Overs", wk.filter((p) => p.market === "over")); row("Unders", wk.filter((p) => p.market === "under"));
     row("🧱 The Stack", wk.filter((p) => p.stack));
     row("🏃 Second Wind", wk.filter((p) => p.wind));
-    row("🏒 NHL before the game", wk.filter((p) => p.market === "pre"));
     out.push("", "LAST 7 DAYS BY SPORT");
     for (const k of [...new Set(wk.map((p) => p.sport))]) row(names[k] || k, wk.filter((p) => p.sport === k));
   }

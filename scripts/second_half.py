@@ -697,7 +697,7 @@ def halftime_feed(docs, now):
                        'hfull': (nm.get(g['team']) or [None, None, None])[-1], 'afull': (nm.get(g['opp']) or [None, None, None])[-1],
                        'base': g['base'], 'btot': g['btot'], 'gline': g['gline'], 'gtot': g['gtot'],
                        'tags': g.get('pre') or [], 'sig': g.get('sig'), 'spots': spots.get(g['id'], [])} for g in games]}
-    try:   # hockey (Chris, Jan 1): the 2nd intermission and the pregame Edge spots
+    try:   # hockey (Chris, Jan 1): the breaks
         import nhl_live
         feed['sports']['nhl'] = nhl_live.build(now)
     except Exception as e:   # noqa: BLE001
@@ -706,6 +706,16 @@ def halftime_feed(docs, now):
     with open(os.path.join(OUT, 'halftime_feed.json'), 'w', encoding='utf-8') as fh:
         json.dump(feed, fh, separators=(',', ':'))
     return feed
+
+
+def clean_plays(plays):
+    """No hockey bets from before the game (Chris, Jan 2: they aren't live bets), and a game counts once: a halftime that ran
+    past midnight was called again in the next day's file (Timberwolves @ Nuggets, Dec 28-29). The first day's call stays."""
+    first = {}
+    for p in plays:
+        k = (p.get('sport'), p['id'])
+        first[k] = min(first.get(k, p['day']), p['day'])
+    return [p for p in plays if p.get('market') != 'pre' and p['day'] == first[(p.get('sport'), p['id'])]]
 
 
 def halftime_results(rs_by, now):
@@ -720,6 +730,7 @@ def halftime_results(rs_by, now):
                 for gid, g in (doc.get('games') or {}).items():
                     for pl in g.get('plays') or []:
                         plays.append(dict(pl, sport=g.get('sport'), id=gid, day=f[:-5], game=g.get('label'), at=g.get('at')))
+    plays = clean_plays(plays)
     byk = {}
     for key, rs in rs_by.items():
         for r in rs:

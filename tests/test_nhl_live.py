@@ -1,4 +1,4 @@
-"""Hockey live betting (Chris, Jan 1): the two live rules, the pregame spots, the grading and the Worker's calls."""
+"""Hockey live betting (Chris, Jan 1): the live rules, the grading and the Worker's calls."""
 import json
 import os
 import re
@@ -56,17 +56,14 @@ class Engine(unittest.TestCase):
         self.assertEqual(g(market='under', side='under', line=5.5), 'L')
         self.assertEqual(g(market='over', side='over', line=5.5), 'W')
         self.assertEqual(g(market='over', side='CHI-over', team='CHI', line=1.5), 'W')
-        self.assertEqual(g(market='pre', sys='shutout', team='BOS', line=0.5), 'W')
-        self.assertEqual(g(market='pre', sys='hot3', team='CHI', line=1.5), 'W')
-        self.assertEqual(g(market='pre', sys='hot5', team='BOS', line=3.5), 'L')
-        self.assertEqual(g(market='pre', sys='ml1p', team='CHI', line=None), 'P')   # 1-1 after the 1st
 
-    def test_pregame(self):
-        x = {'date': '2027-01-01', 'start': '2027-01-02T00:00:00Z', 'game': 9, 'system': 'ml1p', 'team': 'BOS', 'bet': 'b', 'line': None, 'price': 110,
-             'name': 'n', 'record': 'r', 'story': 's', 'conflict': [], 'goalies': {'confirmed': False}}
-        now = datetime(2027, 1, 1, 18, tzinfo=timezone.utc)
-        self.assertTrue(N.pregame({'spots': [x]}, now)[0]['wait'])
-        self.assertEqual(N.pregame({'spots': [dict(x, conflict=['y']), dict(x, date='2027-01-02'), dict(x, price=None)]}, now), [])
+
+class Clean(unittest.TestCase):
+    def test_once_and_live_only(self):
+        import second_half as S
+        p = lambda i, d, m='side', s='nba': {'sport': s, 'id': i, 'day': d, 'market': m}   # noqa: E731
+        keep = [p('a', '2026-12-28'), p('a', '2026-12-28', 'under'), p('b', '2026-12-29')]
+        self.assertEqual(S.clean_plays([p('a', '2026-12-29')] + keep + [p('9|ml1p|MIN', '2027-01-02', 'pre', 'nhl')]), keep)
 
 
 @unittest.skipUnless(shutil.which('node'), 'needs node')
@@ -86,24 +83,20 @@ class Worker(unittest.TestCase):
           : /\/events\?/.test(u) ? [1, 2, 3, 4, 5].map((k) => ({ id: String(k), home_team: teams[k][0], away_team: teams[k][1], commence_time: "2027-01-01T20:00:00Z" }))
           : ((k) => ({ bookmakers: ["draftkings", "fanduel", "bovada"].map((b, i) => ({ key: b, markets: lines[k](T + 3e5, i === 2) })).concat([{ key: "betmgm", markets: [ou("totals", T - 9e5, 4.5, 100, -120)] }]) }))(u.match(/events\/(\d)/)[1]) });
         const game = (k) => ({ id: String(k), d: "2027-01-01", st: "2027-01-01T20:00:00Z", home: "H" + k, away: "A" + k, hfull: teams[k][0], afull: teams[k][1], fair: { "2.5": 0.64 } });
-        const sp = { espn: "hockey/nhl", oddsapi: "icehockey_nhl", games: [1, 2, 3, 4, 5].map(game), pre: [
-            { id: "7", st: "2027-01-02T00:00:00Z", sys: "shutout", team: "NJ", bet: "NJ 1P team total Over 0.5", line: 0.5, price: -140, name: "Shutout bounce-back", record: "r", story: "s" },
-            { id: "8", st: "2027-01-02T00:00:00Z", sys: "ml1p", team: "MIN", bet: "MIN 1P moneyline", line: null, price: 110, name: "1P moneyline gap", record: "r", story: "s", wait: true }],
+        const sp = { espn: "hockey/nhl", oddsapi: "icehockey_nhl", games: [1, 2, 3, 4, 5].map(game),
           rules: [{ key: "lead1", name: "one", rec: [444, 249, 31] }, { key: "down2a", name: "two", rec: [181, 103, 16.8] }, { key: "down2b", name: "three", rec: [364, 182, 13] }] };
         (async () => {
           const store = { games: {} }, spent = { used: 0, calls: 0 }, env = { ODDS_API_KEY: "k" };
-          const a = await nhlScan(env, sp, store, spent, T, 16), calls0 = spent.calls, b = await nhlScan(env, sp, store, spent, T + 3e5, 16), c = await nhlScan(env, sp, store, spent, T + 42e4, 16);
+          const a = await nhlScan(env, sp, store, spent, T, {}), calls0 = spent.calls, b = await nhlScan(env, sp, store, spent, T + 3e5, {}), c = await nhlScan(env, sp, store, spent, T + 42e4, {});
           teams[5][4] = 2; teams[5][2] = 1;   // the 2nd ends 2-1: a new call for the same game
           lines[5] = (t) => [ou("totals", t + 5e6, 5.5, 130, -160)];
-          await nhlScan(env, sp, store, spent, T + 3e6, 16); const d = await nhlScan(env, sp, store, spent, T + 33e5, 16);
-          console.log(JSON.stringify({ a: a.msgs, b: b.msgs, c: c.msgs, d: d.msgs, calls0, games: store.games, early: nhlPre(sp, { games: {} }, T, 9) }));
+          await nhlScan(env, sp, store, spent, T + 3e6, {}); const d = await nhlScan(env, sp, store, spent, T + 33e5, {});
+          console.log(JSON.stringify({ a: a.msgs, b: b.msgs, c: c.msgs, d: d.msgs, calls0, games: store.games, again: (await (async () => { const st = { games: {} }; await nhlScan(env, sp, st, spent, T + 33e5, store.games); return Object.keys(st.games); })()) }));
         })();'''
         r = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr)
         d = json.loads(r.stdout)
-        self.assertEqual((len(d['a']), d['calls0'], len(d['b']), d['c'], len(d['d']), d['early']), (1, 0, 3, [], 1, []))
-        self.assertIn('NJ 1P team total Over 0.5 (-140)', d['a'][0])
-        self.assertNotIn('MIN', d['a'][0])                                 # goalies not confirmed, 2+ hours out
+        self.assertEqual((len(d['a']), d['calls0'], len(d['b']), d['c'], len(d['d']), d['again']), (0, 0, 3, [], 1, []))   # again: a new day's file never calls a game twice
         b = '\n'.join(d['b'])
         self.assertIn('BET 1 UNIT: Under 5.5, live (-160)\nBest price: Bovada -150\nGood to -178', b)
         self.assertIn('after the 2nd\nBET 1 UNIT: Utah Mammoth team total Over 1.5, live (-180)', b)

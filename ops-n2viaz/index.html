@@ -3088,10 +3088,10 @@
   }
   function shCalls() {   // this sport's plays (or every sport's): the graded file, plus today's not in it yet
     var every = shSport === 'all', seen = {}, out = [], res = (htDoc && htDoc.results) || {}, day = (htDoc && htDoc.day) || '', games = (htDoc && htDoc.plays && htDoc.plays.games) || {};
-    (res.plays || []).forEach(function(p) { if (every || p.sport === shSport) { seen[p.day + p.id + p.market + (p.market === 'pre' ? p.side : '')] = 1; out.push(p); } });
+    (res.plays || []).forEach(function(p) { if (p.market !== 'pre' && (every || p.sport === shSport)) { seen[p.day + p.id + p.market] = 1; out.push(p); } });   // 'pre': hockey before the game, gone (Chris, Jan 2)
     Object.keys(games).forEach(function(id) {
       var g = games[id]; if (!every && g.sport !== shSport) return;
-      (g.plays || []).forEach(function(p) { if (!seen[day + id + p.market + (p.market === 'pre' ? p.side : '')]) out.push(Object.assign({}, p, { sport: g.sport, id: id, day: day, game: g.label, at: g.at })); });
+      (g.plays || []).forEach(function(p) { if (p.market !== 'pre' && !seen[day + id + p.market]) out.push(Object.assign({}, p, { sport: g.sport, id: id, day: day, game: g.label, at: g.at })); });
     });
     return out;
   }
@@ -3184,11 +3184,11 @@
   }
 
   // Results: a month of wins and losses, one sport, one category; a day opens its plays
-  var SH_CATS = [['all', 'All plays'], ['side', 'Spreads'], ['under', 'Unders'], ['over', 'Overs'], ['stack', 'The Stack'], ['wind', 'Second Wind'], ['pre', 'NHL before the game'], ['f_side', 'Spread fades'], ['f_total', 'Total fades']];
+  var SH_CATS = [['all', 'All plays'], ['side', 'Spreads'], ['under', 'Unders'], ['over', 'Overs'], ['stack', 'The Stack'], ['wind', 'Second Wind'], ['f_side', 'Spread fades'], ['f_total', 'Total fades']];
   function shFades(k) { return ((shDoc && shDoc.fades) || []).filter(function(p) { return (p.market === 'side') === (k === 'f_side'); }); }
   function shIn(c) { return function(p) { return c === 'all' || (c === 'wind' ? !!p.wind : c === 'stack' ? !!p.stack : p.market === c); }; }
   function shResults() {
-    var cats = SH_CATS.filter(function(c) { return shSport === 'nhl' ? !/^f_|^wind|^side/.test(c[0]) : c[0] === 'pre' ? shSport === 'all' : c[0] === 'stack' ? shSport === 'all' || shSport === 'nba' : shSport !== 'all' || !/^f_/.test(c[0]); });   // fades live in each sport's own file
+    var cats = SH_CATS.filter(function(c) { return shSport === 'nhl' ? !/^f_|^wind|^side/.test(c[0]) : c[0] === 'stack' ? shSport === 'all' || shSport === 'nba' : shSport !== 'all' || !/^f_/.test(c[0]); });   // fades live in each sport's own file
     if (!cats.some(function(c) { return c[0] === shCat; })) shCat = 'all';
     var today = shToday(), calls = shCalls(), fade = /^f_/.test(shCat), all = fade ? shFades(shCat) : calls, mine = all.filter(function(p) { return fade || shIn(shCat)(p); });
     var by = {}; mine.forEach(function(p) { (by[p.day] = by[p.day] || []).push(p); });
@@ -3203,7 +3203,7 @@
       out += '<p class="sh-note">Plays from outlier games and line-move games, 1 unit each. They started Dec 30.</p>';
       if (!mine.length) return out + '<p class="lb-empty">No ' + (shSport === 'all' ? '' : escHtml(SH_LABEL[shSport]) + ' ') + 'Second Wind plays have been called yet.</p><h3 class="lb-h">The four bets</h3>' + shWindTable();
     }
-    out += '<div class="lb-tiles">' + shTile('Yesterday', shTal(by[y] || [])) + shTile('Last 7 days', shTal(mine.filter(function(p) { return p.day >= wk; }))) + shTile(fade ? 'This season' : shSport === 'nhl' || shCat === 'pre' || shCat === 'stack' ? 'Since Jan 1' : shCat === 'wind' ? 'Since Dec 30' : 'Since Dec 20', shTal(mine)) + '</div>';
+    out += '<div class="lb-tiles">' + shTile('Yesterday', shTal(by[y] || [])) + shTile('Last 7 days', shTal(mine.filter(function(p) { return p.day >= wk; }))) + shTile(fade ? 'This season' : shSport === 'nhl' || shCat === 'stack' ? 'Since Jan 1' : shCat === 'wind' ? 'Since Dec 30' : 'Since Dec 20', shTal(mine)) + '</div>';
     var first = new Date(month + '-01T12:00:00Z'), n = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate(), cells = '';
     for (var i = 0; i < first.getUTCDay(); i++) cells += '<i></i>';
     for (var k = 1; k <= n; k++) {
@@ -3226,7 +3226,7 @@
     }
     out += '<h3 class="lb-h">By category</h3><div class="lb-tiles">' + cats.slice(1).map(function(c) { return shTile(c[1], shTal(/^f_/.test(c[0]) ? shFades(c[0]) : calls.filter(shIn(c[0])))); }).join('') + '</div>';
     if (shCat === 'wind') out += '<h3 class="lb-h">The four bets</h3>' + shWindTable();
-    return out + '<p class="sh-note">' + (shCat === 'pre' ? 'Graded at the best price when the bet was sent.' : 'Live plays are graded at the consensus line: the number most books had at the break, with at least 2 books on it.' + (shSport === 'nhl' ? ' Bets before the game are graded at the best price when sent.' : '')) + '</p>';
+    return out + '<p class="sh-note">' + 'Live plays are graded at the consensus line: the number most books had at the break, with at least 2 books on it.' + '</p>';
   }
 
   // Angles: what the rules did in past games, the ones in use first
@@ -3329,7 +3329,7 @@
       '<h3 class="lb-h">How The Stack works</h3><p class="sh-note">Every signal we have on a game total gets one vote, Over or Under: Due Factor, day of the week, a season-long lean, a 4+ game streak, no rest, coming off overtime, a total far from a team\u2019s usual, and a line move. At halftime of an NBA game the line gets a vote too.</p>' +
       '<ol class="lb-how"><li><b>NBA 2nd half total:</b> a bet when one side is ahead by 2 or more votes.</li><li><b>NHL after the 1st, one-goal game:</b> the live Under when it\u2019s ahead by 2 or more.</li><li><b>NHL after the 2nd, one-goal game:</b> the live Under when a team played last night.</li></ol>' +
       '<p class="sh-note">It only works on totals, and only in those two sports. Sides, college basketball and football showed nothing. Our own pick is listed but gets no vote: counting it made the results a little worse.</p>' +
-      '<h3 class="lb-h">How hockey works</h3><ol class="lb-how"><li><b>After the 2nd period, one-goal lead:</b> the live game Under, if the price is no worse than fair. Fair is how often games like it stayed under in past seasons.</li><li><b>A team down two after the 1st or the 2nd:</b> its team total Over. It needs two more goals after the 1st, one more after the 2nd. Teams that are down keep pushing, then pull the goalie.</li><li><b>Before the game:</b> the four Edge bets, such as a team that was shut out last game despite plenty of chances.</li></ol><p class="sh-note">Every one is 1 unit. Hockey goes to your own Telegram chat, not the group.</p>' +
+      '<h3 class="lb-h">How hockey works</h3><ol class="lb-how"><li><b>After the 2nd period, one-goal lead:</b> the live game Under, if the price is no worse than fair. Fair is how often games like it stayed under in past seasons.</li><li><b>A team down two after the 1st or the 2nd:</b> its team total Over. It needs two more goals after the 1st, one more after the 2nd. Teams that are down keep pushing, then pull the goalie.</li></ol><p class="sh-note">Every one is 1 unit. Hockey goes to your own Telegram chat, not the group.</p>' +
       '<p class="sh-note">Plays go to Telegram at halftime. Odds credits used: ' + fmt(cd.used) + ' today, ' + fmt(cr['this month']) + ' this month' + (cd.remaining != null ? ', ' + fmt(cd.remaining) + ' left' : '') + '.</p>';
   }
   function shMoneyline() {
@@ -3338,7 +3338,7 @@
     if (shDoc.missing) return '<p class="lb-empty">Nothing built for hockey yet; the next refresh writes it.</p>';
     return shTab === 'plays' ? shNhlPlays() : shTab === 'angles' ? shNhlAngles() : shTab === 'calc' ? shNhlSheet() : '<p class="lb-empty">Hockey has no fades: team 2nd and 3rd period trends didn\u2019t hold up through a season.</p>';
   }
-  // Hockey (Chris, Jan 1): two live bets at the 2nd intermission, and the Edge's bets before the game
+  // Hockey (Chris, Jan 1): two live bets at the 2nd intermission
   function shAm(q) { return q < 0.5 ? Math.round(100 * (1 - q) / q) : -Math.round(100 * q / (1 - q)); }
   // The Stack (Chris, Jan 1): every signal on the total, one vote each, and the net
   function shNet(sig) { var v = (sig || {}).v || {}; return Object.keys(v).reduce(function(n, k) { return n + v[k]; }, 0); }
@@ -3368,7 +3368,7 @@
     }).join('') + '</div>';
   }
   function shNhlAngles() {
-    var bt = shDoc.backtest || {}, nm = shDoc.names || {}, on = shDoc.on || [], sys = shDoc.systems || {}, rows = function(keys) {
+    var bt = shDoc.backtest || {}, nm = shDoc.names || {}, on = shDoc.on || [], rows = function(keys) {
       return '<div class="lb-list">' + keys.map(function(k) {
         var ss = Object.keys(bt[k] || {}).sort(), all = ss.reduce(function(a, s) { var x = bt[k][s]; return [a[0] + x[0], a[1] + x[1], a[2] + x[2]]; }, [0, 0, 0]);
         return '<div class="lb-row"><div class="lb-main"><b>' + escHtml(nm[k] || k) + '</b><span>All: ' + shWLU(all) + '</span>' + ss.map(function(s) { return '<span>' + escHtml(s) + ': ' + shWLU(bt[k][s]) + '</span>'; }).join('') + '</div></div>';
@@ -3381,7 +3381,6 @@
       ['Who had the better chances', 'Shots and expected goals in the game add nothing. The live price already has them.']];
     return '<p class="sh-note">Past games, not live plays. Real prices books had at the breaks, three seasons.</p><h3 class="lb-h">Live, at the breaks</h3>' + rows(on) +
       (off.length ? '<h3 class="lb-h">Turned off</h3><p class="sh-note">Not up in every season.</p>' + rows(off) : '') +
-      '<h3 class="lb-h">Before the game</h3><div class="lb-list">' + Object.keys(sys).map(function(k) { return '<div class="lb-row"><div class="lb-main"><b>' + escHtml(sys[k].name) + '</b><span>' + escHtml(sys[k].rule) + '</span><span>' + escHtml(sys[k].record) + ' (through Dec 11)</span></div></div>'; }).join('') + '</div>' +
       '<h3 class="lb-h">Tested, not used</h3><div class="lb-list">' + no.map(function(x) { return '<div class="lb-row"><div class="lb-main"><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; }).join('') + '</div>' +
       '<p class="sh-note">These came out of about 14,000 cuts of three seasons, so some of it is luck. Judge them on the plays since Jan 1, in Results.</p>';
   }

@@ -1506,8 +1506,9 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   (364-182, +13.0u). Each up in all three seasons, recounted every build, off on its own if not. lead2 (two-goal lead, live Over) was on for an hour:
   the third season went 147-168, off. Out: 0-0 after the 1st Under 4.5 (102-80, 103-108, 52-32), two goals in the 1st -> 2nd period Over 1.5
   (-15.8u in 2024-25), 5+ goals (53-54 Over), moneylines after the 1st. Live shots and xG add nothing to the price. Luck check: no single cut of
-  about 14,000 clears the bar luck alone sets (best z 4.03, luck's 95th 4.16), so judge these on plays since Jan 1. Plus the four Edge pregame spots,
-  each sent once from 10 AM ET (the 1P moneyline waits for confirmed goalies or the last hour; conflicts left out). 1 unit each; the alert names the
+  about 14,000 clears the bar luck alone sets (best z 4.03, luck's 95th 4.16), so judge these on plays since Jan 1. No bets before the game
+  (Chris, Jan 2: "I don't want to see those NHL recommendations anymore"): the four Edge spots are out of Telegram, Plays and every record; the Edge tab keeps them.
+  A game counts once (second_half.clean_plays; the Worker checks yesterday's file before 6 AM). 1 unit each; the alert names the
   best price; Telegram to Chris's own chat, not the group.
 - The Stack (Chris, Jan 1: "use all of our data... this ultimate system"; scripts/stack.py, tests/test_stack.py): one vote a signal on a game's total
   (Due Factor, day of week, season lean, 4+ straight, no rest, after overtime, total far from a team's usual, line move; NBA at the half: the line
