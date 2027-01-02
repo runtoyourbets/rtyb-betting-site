@@ -14391,13 +14391,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2027-01-02T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8772
   },
   "nba|401910239|1h|total|hi": {
    "against": 0,
