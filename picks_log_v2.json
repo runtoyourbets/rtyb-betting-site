@@ -14345,6 +14345,59 @@
    ],
    "tier": "B"
   },
+  "nba|401910238|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "phi",
+   "close": {
+    "line": 118.5,
+    "price": -105
+   },
+   "clv": -0.0205,
+   "clv_line": -2.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910238",
+   "home": "mil",
+   "id": "nba|401910238|1h|total|lo",
+   "line": 116.5,
+   "lines": [
+    "MIL 1H total, season badge 71% (25-10) +12.86u",
+    "MIL 1H total, 10 straight U",
+    "MIL 1H total, Last 10 100% (10-0) +9.24u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 116.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -114,
+   "says": [
+    "MIL has gone Under in the 1st half in 25 of 35 this season (71%).",
+    "MIL has gone Under in 10 straight 1st halfs.",
+    "MIL has gone Under in the 1st half in 10 of its last 10 (100%).",
+    "Season scoring averages project 111.5 in the 1st half, against a total of 118.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2027-01-02T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
