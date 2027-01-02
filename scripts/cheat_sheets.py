@@ -38,13 +38,16 @@ def rows(key,n=10):
     by={}
     for g in G:
         if g['id'] not in by or g['state']=='final':by[g['id']]=g
-    G=sorted(by.values(),key=lambda g:g['start']);T=D['teams'];H=defaultdict(list);out=[]
+    G=sorted(by.values(),key=lambda g:g['start']);T=D['teams'];H=defaultdict(list);RUN=defaultdict(int);out=[]
     for g in G:
         if g['state']=='final':
             for s in segs:
                 for sd,o in(('away','home'),('home','away')):
-                    for k,(l,p,v) in bets(key,g,s,sd,o).items():
-                        if v is not None:H[(g[sd],s,k)].append(v)
+                    got=bets(key,g,s,sd,o)
+                    for k in ('over','under','btts','nobtts','ml','ats','tto','ttu'):   # no saved line ends a streak; a push doesn't
+                        if k not in got:RUN[(g[sd],s,k)]=0
+                    for k,(l,p,v) in got.items():
+                        if v is not None:H[(g[sd],s,k)].append(v);RUN[(g[sd],s,k)]=RUN[(g[sd],s,k)]+1 if v else 0
     for g in G:
         if g['state']=='final' or et(g['start']).date()!=DAY or et(g['start'])<FROM:continue
         if key=='ncaab' and (g.get('nb') or 0)<2:continue
@@ -56,10 +59,7 @@ def rows(key,n=10):
                     if len(h)<10 or not p or p<-200:continue
                     w5,w10,w=sum(h[-5:]),sum(h[-10:]),sum(h)
                     if w10<6 or w/len(h)<.5:continue
-                    run=0
-                    for x in reversed(h):
-                        if x!=1:break
-                        run+=1
+                    run=RUN[(g[sd],s,k)]
                     out.append(dict(t=g[sd],o=g[o],at=sd=='away',bet=l,p=p,w5=w5,w10=w10,w=w,n=len(h),k=k,s=s,g=g['id'],st=g['start'],run=run))
     out.sort(key=lambda r:(-r['w10'],-r['w']/r['n'],-r['w5']));seen=defaultdict(int);use=set();keep=[]
     near={'tto':'over','over':'tto','ttu':'under','under':'ttu','nobtts':'under'};OP={'over':'under','under':'over','btts':'nobtts','nobtts':'btts'}
