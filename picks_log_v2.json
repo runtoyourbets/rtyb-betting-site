@@ -68438,7 +68438,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2027-01-01T23:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
@@ -68446,7 +68446,8 @@
     "Fresh",
     "Tired"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6757
   },
   "nhl|2026020654|game|ml|away": {
    "against": 0,
@@ -68496,13 +68497,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2027-01-01T23:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Fresh"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5405
   }
  },
  "v": 2
