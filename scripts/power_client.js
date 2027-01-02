@@ -89,7 +89,7 @@
   (function () {
     var box = $('[data-pwr-series]');
     if (!box) return;
-    var D = JSON.parse($('script[data-pwr-sdata]', box).textContent), keys = Object.keys(D), ORDER = { 7: 'HHAAHAH', 5: 'HHAAH', 3: 'HAH' }, S = {};
+    var D = JSON.parse($('script[data-pwr-sdata]', box).textContent), keys = Object.keys(D), S = {};
     function pick(k, a, b) {
       var T = D[k].teams;
       S = { k: k, a: a, b: b, ra: T[a][1], rb: T[b][1], home: T[b][2] > T[a][2] ? 'b' : 'a', n: S.n || 7, wa: 0, wb: 0 };
@@ -97,7 +97,7 @@
     function play(ph, pr, n, w0, l0) {   // every way it can end: {'4-2': chance}
       var need = (n + 1) / 2, st = {}, end = {};
       st[w0 + '-' + l0] = 1;
-      ORDER[n].slice(w0 + l0).split('').forEach(function (g) {
+      D[S.k].order[n].slice(w0 + l0).split('').forEach(function (g) {
         var p = g === 'H' ? ph : pr, nx = {};
         Object.keys(st).forEach(function (s) {
           var w = +s.split('-')[0], l = +s.split('-')[1];
@@ -134,7 +134,7 @@
       Object.keys(end).forEach(function (k) { var g = +k.split('-')[0] + +k.split('-')[1]; len[g] = len[g] || [0, 0]; len[g][+k.split('-')[0] === need ? 0 : 1] += end[k]; });
       var one = function (p) { return p >= 0.5 ? H + ' ' + fair(p) : V + ' ' + fair(1 - p); };
       $('[data-sout]', box).innerHTML = '<div class="lr-vs">' + bx('Projected series price', lg(fav === A ? S.a : S.b) + fav + ' ' + fair(q), Math.round(100 * q) + '% to win the series') + bx('The other side', lg(dog === A ? S.a : S.b) + dog + ' ' + fair(1 - q), Math.round(100 * (1 - q)) + '% to win the series') + '</div>'
-        + '<div class="st-card pwr-box"><h2>One game</h2><table class="pwr-mini"><tbody><tr><th scope="row">At the ' + H + '</th><td>' + one(ph) + '</td></tr><tr><th scope="row">At the ' + V + '</th><td>' + one(pr) + '</td></tr></tbody></table>'
+        + '<div class="st-card pwr-box"><h2>One playoff game</h2><table class="pwr-mini"><tbody><tr><th scope="row">At the ' + H + '</th><td>' + one(ph) + '</td></tr><tr><th scope="row">At the ' + V + '</th><td>' + one(pr) + '</td></tr></tbody></table>'
         + '<p>Home ' + d.edge + ' is worth ' + d.home.toFixed(1) + ' points. ' + (w + l ? 'The series is ' + S.wa + '-' + S.wb + ', ' + A + ' first.' : 'The ' + H + ' have home ' + d.edge + '.') + '</p></div>'
         + '<div class="st-card pwr-box"><h2>How long will it go?</h2><table class="pwr-mini"><thead><tr><th scope="col">Ends in</th><th scope="col">' + H + '</th><th scope="col">' + V + '</th><th scope="col">Either</th></tr></thead><tbody>'
         + Object.keys(len).sort().map(function (g) { return '<tr><th scope="row">' + g + ' games</th><td>' + Math.round(100 * len[g][0]) + '%</td><td>' + Math.round(100 * len[g][1]) + '%</td><td>' + Math.round(100 * (len[g][0] + len[g][1])) + '%</td></tr>'; }).join('') + '</tbody></table></div>';

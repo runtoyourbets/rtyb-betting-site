@@ -772,13 +772,15 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   two teams, their ratings, home court (the better record unless changed), best of 3 / 5 / 7, games won so far; the projected series price, one
   game at each building, how long it goes. In the Betting Tools row, the hub, the three futures pages (futures_pages.series_pill), the ratings pages'
   Keep going, site map, llms.txt. Checked on 51 real NBA / WNBA series (favorites said 75% / 67%, won 70% / 71%); 2026 Finals ours -195, books -205;
-  none of it on the page. MLB and College Baseball join when they have ratings (the World Series is 2-3-2, the Wild Card all at one park).
+  none of it on the page.
+  Jan 2 (Chris: "the projected series prices seem ridiculously high... look at past and see how they weigh it"): MLB joined, and a series has its own numbers (series_price.SERIES), not the
+  ratings pages': a 90-day memory, title odds (NBA, WNBA 75%, NHL half, MLB none) and a bigger playoff home edge. Checked on 98 real series (covers.com's closing series prices): off by
+  4.7 points of win chance in the NBA (was 9.1), 5.6 NHL (9.3), 2.5 MLB (3.9). The series math was never the problem. Baseball's orders: 2-3-2, and the Wild Card all at one park. College Baseball later.
 - College Baseball (Chris, Dec 31: "last year's ratings for power conferences"; CFG `only`): /college-baseball/power-ratings/, the 63 SEC, ACC, Big 12 and Big Ten teams, 100 = the middle
   of those; the open rating (Mar 6), the final and the change; the moneyline like hockey, a run line (-1.5) in Make Your Own Line, runs for totals. Words per moneyline sport: CFG `w`. Not rated: the starting
   pitcher. Off-season pages say Final instead of Current. Books' prices count 60%, scores 40%, tested on 851 games.
 - MLB (Chris, Dec 31: "I want to get MLB up there"): /mlb/power-ratings/, in the MLB nav, on the index and in Make Your Own Line; the final 2026 ratings (playoffs included) until the 2027 season has enough games.
   Priced on the moneyline like hockey: books' prices 80%, scores 20%. Tested on 6,456 games, 2024 to 2026: 3.7 points of win chance off the books; 6+ points off them went 520-738, so never a pick. Not rated: the starting pitcher.
-  Next: Series Price for MLB (the World Series is 2-3-2, the Wild Card all at one park).
 - The index (Chris, Dec 31; HUB_ORDER): in season first, NBA, NHL, College Basketball, NFL, College Football, College Baseball, WNBA, MLB; links read "All NBA Power Ratings" (phones "All NBA").
 - Preseason ratings from futures (Chris, Dec 31, on hold: "we could hold off on that for now"): title odds line up with our ratings (Dec 31: MLB 0.91, NHL 0.90, NBA 0.86, NFL 0.77, College Baseball 0.65 against last season's final).
 - Table lengths (Chris, Dec 31): pro sports show every team on a computer (phones 10, then Show all teams). College opens on the top 25 (phones 10), then

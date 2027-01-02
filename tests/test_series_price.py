@@ -24,6 +24,25 @@ class SeriesPriceTest(unittest.TestCase):
         self.assertAlmostEqual(self.win(0.6, 0.5, 7, (3, 3)), 0.6)   # game 7 is one home game
         self.assertAlmostEqual(self.win(0.6, 0.5, 7, (3, 0)), 1 - 0.5 * 0.4 * 0.5 * 0.4)   # down 0-3: win at home, at theirs, at home, at theirs
 
+    def test_baseball_has_its_own_order(self):
+        for n, o in S.ORDERS['mlb'].items():
+            self.assertEqual(len(o), n)
+        p = sum(v for (w, l), v in S.outcomes(0.6, 0.4, 3, key='mlb').items() if w > l)
+        self.assertAlmostEqual(p, 0.648)   # the Wild Card: every game at the better seed
+        two = lambda key: sum(v for (w, l), v in S.outcomes(0.6, 0.4, 7, (2, 2), key).items() if w > l)
+        self.assertAlmostEqual(two('mlb'), two(None))   # 2-2: one more on the road, two at home either way
+
+    def test_settings(self):   # Chris, Jan 2: a three-week slump must not make a -843
+        self.assertEqual(set(S.SERIES), set(S.LENGTHS))
+        for k, c in S.SERIES.items():
+            self.assertGreaterEqual(c['books'], 60)
+            self.assertEqual(P.CFG[k].get('mix', 0.5) == c['mix'], k == 'nhl')   # strength() puts the ratings pages' settings back
+            if P.load(k):
+                before = dict(P.CFG[k])
+                T = S.strength(k)
+                self.assertEqual(P.CFG[k], before)
+                self.assertAlmostEqual(sum(T.values()), 0, places=6)
+
     def test_the_page(self):
         body = S.page('../../')
         self.assertTrue(body)
