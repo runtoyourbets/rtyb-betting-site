@@ -6,7 +6,7 @@
  "away": "min",
  "home": "nyj",
  "start": "2027-01-03T18:00Z",
- "status": "draft",
+ "status": "live",
  "headline": "Vikings vs Jets Best Bets, Picks & Predictions: 1st Half (Jan 3)",
  "dek": "Vikings vs Jets on Sunday: New York hasn't given up a 1st half point in two weeks, and Minnesota has scored 10 or fewer before the break in 11 of 15 games.",
  "summary": [
@@ -14,8 +14,8 @@
   "Key number: the Jets have allowed 10 or fewer 1st half points in six straight games.",
   "Expect a slow start from Minnesota against a defense that just pitched a shutout."
  ],
- "take": "",
- "angle": "### The Jets defense\n\nNew York has shut out its last two opponents in the 1st half and beat the Patriots **34-0** last week. Over the last five games, the Jets have allowed 23 points in the 1st half, total.\n\n### The Vikings before the break\n\nMinnesota has scored 10 or fewer in the 1st half in **11 of 15** games (73%), and in 5 of 7 on the road. The Vikings had 10 at the half in each of the last two weeks, and none the last time they played outside, at New England.\n\n### What's working against us\n\nThe price. At -145, this has to win about 59% of the time. Two touchdowns beats us, and the Vikings have put up 14 or more in the 1st half four times. They also need this game: they are still trying to clinch a playoff spot.",
+ "take": "The Jets have pitched back-to-back 1st half shutouts. Could you see a little regression? Sure. But I think this defense has gotten right, and over the final third of the season it's playing with confidence.\n\nThree of the last five came against teams that aren't going to the playoffs, I know. The other two were Denver and New England. Denver put up 10 in the 1st half, and that still gets us there with this number.\n\nOn the other side, I don't have the confidence right now in Kirk Cousins and this Minnesota offense to finish drives. They've had 10 at the half in back-to-back weeks. They put up 20 on Carolina, but that was at home. On the road, they've only gone over this number twice, 17 at Tampa Bay and 17 at Green Bay. And they've been fortunate lately, with four of their last five at home.\n\nLook at what they've done against the AFC East, too. They got past New England 10-9. They lost to Buffalo 23-6. They struggled with the Dolphins and won 15-10. It just hasn't been a good fit.\n\nA lot of people are saying it's a must-win for the Vikings. It is. But the number tells you the Jets are competitive. The only thing that scares me a little is Cade Klubnik, the kid out of Clemson, if he's the one running the offense against a really good Minnesota defense. I have to think the Jets defense will be ready either way.",
+ "angle": "### The Jets defense\n\nNew York has shut out its last two opponents in the 1st half and beat the Patriots **34-0** last week. Over the last five games, the Jets have allowed 23 points in the 1st half, total.\n\n### The Vikings before the break\n\nMinnesota has scored 10 or fewer in the 1st half in **11 of 15** games (73%), and in 5 of 7 on the road. The Vikings had 10 at the half in each of the last two weeks, and none the last time they played outside, at New England.\n\nAgainst the AFC East, Minnesota has had 9, 6 and 0 at the half.\n\n### What's working against us\n\nThe price. At -145, this has to win about 59% of the time. Two touchdowns beats us, and the Vikings have put up 14 or more in the 1st half four times. They also need this game: they are still trying to clinch a playoff spot.",
  "bets": [
   {
    "seg": "1h",
@@ -33,7 +33,7 @@
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "updated": "2027-01-02T16:47:44Z",
+ "updated": "2027-01-02T16:57:12Z",
  "drafted": {
   "model": "claude-opus-5-6",
   "at": "2027-01-02T16:47:44Z",
@@ -44,5 +44,7 @@
     "side": "away"
    }
   ]
- }
+ },
+ "published": "2027-01-02T16:57:12Z",
+ "lines_at": "2027-01-02T16:57:12Z"
 }

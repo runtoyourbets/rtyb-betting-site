@@ -1,0 +1,49 @@
+{
+ "id": "nfl-2027-01-03-lions-vs-bears",
+ "sport": "nfl",
+ "game": "401873169",
+ "date": "2027-01-03",
+ "away": "det",
+ "home": "chi",
+ "start": "2027-01-03T21:25Z",
+ "status": "live",
+ "headline": "Lions vs Bears Best Bets, Picks & Predictions: 1st Half (Jan 3)",
+ "dek": "Lions vs Bears on Sunday for the NFC North: Detroit has allowed 10 or fewer points in the 1st half in eleven straight games, and both defenses start fast.",
+ "summary": [
+  "The Lions visit the Bears on Sunday at 4:25 PM ET. Both teams are 12-3, and the winner takes the NFC North.",
+  "Key number: Detroit has held eleven straight opponents to 10 or fewer in the 1st half.",
+  "Expect a careful start at Soldier Field, in the low 40s with some wind."
+ ],
+ "take": "This one is for the division. Whoever wins it takes the NFC North.\n\nFor me, it starts with the Detroit defense. What they've done on that side of the ball is a complete turnaround, and it's very impressive, especially in the 1st half. Nobody is getting to them early right now.\n\nThe Chicago defense has been just as tough at home, and nobody puts up crazy points on them there. The Bears had 31 at the half against Carolina in Week 1, but that's not who they've been since. They've reached 20 in a 1st half only twice.\n\nThe weather is going to be a little chippy out there, too.\n\nIt's a division game with everything on it, so let's feel each other out, as they say. We're getting 24.5, and that extra half point matters. I think it's a solid play. Under in the 1st half, and we ride with these two defenses.",
+ "angle": "### Two defenses that start fast\n\nDetroit has allowed 10 or fewer in the 1st half in **eleven straight** games, and just 22 total over the last four. Lions games are **11-4** to the 1st half Under (73%), with four straight.\n\nChicago has allowed 10 or fewer in the 1st half in **7 of 8** home games. Bears home games are 6-2 to the 1st half Under.\n\n### The NFC North plays it close\n\nWhen two NFC North teams meet, the 1st half Under is **7-2** this season. It went 9-3 last season and 7-5 the year before. That's 23-10 (70%) over three seasons.\n\n### What's working against us\n\nThis opened at 26.5, so the best number is gone. These two also met on Thanksgiving, and that 1st half had 29 points. Detroit is missing three safeties, and these are two of the better offenses in the league, each scoring more than 27 a game.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "under",
+   "line": 24.5,
+   "price": -120,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "updated": "2027-01-02T16:57:12Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2027-01-02T16:47:44Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "total",
+    "side": "under"
+   }
+  ]
+ },
+ "published": "2027-01-02T16:57:12Z",
+ "lines_at": "2027-01-02T16:57:12Z"
+}
