@@ -462,7 +462,7 @@
    },
    {
     "label": "NCAAB · Central Connecticut at Chicago State · 2:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401919596"
    },
    {
@@ -537,7 +537,7 @@
    },
    {
     "label": "NCAAB · Stony Brook at Hofstra · 2:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401905217"
    },
    {
@@ -837,7 +837,7 @@
    },
    {
     "label": "NCAAB · Southern at Texas Southern · 5:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401928364"
    },
    {
@@ -857,7 +857,7 @@
    },
    {
     "label": "NCAAB · Grambling at Prairie View A&M · 5:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401926122"
    },
    {
@@ -1127,7 +1127,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910250"
    },
    {
@@ -1225,7 +1225,7 @@
    },
    {
     "label": "Boston Celtics at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910250"
    }
   ],
@@ -1640,7 +1640,7 @@
    },
    {
     "label": "Central Connecticut at Chicago State · 2:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401919596"
    },
    {
@@ -1715,7 +1715,7 @@
    },
    {
     "label": "Stony Brook at Hofstra · 2:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401905217"
    },
    {
@@ -1985,7 +1985,7 @@
    },
    {
     "label": "Southern at Texas Southern · 5:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401928364"
    },
    {
@@ -2005,7 +2005,7 @@
    },
    {
     "label": "Grambling at Prairie View A&M · 5:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401926122"
    },
    {
