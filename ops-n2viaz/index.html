@@ -3116,13 +3116,12 @@
   function shWindWhy(p) { var x = String(p.rule || ''), i = x.indexOf(': '); return /^Second Wind/.test(x) && i > 0 ? x.slice(i + 2, i + 3).toUpperCase() + x.slice(i + 3) : ''; }
   var SH_WIND = [
     ['ncaab', 'high', 'College Basketball', '2nd-half Under', 'The game total was 10+ points above what a team usually sees, but not its season high, and 155 or more.', 'The halftime number is what it should be, or higher.'],
-    ['nba', 'still', 'NBA', 'Either side', 'The spread never moved before the game.', 'The 2nd-half line is 4+ points better than it should be.'],
-    ['nba', 'up1h', 'NBA', '2nd-half Over', 'The 1st-half total moved up before the game.', 'The halftime number is what it should be, or lower.'],
+    ['nba', 'still', 'NBA', 'Either side', 'The spread never moved before the game.', 'The 2nd-half line is 5+ points better than it should be.'],
     ['ncaaf', 'down', 'College Football', '2nd-half Over', 'The total moved down before the game.', 'The halftime number is 1+ points lower than it should be.']];
   function shWindTable() {
     return '<div class="lb-list">' + SH_WIND.map(function(x) {
       var f = ((htDoc || {}).rules || {})[x[0]], rule = f && (f.rules || []).filter(function(q) { return q.kind === 'tag' && q.tag === x[1]; })[0];
-      return '<div class="lb-row"><div class="lb-main"><b>' + x[2] + ' · ' + x[3] + '</b><span>Before the game: ' + x[4] + '</span><span>At halftime: ' + x[5] + '</span><span>Past games: ' + (rule ? shWLU(rule.rec) : f ? 'off right now, not up in both seasons' : 'no games listed today') + '</span></div></div>';
+      return '<div class="lb-row"><div class="lb-main"><b>' + x[2] + ' · ' + x[3] + '</b><span>Before the game: ' + x[4] + '</span><span>At halftime: ' + x[5] + '</span><span>Past games: ' + (rule ? shWLU(rule.rec) : x[1] === 'high' ? 'tracked only, no alerts: 53-45 on games it had never seen' : f ? 'off right now, not up in both seasons' : 'no games listed today') + '</span></div></div>';
     }).join('') + '</div>';
   }
 
@@ -3237,7 +3236,7 @@
     }
     var on = rows.filter(function(r) { return r.on; }), off = rows.filter(function(r) { return !r.on; });
     var sk = shDoc.stack || {}, sn = Object.keys(sk).sort(), st = rules.filter(function(r) { return r.kind === 'stack'; })[0];
-    var stk = sn.length ? '<h3 class="lb-h">The Stack: 2nd half total</h3><p class="sh-note">One side ahead by 2 or more signals.' + (st ? '' : ' Off right now: not up in every season.') + '</p><div class="lb-list"><div class="lb-row"><div class="lb-main"><b>All: ' + shWLU(sn.reduce(function(a, s) { return [a[0] + sk[s][0], a[1] + sk[s][1], a[2] + sk[s][2]]; }, [0, 0, 0])) + '</b>' + sn.map(function(s) { return '<span>' + escHtml(s) + ': ' + shWLU(sk[s]) + '</span>'; }).join('') + '</div></div></div>' : '';
+    var stk = sn.length ? '<h3 class="lb-h">The Stack: 2nd half total</h3><p class="sh-note">One side ahead by 2 or more signals.' + (st ? '' : ' Off right now: not up in every season.') + '</p><div class="lb-list"><div class="lb-row"><div class="lb-main"><b>All: ' + shWLU(sn.reduce(function(a, s) { return [a[0] + sk[s][0], a[1] + sk[s][1], a[2] + sk[s][2]]; }, [0, 0, 0])) + '</b>' + sn.map(function(s) { return '<span>' + escHtml(s) + ': ' + shWLU(sk[s]) + '</span>'; }).join('') + ['under', 'over'].map(function(m) { var b = (shDoc.stack_by || {})[m]; return b ? '<span><b>' + (m === 'under' ? 'Unders' : 'Overs') + ':</b> ' + shWLU(Object.keys(b).reduce(function(a, y) { return [a[0] + b[y][0], a[1] + b[y][1], a[2] + b[y][2]]; }, [0, 0, 0])) + '</span>' : ''; }).join('') + '</div></div></div>' : '';
     return stk + '<p class="sh-note">Past games, not live plays. "3+ points better" means the halftime line was at least 3 points better for that bet than the pregame lines said it should be.</p>' +
       '<h3 class="lb-h">Used for plays</h3>' + (on.length ? '<p class="sh-note">Made money in every season, 40+ bets.</p>' + tbl(on) : '<p class="lb-empty">None. No angle here has made money in every season.</p>') +
       (off.length ? '<details class="lb-det"><summary>Not used (' + off.length + ')</summary>' + tbl(off) + '</details>' : '');

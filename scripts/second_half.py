@@ -216,11 +216,15 @@ def rows(key, today=None):
 # ---- Tagged 2nd half plays (Chris, Dec 30: "these are also outlier games, or these are also line move games") ----
 # What a game looked like before it started, joined to the halftime number. From about 300 cuts over two seasons, so
 # some of it is luck; a tag that stops making money in either season drops out on its own (rules_of).
+# Jan 1 (Chris said yes): every rule was run on games it had never seen (three seasons of halftime lines, hoops_live_prices.py).
+# TRACKED: recounted every build, never sent (College Basketball's outlier Under went 53-45, +0.5u there). NBA 2H Over after the
+# 1st half total moved up (17-18) is gone. FLOOR: the fewest points better a side needs (NBA 4+ was 197-163, +0.9u; 5+ 113-75).
+TRACKED = {('ncaab', 'high')}
+FLOOR = {('nba', 'side'): 5}
 OUT_MIN, OUT_TOTAL = 6, 155   # an outlier needs 6+ earlier games; College Basketball's total 155+
 TAGS = [   # sport, tag, market, points better than the baseline it needs, the name
     ('ncaab', 'high', 'under', 0, 'Second Wind, outlier: total 10+ above a team\'s usual, not a season high'),
-    ('nba', 'still', 'side', 4, 'Second Wind, line move: the spread never moved before the game'),
-    ('nba', 'up1h', 'over', 0, 'Second Wind, line move: the 1st half total moved up'),
+    ('nba', 'still', 'side', 5, 'Second Wind, line move: the spread never moved before the game'),   # 4 -> 5, Jan 1 (see FLOOR)
     ('ncaaf', 'down', 'over', 1, 'Second Wind, line move: the total moved down'),
 ]
 
@@ -402,7 +406,7 @@ def backtest(key, rs, s):
     return res
 
 
-THRESH = (1, 2, 3, 4)
+THRESH = (1, 2, 3, 4, 5)
 
 
 def angles(key, rs):
@@ -618,7 +622,7 @@ def build_sport(key, now=None, keep=None, rs_keep=None):
         try:
             import stack
             sig = stack.signals(key, lambda t: (nm.get(t) or [t])[0])
-            doc['stack_rules'], doc['stack'] = stack.half_rule(rs, sig, pay)
+            doc['stack_rules'], doc['stack'], doc['stack_by'] = stack.with_tested(*stack.half_rule(rs, sig, pay), rs, sig, pay)
             for g in doc['live']:
                 g['sig'] = stack.card(sig.get(tuple(g['id'].split('|'))))
         except Exception as e:   # noqa: BLE001
@@ -665,12 +669,14 @@ def rules_of(doc):
             out.append({'kind': 'list', 'list': lst, 'name': LIST_NAME.get(lst, lst), 'min': 0.5, 'rec': [w, l, u]})
     for m, byn in (doc.get('angles') or {}).items():
         for n in sorted(byn, key=float):
+            if float(n) < FLOOR.get((doc.get('sport'), m), 0):
+                continue
             ok, w, l, u = _held(list(byn[n].values()))
             if ok and w + l >= RULE_MIN:
                 out.append({'kind': 'any', 'market': m, 'min': float(n), 'rec': [w, l, u],
                             'name': {'side': 'Side', 'over': 'Over', 'under': 'Under'}[m] + f' {n}+ points better'})
                 break   # the smallest size that holds; bigger edges only add to it
-    return out + (doc.get('tag_rules') or []) + (doc.get('stack_rules') or [])
+    return out + [r for r in doc.get('tag_rules') or [] if (doc.get('sport'), r['tag']) not in TRACKED] + (doc.get('stack_rules') or [])
 
 
 def halftime_feed(docs, now):

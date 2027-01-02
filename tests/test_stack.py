@@ -29,6 +29,18 @@ class Votes(unittest.TestCase):
         self.assertEqual([r['market'] for r in rules], ['over', 'under'])
         self.assertEqual(S.half_rule(rs[:30], sig, lambda p: 0.9)[0], [])   # one season is never enough
 
+    def test_with_tested(self):
+        sig = {('2027-01-02', 'a', 'h'): {'v': {'due': -1, 'rest': -1}}}
+        rs = [{'d': d, 'id': '2027-01-02|a|h', 'final': True, 'side': 'home', 'ctot': 110, 'btot': 110, 'cpo': -110, 'cpu': -110, 't2': 100, 'season': '2026-27'} for d in ('2026-12-01', '2027-01-02')]
+        rules, tot, by = S.with_tested([{'market': 'under', 'rec': [0, 0, 0]}], {}, rs, sig, lambda p: 0.9)
+        self.assertEqual((rules[0]['rec'][:2], by['under']['2026-27'][:2], by['over']['2026-27'][:2], tot['2024-25'][:2]), ([138, 80], [46, 23], [19, 15], [122, 92]))   # only the new game adds
+
+    def test_sent_rules(self):
+        import second_half as H
+        doc = {'sport': 'nba', 'angles': {'side': {str(n): {'a': [30, 10, 9.0], 'b': [30, 10, 9.0]} for n in (4, 5)}}, 'tag_rules': []}
+        self.assertEqual([r['min'] for r in H.rules_of(doc)], [5.0])
+        self.assertEqual(H.rules_of({'sport': 'ncaab', 'tag_rules': [{'kind': 'tag', 'tag': 'high'}]}), [])   # tracked, never sent
+
 
 if __name__ == '__main__':
     unittest.main()

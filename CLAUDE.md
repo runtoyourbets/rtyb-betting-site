@@ -1512,6 +1512,11 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   +26.7u), NHL one-goal lead after the 2nd with a team on no rest, Under at -300 or better (tired2, 208-82, +38.3u, the best hockey spot found). Our
   own pick is shown, never counted (with it the score did a little worse; only a month of picks). Alerts list what's for and against; Results has a
   Stack category; Plays shows each game's votes.
+- The unseen-games test (Chris, Jan 1; scripts/hoops_live_prices.py, 1.34M credits: NBA at the end of the 1st, the half and the end of the 3rd, College
+  Basketball at the half, three seasons, with each team's box score at the break; data_feed/oddsapi/hoops_live/). NBA Stack held: 162-113 on new games, all
+  237-164 (+37.6u), Unders 137-80, Overs 100-84 (stack.TESTED + the games since). Luck: "stay with the hot team" (181-183, never turned on), 10 or fewer 1st
+  half turnovers (98-99), quarter breaks. Changed: NBA sides need 5+ points better (second_half.FLOOR, was 4), the NBA Over after the 1st half total
+  moved up is gone, College Basketball's outlier Under is tracked and never sent (TRACKED). Any new halftime idea gets tested there on a season it wasn't found in.
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 

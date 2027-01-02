@@ -14,6 +14,8 @@ Each signal points a game's total one way before it starts, a fixed direction, o
 Net = signals for - signals against. Tested Jan 1 on hockey at both breaks (three seasons) and every halftime sport (two): more
 agreement wins more on TOTALS in the NHL and the NBA only. Nothing on sides, and nothing in college basketball or football.
 Shuffling the signals between games: luck did as well 0.1% of the time (NHL after the 1st, net 3+) and 0.9% (NBA, net 2+).
+NBA on games it had never seen (Jan 1, all of 2024-25 and about 1,000 more from 2025-26): 162-113, +24.8u, up in all three seasons (luck
+0.6%); after the 1st and 3rd quarters it lost. All three seasons: Under 137-80, +36.5u, Over 100-84, +1.1u (TESTED): counted apart.
 Our own pick on the game is shown, never counted: with it the score did a little worse.
 """
 import json
@@ -163,7 +165,7 @@ def net(sig, side):
     return sum((sig or {}).get('v', {}).values()) * (1 if side == 'over' else -1)
 
 
-def half_rule(rs, sig, pay):
+def half_rule(rs, sig, pay, sides=('over', 'under')):
     """The NBA 2nd-half total, net 2+ with the line's own vote: the rule for the Worker, or None; and the seasons."""
     per = {}
     for r in rs:
@@ -172,6 +174,8 @@ def half_rule(rs, sig, pay):
             continue
         off = 0 if r['btot'] is None or abs(r['ctot'] - r['btot']) < 1 else sign(r['ctot'] - r['btot'])
         for side, price in (('over', r['cpo']), ('under', r['cpu'])):
+            if side not in sides:
+                continue
             z = 1 if side == 'over' else -1
             v = (r['t2'] - r['ctot']) * z
             if price and v and net(s, side) - off * z >= NET:
@@ -181,6 +185,26 @@ def half_rule(rs, sig, pay):
     w, l, u = (round(sum(t[i] for t in per.values()), 1) for i in range(3))
     on = len(per) > 1 and all(t[2] > 0 for t in per.values()) and w + l >= 40
     return ([{'kind': 'stack', 'market': m, 'min': NET, 'name': 'The Stack', 'rec': [int(w), int(l), u]} for m in ('over', 'under')] if on else []), per
+
+
+SINCE = '2027-01-01'   # the three-season test stops the night before; later games add to it
+TESTED = {'over': {'2024-25': [58, 53, -3.4], '2025-26': [23, 16, 3.2], '2026-27': [19, 15, 1.2]},
+          'under': {'2024-25': [64, 39, 15.7], '2025-26': [28, 18, 5.4], '2026-27': [45, 23, 15.4]}}
+
+
+def with_tested(rules, per, rs, sig, pay):
+    """The NBA rule's record as shown: the three-season test plus the games since, Over and Under apart. (rules, {season}, {side: {season}})"""
+    by = {m: {y: list(v) for y, v in t.items()} for m, t in TESTED.items()}
+    for side in by:
+        new = half_rule([r for r in rs if r['d'] >= SINCE], sig, pay, (side,))[1]
+        for y, v in new.items():
+            t = by[side].setdefault(y, [0, 0, 0.0])
+            by[side][y] = [t[0] + v[0], t[1] + v[1], round(t[2] + v[2], 2)]
+    tot = {y: [round(sum(by[m].get(y, [0, 0, 0])[i] for m in by), 2) for i in range(3)] for y in sorted(set().union(*by.values()))}
+    for r in rules:
+        v = list(by[r['market']].values())
+        r['rec'] = [sum(x[0] for x in v), sum(x[1] for x in v), round(sum(x[2] for x in v), 1)]
+    return rules, tot, by
 
 
 def card(s):
