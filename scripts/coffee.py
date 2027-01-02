@@ -670,6 +670,24 @@ def agree_part(S, outl, mv, dow_day):
     return sorted(rows, key=lambda r: (-len(r['why']) + r['against'], r['st']))[:6]
 
 
+def turn_part(now, today):
+    """Due to turn (Chris, Jan 2): today's teams with a record far from its prices, the furthest off first, a few a sport (scripts/quarters.py)."""
+    d = read(os.path.join(PREM, 'second_half', 'quarters.json'))
+    if not d or d.get('today') != str(today):
+        import quarters
+        d = quarters.build(now, False)
+    on = lambda r: day_of({'start': (r.get('now') or r)['st']}) == today
+
+    def few(rows):
+        got, n = [], defaultdict(int)
+        for r in rows:
+            n[r['sport']] += 1
+            if n[r['sport']] <= 3:
+                got.append(r)
+        return got
+    return {'careful': few([r for r in d['careful'] if on(r)]), 'due': few([r for r in d['due'] if on(r)]), 'ours': [r for r in d['ours']['now'] if on(r)][:12]}
+
+
 def build(now=None, write=True):
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(ET).date()
@@ -699,6 +717,7 @@ def build(now=None, write=True):
     out['moves'] = part('moves', moves_part, yday, mv) or {'rows': [], 'four': [0, 0, 0], 'now': []}
     out['live'] = part('live', live_part, yday)
     out['due'] = part('due', due_part, S) or []
+    out['turn'] = part('due to turn', turn_part, now, today) or {}
     out['outliers'] = part('outliers', outliers_part, S, yday, today) or {'rules': [], 'day': [], 'tally': [0, 0, 0, 0.0], 'now': []}
     out['after'] = part('after overtime', after_part, S, today) or {'rows': [], 'now': []}
     out['rest'] = part('rest', rest_part, S, today) or []

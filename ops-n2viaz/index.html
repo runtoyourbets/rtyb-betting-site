@@ -415,6 +415,11 @@
   .lb-tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 14px 0 0; border-bottom: 1px solid var(--border); }
   .lb-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--text-muted); padding: 8px 0 9px; font-size: 1.02rem; font-weight: 600; cursor: pointer; margin-bottom: -1px; }
   .lb-tabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: #F5C542; }
+  #quartersView .lb-cats button, #quartersView .lb-more { text-transform: none; letter-spacing: 0; border-radius: 999px; } #quartersView .sh-tbl td { vertical-align: top; }
+  .qr-row { padding: 9px 0; border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; line-height: 1.45; } .qr-row:last-child { border-bottom: 0; }
+  .qr-row b { font-weight: 600; } .qr-row small { display: block; color: var(--text-muted); font-size: 0.8rem; }
+  .qr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .qr-two > div { min-width: 0; }
+  @media (max-width: 680px) { .qr-two { grid-template-columns: 1fr; } #quartersView .sh-tbl th, #quartersView .sh-tbl td { padding: 6px 4px; font-size: 0.78rem; white-space: normal; } }
   .lb-sports { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 12px 0 18px; }
   .lb-sports > div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
   .lb-sports > div > span { color: var(--text-muted); font-size: 0.75rem; margin-right: 4px; }
@@ -653,7 +658,7 @@
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
       <button type="button" data-view="edge" aria-pressed="false">Edge</button>
-      <button type="button" data-view="second" aria-pressed="false">Live Betting</button><button type="button" data-view="moves" aria-pressed="false">Line Moves</button><!-- Dec 29 (Chris): private tracker --><!-- Dec 19, renamed Dec 27 (Chris): admin only -->
+      <button type="button" data-view="second" aria-pressed="false">Live Betting</button><button type="button" data-view="moves" aria-pressed="false">Line Moves</button><button type="button" data-view="quarters" aria-pressed="false">Quarterly Reports</button><!-- Jan 2 (Chris): who is due to turn --><!-- Dec 29 (Chris): private tracker --><!-- Dec 19, renamed Dec 27 (Chris): admin only -->
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
@@ -765,6 +770,16 @@
         <div id="shBody"><p class="empty">Loading&hellip;</p></div>
         <div class="actions"><button class="save" id="shReload" type="button">Reload</button></div>
         <p class="status" id="shStatus"></p>
+      </div>
+    </div>
+
+    <div id="quartersView" hidden>
+      <div class="card">
+        <h2>Quarterly Reports</h2>
+        <div class="lb-cats" id="qrSports"></div>
+        <div id="qrBody"><p class="empty">Loading&hellip;</p></div>
+        <div class="actions"><button class="save" id="qrReload" type="button">Reload</button></div>
+        <p class="status" id="qrStatus"></p>
       </div>
     </div>
 
@@ -3677,6 +3692,59 @@
     var w = e.target.closest('[data-mv-way]'); if (w) { mvWay = w.getAttribute('data-mv-way'); mvRender(); }
   });
 
+  // ---- Quarterly Reports (Chris, Jan 2; admin only): scripts/quarters.py -> the private repo's second_half/quarters.json
+  // (worker /second/get, sport "quarters"). Records far from their prices: due to cool off, due to bounce back, and today's games with one.
+  var qrLoaded = false, qrDoc = null, qrSport = '', qrAll = {};
+  function qrRec(a) { return '<span class="cf-nw">' + a[0] + '-' + a[1] + ' (' + Math.round(100 * a[0] / (a[0] + a[1])) + '%)</span>'; }
+  function qrPr(p) { return p == null ? '' : (p > 0 ? '+' : '') + p; }
+  function qrTurn(r, way) {   // the few spots that made money in every season we have
+    if (!r.held || !r.next) return '';
+    var n = r.next, turn = r.held === 'turn', rec = way === 'cool' && turn ? [n[1], n[0], n[3]] : [n[0], n[1], n[2]];
+    if (way === 'bounce' && !turn) return '';
+    return '<small class="cf-up">' + (turn ? 'Betting the turn' : 'Staying with it') + ' has made money every season here: ' + rec[0] + '-' + rec[1] + ', ' + (rec[2] > 0 ? '+' : '') + rec[2] + 'u</small>';
+  }
+  function qrRow(r, way) {   // one team playing soon
+    return '<div class="qr-row"><b>' + cfE(r.team) + ' ' + cfE(r.bet) + '</b> ' + qrRec(r.rec) + '<small>' + cfE(r.now.game) + ', ' + cfE(r.now.time) + ' ET. The prices said ' + r.fair + '%. Now ' + qrPr(r.now.price) + ', needs ' + r.now.be + '%, we expect about ' + r.now.exp + '%.' +
+      (r.also.length ? '<br>Also: ' + r.also.slice(0, 4).map(function(x) { return cfE(x[0]) + ' ' + x[1][0] + '-' + x[1][1]; }).join(', ') : '') + '</small>' + qrTurn(r, way) + '</div>';
+  }
+  function qrTable(rows, way) {
+    var all = qrAll[way], xs = all ? rows : rows.slice(0, 10), n = Math.max.apply(null, rows.map(function(r) { return r.qs.length; }).concat([1])), th = '';
+    for (var i = 0; i < n; i++) th += '<th>Q' + (i + 1) + '</th>';
+    return rows.length ? '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Team</th><th>Season</th>' + th + '<th>Prices said</th></tr>' + xs.map(function(r) {
+      var q = ''; for (var i = 0; i < n; i++) q += '<td>' + (r.qs[i] ? r.qs[i][0] + '-' + r.qs[i][1] : '-') + '</td>';
+      return '<tr><td><b>' + cfE(r.team) + '</b><br>' + cfE(r.bet) + '</td><td>' + qrRec(r.rec) + '</td>' + q + '<td>' + r.fair + '%</td></tr>'; }).join('') + '</table></div>' +
+      (rows.length > 10 ? '<button type="button" class="lb-more" data-qr-all="' + way + '">' + (all ? 'Show 10' : 'Show all ' + rows.length) + '</button>' : '') : '<p class="lb-empty">Nobody right now.</p>';
+  }
+  function qrOurs(xs) { return xs.map(function(r) { return '<div class="qr-row"><b>' + r.what + ': ' + cfE(r.bet) + '</b> ' + qrPr(r.price) + '<small>' + cfE(r.game) + ', ' + cfE(r.time) + ' ET. Leans on the ' + cfE(r.why[0]) + ', ' + r.why[2][0] + '-' + r.why[2][1] + ' on the ' + cfE(r.why[1]) + '. The prices said ' + r.why[3] + '%.</small></div>'; }).join(''); }
+  function qrRender() {
+    var b = document.getElementById('qrBody'), d = qrDoc, P = document.getElementById('qrSports');
+    if (!d) { b.innerHTML = '<p class="lb-empty">Loading\u2026</p>'; return; }
+    if (d.missing || !(d.sports || []).length) { P.innerHTML = ''; b.innerHTML = '<p class="lb-empty">Nothing here yet. The next refresh fills it in.</p>'; return; }
+    var has = d.sports.map(function(s) { return s.sport; }); if (has.indexOf(qrSport) < 0) qrSport = has.indexOf('nhl') >= 0 ? 'nhl' : has[0];
+    P.innerHTML = d.sports.map(function(s) { return '<button type="button" data-qr-sport="' + s.sport + '" aria-pressed="' + (s.sport === qrSport) + '">' + cfE(cfSp(s.sport)) + '</button>'; }).join('');
+    var s = d.sports.filter(function(x) { return x.sport === qrSport; })[0], mine = function(xs) { return (xs || []).filter(function(r) { return r.sport === qrSport; }); };
+    var c = mine(d.careful), u = mine(d.due), o = mine((d.ours || {}).now), foot = qrSport === 'nfl' || qrSport === 'ncaaf', when = foot ? 'this week' : 'today', h = '';
+    h += '<p class="sh-note">' + ['1st', '2nd', '3rd', '4th'][s.quarter - 1] + ' quarter of the season, about ' + s.played + ' of ' + s.of + ' games played. These records are far from what the prices said they should be. Almost none of that carries into the next game, so don\'t pay extra for the record. It isn\'t a reason to bet the other side by itself, either.</p>';
+    if (o.length) h += '<h3 class="lb-h">Our bets that lean on one</h3>' + qrOurs(o);
+    h += '<div class="qr-two"><div><h3 class="lb-h">Be careful ' + when + '</h3>' + (c.map(function(r) { return qrRow(r, 'cool'); }).join('') || '<p class="lb-empty">Nobody ' + when + '.</p>') + '</div><div><h3 class="lb-h">Could bounce back ' + when + '</h3>' + (u.map(function(r) { return qrRow(r, 'bounce'); }).join('') || '<p class="lb-empty">Nobody ' + when + '.</p>') + '</div></div>';
+    h += '<h3 class="lb-h">Due to cool off</h3>' + qrTable(s.cool, 'cool') + '<h3 class="lb-h">Due to bounce back</h3>' + qrTable(s.bounce, 'bounce');
+    var q = s.since || {}, z = function(a) { return a && a[0] + a[1] ? qrRec(a) + ' ' + cfU(a[3]) : 'no games yet'; };
+    h += '<p class="sh-note">Since Jan 2, if you kept betting them: due to cool off ' + z(q.cool) + '; due to bounce back ' + z(q.bounce) + '. Q1 to Q4 are quarters of the season.</p>';
+    b.innerHTML = h;
+  }
+  function qrLoad() {
+    var st = document.getElementById('qrStatus'); qrDoc = null; qrRender();
+    callWorker('/second/get', { sport: 'quarters' }, st, document.getElementById('qrReload'), 'Loading', '').then(function(res) {
+      qrDoc = res.body || {}; qrRender();
+      st.textContent = qrDoc.built ? 'Updated ' + new Date(qrDoc.built).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : '';
+    }).catch(function() { qrLoaded = false; });
+  }
+  document.getElementById('qrReload').addEventListener('click', qrLoad);
+  document.getElementById('quartersView').addEventListener('click', function(e) {
+    var s = e.target.closest('[data-qr-sport]'); if (s) { qrSport = s.getAttribute('data-qr-sport'); qrAll = {}; qrRender(); return; }
+    var a = e.target.closest('[data-qr-all]'); if (a) { var w = a.getAttribute('data-qr-all'); qrAll[w] = !qrAll[w]; qrRender(); }
+  });
+
   // ---- Cup of Coffee (Chris, Dec 30-31; admin only): scripts/coffee.py -> the private repo's second_half/coffee.json
   // (worker /second/get, sport "coffee"). Last night, hot or due, today: his own handicapping report.
   var cfLoaded = false, CF_MK = { ats: 'spread', tot: 'total', total: 'total', su: 'moneyline', ml: 'moneyline' };
@@ -3707,6 +3775,13 @@
       return '<div class="cf-ag"><b>' + cfE(r.bet) + '</b>' + cfPr(r.price) + '<br><span class="cf-note">' + cfE(cfSp(r.sport)) + ' &middot; ' + cfE(r.game) + ' &middot; ' + cfE(r.time) + ' ET</span>' +
         cfUl(r.why.map(function(w) { return cfLi('<b>' + cfE(w[0]) + ':</b> ' + cfE(w[1])); })) + '</div>';
     }).join('') : '<p class="cf-note">Nothing lines up on one side today.</p>');
+    // due to turn (Chris, Jan 2): records far from their prices, in today's games; the Quarterly Reports tab has the rest
+    var tn = d.turn || {};
+    if (tn.careful) {
+      var tr = function(way) { return function(r) { return cfLi('<b>' + cfE(r.team) + '</b> ' + cfE(r.bet) + ' ' + qrRec(r.rec), cfE(cfSp(r.sport)) + ' &middot; ' + cfE(r.now.game) + ', ' + cfE(r.now.time) + ' ET &middot; the prices said ' + r.fair + '%, this one needs ' + r.now.be + '%' + qrTurn(r, way).replace(/<small/g, '<br><span').replace(/small>/g, 'span>')); }; };
+      h += '<h3>Be careful: due to turn</h3>' + ((tn.ours || []).length ? '<h4>Our bets that lean on a hot record</h4>' + cfUl(tn.ours.map(function(r) { return cfLi('<b>' + r.what + ': ' + cfE(r.bet) + '</b>' + cfPr(r.price), cfE(r.game) + ', ' + cfE(r.time) + ' ET &middot; ' + cfE(r.why[0]) + ' ' + r.why[2][0] + '-' + r.why[2][1] + ' on the ' + cfE(r.why[1]) + ', the prices said ' + r.why[3] + '%'); })) : '') +
+        '<div class="cf-g">' + cfBox('Running hot', tn.careful.length ? cfUl(tn.careful.map(tr('cool'))) : '') + cfBox('Running cold', (tn.due || []).length ? cfUl(tn.due.map(tr('bounce'))) : '') + '</div><p class="cf-note">Don\'t pay extra for the record. It isn\'t a bet on the other side by itself. Every team is in Quarterly Reports.</p>';
+    }
     h += '<h3>Last night: ' + nice(d.day) + '</h3><div class="cf-tiles">' + cfTile('Our picks', p.day) + cfTile('Best Bets', (d.best || {}).day) + cfTile('Parlays', pl && pl.day) +
       cfTile('Live betting', lv && lv.day) + cfTile('Outliers', o.tally) + cfTile('The four line moves', mv.four) + '</div>';
     var ps = Object.keys(p.sports || {}).map(function(k) { return cfLi('<b>' + cfE(cfSp(k)) + '</b> ' + cfR(p.sports[k], 1)); });
@@ -4592,6 +4667,8 @@
     document.getElementById('edgeView').hidden = v !== 'edge';
     document.getElementById('secondView').hidden = v !== 'second';
     document.getElementById('movesView').hidden = v !== 'moves';
+    document.getElementById('quartersView').hidden = v !== 'quarters';
+    if (v === 'quarters' && !qrLoaded) { qrLoaded = true; qrLoad(); }
     if (v === 'moves' && !mvLoaded) { mvLoaded = true; mvLoad(); }
     if (v === 'second' && !shLoaded) { shLoaded = true; shLoad(); }
     document.getElementById('bbView').hidden = v !== 'bestbets';

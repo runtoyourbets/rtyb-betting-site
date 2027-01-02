@@ -1558,6 +1558,19 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Parlays: every posted ticket in premium/parlays/ (the All set, a ticket on two pages once), 1 unit at the posted price, a push drops out.
 - Next: injuries, and the pace question (who dictates it).
 
+## Quarterly Reports: due to turn (admin only; Chris, Jan 2)
+
+- scripts/quarters.py (every build, before the coffee; never stops it) -> premium/second_half/quarters.json; admin's Quarterly Reports tab (qrRender,
+  Worker /second/get, sport "quarters") and Cup of Coffee's "Be careful: due to turn". Every in-season sport, team and market: a record 12+ points from
+  its no-vig prices, 5+ in each half of its games (NEED games), by quarter of the season; today's games (football: the next 7 days) with one; our picks
+  and Best Bets that lean on one. His words: "hey, be careful here, this is due to turn the other way".
+- Tested on up to three seasons a sport (data_feed/backtest/quarters.json; rerun `python3 scripts/quarters.py --test`): almost none of a hot record carries
+  into the next game (23,321 next games, 51%, -576u), but the other side loses too (-1,064u). A warning, never a fade by itself. `held`: the few spots
+  up in every season (60+ games, +5u); best NHL puck line on teams that keep losing it (84-53, +32.2u). `since` counts from Jan 2: the fair test.
+- It never blocks or changes a pick (our picks leaning on a hot record did better than the rest), and nothing of it shows on the public site.
+- Before any Best Bet goes up in a chat: run scripts/quarters.py's build(write=False) and tell Chris when a bet leans on one (Jan 2: the Kraken 1st
+  Period Over went up at 30-8 with the prices saying 57%).
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is

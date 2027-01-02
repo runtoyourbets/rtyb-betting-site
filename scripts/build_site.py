@@ -2236,6 +2236,11 @@ def main():
         print('Line Moves tracker:', move_tracker.build())
     except Exception as e:   # never stops the build
         print(f'Line Moves tracker: skipped ({e})')
+    try:   # Quarterly Reports (Chris, Jan 2): records due to turn; admin only, private repo (premium/second_half/quarters.json), before the coffee
+        import quarters
+        print('Quarterly Reports:', quarters.build())
+    except Exception as e:   # never stops the build
+        print(f'Quarterly Reports: skipped ({e!r})')
     try:   # The Cup of Coffee report (Chris, Dec 31): admin's Dashboard, private repo; after the two it reads
         import coffee
         print('Cup of Coffee:', coffee.build())
