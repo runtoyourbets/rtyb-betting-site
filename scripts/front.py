@@ -955,53 +955,6 @@ def more_link(href, text, attrs=''):
     return f'<a class="fr-more" href="{esc(href)}"{attrs}>{text} &rarr;</a>'
 
 
-def odds_text(sp, now_utc=None, cap=15):
-    """Today's odds in plain words (Chris, Dec 19: for ChatGPT and Google, which don't run the page's scripts). A closed
-    box like How to read ("{Sport} Odds Today"), at most `cap` games: the ones the most books post, in start order. One
-    line a game: the nicknames (college: the school), the start, then each segment's favorite, spread and total, the
-    full game first, the best line across the books as the board shows it."""
-    sport = Sport(sp)
-    now_utc = now_utc or datetime.now(timezone.utc)
-    today = now_utc.astimezone(ET).date().isoformat()
-    gs = today_lined(sport, today)
-    if not gs:
-        return ''
-    nbooks = lambda g: len((sport.odds_game(today, g) or {}).get('books') or {}) if sport.odds_game(today, g) else 0
-    pick = sorted(gs, key=lambda g: (-(g.get('nb') or nbooks(g) or 0), g.get('start') or ''))[:cap]
-    pick.sort(key=lambda g: (g.get('start') or '', g['away']))
-    segs = [('game', 'Game')] + [(x['key'], x['tag']) for x in sport.segments]
-    def nick(slug):
-        t = sport.team(slug)
-        return t.get('short') or t.get('name') or (sport.doc.get('otherTeams') or {}).get(slug) or sport.code(slug)
-    rows = []
-    for g in pick:
-        parts = []
-        for k, tag in segs:
-            mk = sport.market(today, g, k) or {}
-            f = fav_of(mk) if mk else None
-            bits = []
-            a = ((mk.get('ats') or {}).get(f) or {}) if f else {}
-            if a.get('line') is not None:
-                bits.append(f"{sport.code(g[f])} {signed(a['line'])}")
-            t = mk.get('total') or {}
-            if t.get('line') is not None:
-                bits.append(f"O/U {line_txt(t['line'])}")
-            if bits:
-                parts.append(f"{tag} {', '.join(bits)}")
-        if not parts:
-            continue
-        st = parse(g.get('start'))
-        when = st.astimezone(ET).strftime('%-I:%M %p ET') if st else ''
-        rows.append(f"<li><b>{esc(nick(g['away']))} at {esc(nick(g['home']))}</b>{', ' + when if when else ''}: {esc(' · '.join(parts))}</li>")
-    if not rows:
-        return ''
-    day = datetime.fromisoformat(today).strftime('%A, %B %-d')
-    more = f' The {len(rows)} games the most books post; all {len(gs)} are on the board above.' if len(gs) > cap else ''
-    return (f'<details class="how-to-read odds-txt" id="odds-text"><summary><h2>{esc(sports.seo_name(sp))} Odds Today</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary>'
-            f'<div class="htr-body"><p class="odds-txt-note">{esc(day)}: the best spread and total across the books for each game, by segment.{more} Odds are subject to change.</p>'
-            f'<ul class="odds-txt-l">{"".join(rows)}</ul></div></details>')
-
-
 def today_lined(sport, today):
     """Today's games with a line (ET), postponed and canceled left out."""
     return [g for g in sport.games(today) if game_lined(sport, g) and g.get('state') not in ('postponed', 'canceled')]

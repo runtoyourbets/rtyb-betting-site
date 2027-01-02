@@ -655,6 +655,8 @@ def h1(sport, topic):
     """'NHL First Period Odds'. The same text every day: dates, "Today",
     "Week N" and counts go on the line under it."""
     s = BY_KEY[sport] if isinstance(sport, str) else sport
+    if topic == 'odds' and s['key'] not in PLAIN_HEAD:   # the whole sport's odds; the segment pages own "1st Period Odds" (Chris, Jan 1)
+        return f'{seo_name(s)} {H1_TOPIC[topic]}'
     if s['key'] in PLAIN_HEAD:   # "College Baseball Betting Odds / Trends / Picks" (Chris, Dec 6: books post game lines only)
         t = H1_TOPIC[topic]
         return f"{seo_name(s)} Betting{'' if t == 'Betting' else ' ' + t.replace('Betting ', '')}"

@@ -38,6 +38,7 @@ from datetime import date, datetime, timedelta, timezone
 import due_factor
 import front
 import icons
+import plain_text
 import sport_build
 import sports
 from front import esc
@@ -630,7 +631,7 @@ def page_body(sp, today, tabs=''):
     note = off_note(sp, today)
     bar = f'<div class="df2-off" role="note">{esc(note)}</div>' if note else ''
     return (tabs + bar + '<div id="sportApp" data-section="streaks"><div class="no-games-note">Loading&hellip;</div>'
-            '<noscript>This page needs JavaScript.</noscript></div>' + tools_strip('__ROOT__/'))
+            '<noscript>This page needs JavaScript.</noscript></div>' + tools_strip('__ROOT__/') + plain_text.page(sp, 'streaks'))
 
 
 def tools_strip(root):

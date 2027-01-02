@@ -167,8 +167,10 @@ def head_text(meta, ctx, vals, name):
     desc = str(meta.get('description') or '')
     if ctx and ctx.off:
         title = re.sub(r'\bToday \(\{\{\s*today\s*\}\}\)', f'{ctx.year} Season', title)   # "Parlay Picks Today ({{today}}): ..."
-        title = re.sub(r'\b(Today|Week \{\{\s*week\s*\}\})(?= \||$)', f'{ctx.year} Season', title)
+        title = re.sub(r'\b(Today|Week \{\{\s*week\s*\}\})(?= \||:|$)', f'{ctx.year} Season', title)
         desc = str(meta.get('description_offseason') or desc)
+    elif not vals.get('week'):   # bowl season has no week number (Jan 1: titles read "Odds Week | Run To Your Bets")
+        title, desc = (re.sub(r'\bWeek \{\{\s*week\s*\}\}', 'This Week', x) for x in (title, desc))
     fill = lambda s: plain(guide_stats.fill(s, vals, name)).replace('\x00', '')
     return fill(title), fill(desc)
 
@@ -304,8 +306,8 @@ def set_intro(page_html, intro):
     return page_html[:m.start(1)] + new + page_html[m.end(1):]
 
 
-def set_updated(page_html, when):
-    line = f'<p class="seo-upd t-price">Updated {when}</p>'
+def set_updated(page_html, when, who=''):
+    line = f'<p class="seo-upd t-price">{esc(who) + " &middot; " if who else ""}Updated {when}</p>'
     if '<h1 class="page-title">' in page_html:
         m = re.search(r'</h1>.*?(?=\n  </div>)', page_html, re.S)
         return page_html[:m.end()] + '\n    ' + line + page_html[m.end():] if m else page_html
@@ -325,6 +327,40 @@ def move_updated(page_html):
     return page_html[:i] + line + '\n  ' + page_html[i:]
 
 
+SUB_NAME = {'odds/first-period/': '1st Period Odds', 'odds/first-quarter/': '1st Quarter Odds', 'odds/first-half/': '1st Half Odds', 'odds/second-half/': '2nd Half Odds',
+            'odds/first-inning/': '1st Inning Odds', 'odds/first-five/': 'First 5 Odds', 'futures/': 'Futures Odds'}
+
+
+def page_name(sub):
+    """'due-factor/' -> 'Due Factor'."""
+    return PAGE_NAME.get(sub) or SUB_NAME.get(sub) or sub.strip('/').split('/')[-1].replace('-', ' ').title()
+
+
+def brand_name(rel, sp, h1=None):
+    """"Run To Your Bets NHL Odds": the page by the name people type with ours (Chris, Jan 1), at the foot of the page and in its data."""
+    if sp:
+        return f"{SITE} {sports.seo_name(sp)} {page_name(rel[len(sp['slug']) + 1:])}"
+    return f'{SITE} {page_name(rel)}'
+
+
+def own_page(rel, sp):
+    """A sport's or an index's own page: never a team, a matchup, a game day, an article or a guide."""
+    parts = rel.strip('/').split('/')
+    if sp:
+        return len(parts) <= 2 or rel[len(sp['slug']) + 1:] in SUB_NAME or parts[1] == 'stats'
+    return len(parts) == 1 and parts[0] in INDEX_PAGES
+
+
+INDEX_PAGES = ('odds', 'picks', 'trends', 'streaks', 'matchups', 'stats', 'parlays', 'best-bets', 'futures', 'line-moves', 'power-ratings', 'betting-tools', 'tv', 'recaps', 'run-it-back')
+
+
+def page_graph(rel, sp, h1):
+    """The page as part of our site: "Run To Your Bets NHL Odds"."""
+    base = seo_site()
+    return {'@type': 'CollectionPage', '@id': f'{base}{rel}#page', 'url': base + rel, 'name': brand_name(rel, sp), 'headline': h1 or brand_name(rel, sp),
+            'isPartOf': {'@type': 'WebSite', '@id': base + '#website', 'name': SITE, 'url': base}, 'publisher': {'@type': 'Organization', '@id': base + '#org', 'name': SITE, 'url': base}}
+
+
 def crumbs(rel, sp, team_name=None):
     base = seo_site()
     items = [('Home', base)]
@@ -334,7 +370,7 @@ def crumbs(rel, sp, team_name=None):
         if sub.startswith('stats/'):
             items.append(('Stats', f"{base}{sp['slug']}/stats/"))
             if sub != 'stats/':
-                items.append((PAGE_NAME.get(sub, sub.strip('/').title()), base + rel))
+                items.append((page_name(sub), base + rel))
         elif sub.startswith('teams/'):
             items.append(('Teams', f"{base}{sp['slug']}/teams/"))
             if team_name:
@@ -343,7 +379,7 @@ def crumbs(rel, sp, team_name=None):
             items.append(('Matchups', f"{base}{sp['slug']}/matchups/"))
             items.append((team_name, base + rel))
         elif sub:
-            items.append((PAGE_NAME.get(sub, sub.strip('/').title()), base + rel))
+            items.append((page_name(sub), base + rel))
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
@@ -928,9 +964,10 @@ class Pass:
             if when and (is_hub(rel, sp) or rel.rstrip('/').split('/')[-1] in ('picks', 'parlays', 'multi-sport')):   # Picks and Parlays: when the cards last changed (Chris, Dec 18)
                 when = et_time(page_updated(rel, page_html, self.now))
             if when and rel:
-                page_html = set_updated(page_html, when)
+                page_html = set_updated(page_html, when, brand_name(rel, sp, self.h1s.get(rel)))
             graph += faq_graph(body)
             graph += home_graph() if rel == '' else [crumbs(rel, sp)] if sp else []
+            graph += [page_graph(rel, sp, self.h1s.get(rel))] if rel and own_page(rel, sp) else []
             art = preview_article(rel, page_html)
             if art:
                 graph.insert(0, art)
@@ -938,6 +975,9 @@ class Pass:
             return page_html.replace('</head>', ld([preview_article(rel, page_html)]) + '</head>', 1)
         elif sp and pair_page(rel):   # its own title and description (scripts/h2h.py); the breadcrumb data
             return page_html.replace('</head>', ld([crumbs(rel, sp, self.h1s.get(rel, '').split(':')[0])]) + '</head>', 1)
+        elif own_page(rel, sp):   # a page with its own text (Power Ratings, Line Moves, Futures...): only the data about it
+            graph = ([crumbs(rel, sp)] if sp and '"BreadcrumbList"' not in page_html else []) + [page_graph(rel, sp, self.h1s.get(rel))]
+            return page_html.replace('</head>', ld(graph) + '</head>', 1)
         else:
             return page_html
         self.counts['title'] += 1

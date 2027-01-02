@@ -42,7 +42,8 @@ class SegPagesTest(unittest.TestCase):
         self.assertIn('data-seg-pages=', out)
         # the blocks sit under The Big Numbers and Top Moves (Chris, Dec 14): sport_app_body's `after`
         src = open(os.path.join(os.path.dirname(seg_pages.__file__), 'build_site.py'), encoding='utf-8').read()
-        self.assertIn("+ under + after + join + odds_words(sp, section) + how_to_read_html", src)
+        self.assertIn("+ under + after + join\n", src)
+        self.assertIn("+ plain_text.page(sp, section, ", src)   # today in plain words, under the board and the blocks
 
 
     def test_tips_are_clean(self):

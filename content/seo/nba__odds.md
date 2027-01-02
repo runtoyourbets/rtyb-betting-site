@@ -1,6 +1,6 @@
 ---
 path: "/nba/odds/"
-title: "NBA First Quarter & First Half Lines & Odds Today | Run To Your Bets"
+title: "NBA Odds Today: Game, 1st Quarter & 1st Half Lines | Run To Your Bets"
 description: "Best NBA first quarter and first half lines and odds at every sportsbook today: spread, total and moneyline, with the best price outlined in green."
 description_offseason: "NBA first quarter and first half lines and odds: lines return when the books post them. Next season starts {{season_start}}."
 ---

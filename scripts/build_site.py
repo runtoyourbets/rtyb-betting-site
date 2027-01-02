@@ -70,6 +70,7 @@ import access  # noqa: E402
 import rtyb101  # noqa: E402
 import parlays
 import picks_pages  # noqa: E402
+import plain_text  # noqa: E402
 
 import seo  # noqa: E402
 import daily  # noqa: E402
@@ -1060,19 +1061,8 @@ def write_seg_pages(template, sp):
     for k in seg_pages.pages(sp):
         meta = seg_pages.meta(sp, k)
         # the segment's blocks under The Big Numbers and Top Moves (Chris, Dec 14)
-        html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=seg_pages.body(sp, k, sport_app_body(sp, 'odds', seg_pages.blocks(sp, k))))
+        html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=seg_pages.body(sp, k, sport_app_body(sp, 'odds', seg_pages.blocks(sp, k), seg=k)))
         write_light(html, seg_pages.rel(sp, k))
-
-
-def odds_words(sp, section):
-    """Today's odds in plain words under the Odds board (front.odds_text; Chris, Dec 19: AI search can't read the board)."""
-    if section != 'odds':
-        return ''
-    try:
-        return front.odds_text(sp)
-    except Exception as e:   # noqa: BLE001  never takes the page down
-        print(f'odds text ({sp["key"]}): {e!r}')
-        return ''
 
 
 GUEST_JOIN_ON = {'teams', 'stats', 'splits', 'days', 'combos', 'edges'}
@@ -1089,7 +1079,7 @@ ODDS_JOIN = ('<div class="pf-hint gj-card gj-odds"><span class="gj-ic" aria-hidd
                '<a class="pf-card-go" rel="nofollow" href="__ROOT__register/?next=/__SLUG__/odds/">Join free</a></div>')
 
 
-def sport_app_body(sp, section, after=''):
+def sport_app_body(sp, section, after='', seg=None):
     """A section page's body: the app assets/sport.js draws into, then the
     How to read box where the page type has one. The Odds page opens with
     The Big Numbers (scripts/bignums.py), under the H1."""
@@ -1105,7 +1095,8 @@ def sport_app_body(sp, section, after=''):
     # guests only (Chris, Dec 20): the pages ChatGPT sends people to (Teams lists and Stats) get one Join free card under the app
     join = GUEST_JOIN if section in GUEST_JOIN_ON else ''
     return (chips + (ODDS_JOIN.replace('__SLUG__', sp['slug']) if section == 'odds' else '') + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
-            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + join + odds_words(sp, section) + how_to_read_html(sp, section)
+            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + join
+            + plain_text.page(sp, section, **({'seg': seg} if section == 'odds' else {})) + how_to_read_html(sp, section)   # today's page in plain words (Chris, Jan 1)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
 
 

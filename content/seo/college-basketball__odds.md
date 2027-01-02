@@ -1,6 +1,6 @@
 ---
 path: "/college-basketball/odds/"
-title: "College Basketball Lines & Odds Today: 1st Half, 2nd Half & Game | Run To Your Bets"
+title: "College Basketball Odds Today: Game, 1st Half & 2nd Half Lines | Run To Your Bets"
 description: "Best College Basketball first half lines and odds at every sportsbook today: spread, total and moneyline, with the best price outlined in green."
 description_offseason: "College Basketball first half lines and odds: lines return when the books post them. Next season starts {{season_start}}."
 ---

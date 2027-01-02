@@ -1,6 +1,6 @@
 ---
 path: "/nhl/odds/"
-title: "NHL First Period Lines & Odds Today | Run To Your Bets"
+title: "NHL Odds Today: Game & 1st Period Lines | Run To Your Bets"
 description: "Best NHL first period lines and odds at every sportsbook today: moneyline, Over/Under 1.5, BTTS and 3-way, with the best price outlined in green."
 description_offseason: "NHL first period odds at every sportsbook: moneyline, Over/Under 1.5, BTTS and 3-way lines return when the books post them. Next season starts {{season_start}}."
 ---
