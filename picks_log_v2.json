@@ -67928,14 +67928,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2027-01-01T21:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020652|game|ats|home": {
    "against": 0,
@@ -67984,13 +67985,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2027-01-01T21:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5263
   },
   "nhl|2026020653|1p|btts|lo": {
    "against": 0,
@@ -68034,13 +68036,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2027-01-01T21:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5263
   },
   "nhl|2026020653|1p|ml|away": {
    "against": 0,
@@ -68084,12 +68087,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2027-01-01T21:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9174
   },
   "nhl|2026020653|game|ml|home": {
    "against": 2,
@@ -68139,14 +68143,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2027-01-01T21:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020654|1p|total|hi": {
    "against": 1,

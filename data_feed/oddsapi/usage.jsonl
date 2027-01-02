@@ -206299,3 +206299,6 @@
 {"credits": 329665, "endpoint": "/historical hoops_live", "remaining": 3249150, "sport": "ncaab", "time": "2027-01-01T23:38:52+00:00"}
 {"credits": 247710, "endpoint": "/historical hoops_live", "remaining": 3001440, "sport": "ncaab", "time": "2027-01-01T23:43:13+00:00"}
 {"credits": 136071, "endpoint": "/historical hoops_live", "remaining": 2865369, "sport": "ncaab", "time": "2027-01-01T23:45:35+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 2865369, "sport": "nfl", "time": "2027-01-01T23:46:25+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 2865369, "sport": "ncaab", "time": "2027-01-01T23:46:25+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/ccf526641364c7061383bd004a3f12f7/odds", "job": "live", "remaining": 2865363, "sport": "ncaab", "time": "2027-01-01T23:46:25+00:00"}
