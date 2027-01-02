@@ -14398,6 +14398,119 @@
    ],
    "tier": "A"
   },
+  "nba|401910239|1h|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "dal",
+   "close": {
+    "line": 113.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E4",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910239",
+   "home": "hou",
+   "id": "nba|401910239|1h|total|hi",
+   "line": 113.5,
+   "lines": [
+    "HOU 1H total, 6 straight O",
+    "HOU 1H total, Last 10 80% (8-2) +5.34u",
+    "HOU 1H total, Rest disadvantage 6-2"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Over 113.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -110,
+   "says": [
+    "HOU has gone Over in 6 straight 1st halfs.",
+    "HOU has gone Over in the 1st half in 8 of its last 10 (80%).",
+    "HOU has gone Over in the 1st half in 6 of 8 with less rest than the opponent."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2027-01-02T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401910239|game|ats|away": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "dal",
+   "close": {
+    "line": 13.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 2.0,
+   "date": "2027-01-01",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E6",
+    "E3",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910239",
+   "home": "hou",
+   "id": "nba|401910239|game|ats|away",
+   "line": 15.5,
+   "lines": [
+    "DAL GAME ats, leans W 20 of 31",
+    "DAL GAME ats, Last 10 90% (9-1) +7.39u",
+    "DAL GAME ats, Rest advantage 9-3"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "DAL Game Spread +15.5",
+   "posted": "2027-01-01T05:27Z",
+   "price": -110,
+   "says": [
+    "DAL has covered in 20 of 31 this season.",
+    "DAL has covered in 9 of its last 10 (90%).",
+    "HOU has covered in just 3 of its last 10 (30%).",
+    "HOU has failed to cover 3 straight.",
+    "DAL has covered in 9 of 12 with a rest advantage.",
+    "DAL has covered in 8 of 11 on 2+ days of rest.",
+    "Due: league-wide, full-game underdogs have hit 40% over the last 7 days, against 52% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2027-01-02T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Due",
+    "Fresh"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
